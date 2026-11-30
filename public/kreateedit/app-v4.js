@@ -1,5 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+import { renderTimelineExport } from './exporter-v1.mjs';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyDVD2Sbu7nVbFfVkgujMcgOC_S0oDla-zQ',
@@ -408,66 +409,24 @@ async function importFromKreateIA(){
 }
 
 async function exportProjectV2(){
+  if(state.exporting)return;
   if(!state.clips.length)return toast('Añade al menos un clip.');
-  const canvas=$('export-canvas'),ctx=canvas.getContext('2d');
-  const res=Number($('export-resolution').value),fps=Number($('export-fps').value);
-  const [rw,rh]=state.ratio==='9:16'?[res,res*16/9]:state.ratio==='1:1'?[res,res]:[res*16/9,res];
-  canvas.width=Math.round(rw);canvas.height=Math.round(rh);
-  const stream=canvas.captureStream(fps);
-  let audioCtx=null,dest=null;
-  const background=[];
+  stopTimelinePlayback();
+  const controller=new AbortController();state.exportController=controller;state.exporting=true;
+  $('app').inert=true;$('start-export').disabled=true;$('export-download').classList.add('hidden');
+  $('cancel-export').textContent='Cancelar';$('export-progress-wrap').classList.remove('hidden');updateExport(0);
   try{
-    audioCtx=new AudioContext();
-    await audioCtx.resume();
-    dest=audioCtx.createMediaStreamDestination();
-    dest.stream.getAudioTracks().forEach(track=>stream.addTrack(track));
-    for(const track of state.audioTracks.filter(item=>!item.extractedFrom&&!item.muted)){
-      const asset=assetFor(track.assetId);if(!asset)continue;
-      const media=document.createElement('audio');media.src=asset.url;media.volume=1;
-      await once(media,'loadedmetadata');media.currentTime=track.start||0;
-      const source=audioCtx.createMediaElementSource(media),gain=audioCtx.createGain();
-      gain.gain.value=track.volume;source.connect(gain).connect(dest);
-      background.push({media,source,gain,end:track.end});
-    }
-  }catch{}
-  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(type=>MediaRecorder.isTypeSupported(type))||'';
-  const recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[];
-  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  const done=new Promise(resolve=>recorder.onstop=resolve);
-  recorder.start(250);state.exporting=true;
-  $('start-export').disabled=true;$('cancel-export').textContent='Cancelar';$('export-progress-wrap').classList.remove('hidden');
-  background.forEach(item=>item.media.play().catch(()=>{}));
-  let elapsed=0,total=totalDuration();
-  for(const clip of state.clips){
-    if(!state.exporting)break;
-    const asset=assetFor(clip.assetId);if(!asset)continue;
-    const duration=durationOf(clip);
-    if(asset.type==='image'){
-      const img=new Image();img.src=asset.url;await img.decode().catch(()=>{});
-      const started=performance.now();
-      while(state.exporting&&(performance.now()-started)/1000<duration){drawCover(ctx,img,canvas.width,canvas.height);updateExport((elapsed+(performance.now()-started)/1000)/total);await frame()}
-    }else{
-      const video=document.createElement('video');video.src=asset.url;video.playsInline=true;
-      const extracted=state.audioTracks.find(track=>track.extractedFrom===clip.id&&!track.muted);
-      const includeAudio=!clip.muted||!!extracted;
-      video.muted=!includeAudio;video.volume=1;
-      await once(video,'loadedmetadata');video.currentTime=clip.start;await once(video,'seeked');
-      let source,gain;
-      if(audioCtx&&includeAudio){try{source=audioCtx.createMediaElementSource(video);gain=audioCtx.createGain();gain.gain.value=extracted?.volume??clip.volume;source.connect(gain).connect(dest)}catch{}}
-      await video.play().catch(()=>{});
-      while(state.exporting&&video.currentTime<clip.end){drawCover(ctx,video,canvas.width,canvas.height);updateExport((elapsed+video.currentTime-clip.start)/total);await frame()}
-      video.pause();try{source?.disconnect();gain?.disconnect()}catch{}
-    }
-    elapsed+=duration;
+    const result=await renderTimelineExport({canvas:$('export-canvas'),clips:structuredClone(state.clips),audioTracks:structuredClone(state.audioTracks),tracks:structuredClone(state.videoTracks),assets:state.assets.map(asset=>({...asset})),resolution:Number($('export-resolution').value),fps:Number($('export-fps').value),ratio:state.ratio,signal:controller.signal,onProgress:(value,label)=>{updateExport(value);$('export-status').textContent=label;}});
+    if(exportProjectV2.url)URL.revokeObjectURL(exportProjectV2.url);
+    exportProjectV2.url=URL.createObjectURL(result.blob);
+    const link=$('export-download');link.href=exportProjectV2.url;link.download=`KreateEdit-${Date.now()}.${result.extension}`;link.classList.remove('hidden');link.click();
+    $('cancel-export').textContent='Cerrar';toast('Vídeo exportado. Puedes descargarlo de nuevo desde esta ventana.');
+  }catch(error){
+    $('export-status').textContent=error.name==='AbortError'?'Exportación cancelada':error.message||'No se pudo exportar.';
+    if(error.name!=='AbortError')toast(error.message||'No se pudo exportar.');
+  }finally{
+    $('app').inert=false;state.exporting=false;state.exportController=null;$('start-export').disabled=false;
   }
-  background.forEach(item=>{item.media.pause();try{item.source.disconnect();item.gain.disconnect()}catch{}});
-  recorder.stop();await done;audioCtx?.close();
-  if(state.exporting){
-    const blob=new Blob(chunks,{type:mime||'video/webm'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');
-    anchor.href=url;anchor.download=`KreateEdit-${Date.now()}.webm`;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
-    updateExport(1);$('export-status').textContent='Exportación completada';toast('Vídeo exportado correctamente');
-  }
-  state.exporting=false;$('start-export').disabled=false;
 }
 
 $('upload-btn').onclick=() => els.fileInput.click();els.dropZone.onclick=()=>els.fileInput.click();els.fileInput.onchange=e=>{handleFiles(e.target.files);e.target.value=''};['dragenter','dragover'].forEach(n=>els.dropZone.addEventListener(n,e=>{e.preventDefault();els.dropZone.classList.add('drag')}));['dragleave','drop'].forEach(n=>els.dropZone.addEventListener(n,e=>{e.preventDefault();els.dropZone.classList.remove('drag');if(n==='drop')handleFiles(e.dataTransfer.files)}));
@@ -478,7 +437,7 @@ $('trim-start').onchange=e=>updateTrim('start',e.target.value);$('trim-end').onc
 $('split-btn').onclick=splitSelected;$('extract-btn').onclick=extractAudio;$('duplicate-btn').onclick=duplicateSelected;$('delete-btn').onclick=deleteSelected;$('undo-btn').onclick=undo;$('redo-btn').onclick=redo;$('project-name').oninput=markSaved;$('timeline-zoom').oninput=e=>{state.pixelsPerSecond=Number(e.target.value);renderTimeline()};$('timeline-zoom-out').onclick=()=>{$('timeline-zoom').value=Math.max(45,Number($('timeline-zoom').value)-10);$('timeline-zoom').dispatchEvent(new Event('input'))};$('timeline-zoom-in').onclick=()=>{$('timeline-zoom').value=Math.min(130,Number($('timeline-zoom').value)+10);$('timeline-zoom').dispatchEvent(new Event('input'))};$('zoom-slider').oninput=e=>{$('zoom-label').textContent=`${e.target.value}%`;els.canvasWrap.style.transform=`scale(${e.target.value/100})`};
 $('add-video-track').onclick=addVideoTrack;
 $('quick-split-btn').onclick=splitSelected;$('quick-delete-btn').onclick=deleteSelected;$('quick-mute-btn').onclick=()=>{const clip=selectedClip();if(!clip)return toast('Selecciona un clip.');checkpoint();clip.muted=!clip.muted;renderAll()};
-$('export-btn').onclick=()=>{$('export-modal').classList.remove('hidden');refreshIcons()};$('close-export').onclick=()=>$('export-modal').classList.add('hidden');$('cancel-export').onclick=()=>{state.exporting=false;$('export-modal').classList.add('hidden')};$('start-export').onclick=()=>exportProjectV2().catch(err=>{state.exporting=false;$('start-export').disabled=false;toast(err.message||'No se pudo exportar')});
+$('export-btn').onclick=()=>{$('export-modal').classList.remove('hidden');refreshIcons()};const closeExport=()=>{state.exportController?.abort();$('export-modal').classList.add('hidden')};$('close-export').onclick=closeExport;$('cancel-export').onclick=closeExport;$('start-export').onclick=exportProjectV2;
 $('open-image-studio').onclick=()=>window.open('https://kreateia.com/?page=image&from=kreateedit','_blank','noopener');$('open-video-studio').onclick=()=>window.open('https://kreateia.com/?page=video&from=kreateedit','_blank','noopener');
 $('back-to-studio-btn').onclick=()=>window.location.assign('https://kreateia.com/');
 $('home-back-btn').onclick=()=>window.location.assign('https://kreateia.com/');$('projects-btn').onclick=showProjectHome;$('photo-projects-btn').onclick=showProjectHome;$('photo-back-btn').onclick=showProjectHome;$('new-project-btn').onclick=openProjectModal;$('close-project-modal').onclick=closeProjectModal;$('cancel-project').onclick=closeProjectModal;$('create-project').onclick=()=>createProject();document.querySelectorAll('[data-project-kind]').forEach(button=>button.onclick=()=>{state.newProjectKind=button.dataset.projectKind;document.querySelectorAll('[data-project-kind]').forEach(item=>item.classList.toggle('active',item===button))});$('new-project-name').onkeydown=event=>{if(event.key==='Enter')createProject()};
