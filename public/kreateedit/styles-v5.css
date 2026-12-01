@@ -138,6 +138,12 @@ svg { flex-shrink:0; }
 .track-label { background:#222327; padding:8px 10px; color:#9ca3ad; font-size:10px; gap:7px; }
 .track-label span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .track-label svg { flex-shrink:0; }
+.track-label { gap:4px;padding:8px 6px; }
+.track-select { display:flex;align-items:center;gap:4px;flex:1;min-width:0;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer; }
+.track-select>svg { width:12px;height:12px; }
+.track-remove { display:grid;place-items:center;flex:0 0 22px;width:22px;height:24px;padding:0;border:0;border-radius:4px;background:transparent;color:#9ca3ad;cursor:pointer; }
+.track-remove:hover { background:#433036;color:#ff9b9b; }
+.track-remove svg { width:14px;height:14px; }
 .active-track>.track-label { background:#26312f; color:var(--yellow); }
 .track-content { min-height:77px; background-image:linear-gradient(90deg,#ffffff03 1px,transparent 1px); background-size:75px 100%; }
 .timeline-clip { height:59px; top:8px; border:1px solid #475354; border-radius:4px; }
