@@ -1,6 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
 import { renderTimelineExport } from './exporter-v1.mjs';
+import { createPreviewPlayer, nextPreviewClip } from './preview-player-v1.mjs';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyDVD2Sbu7nVbFfVkgujMcgOC_S0oDla-zQ',
@@ -33,6 +34,7 @@ const els = {
   canvasWrap:$('canvas-wrap'), playBtn:$('play-btn'), currentTime:$('current-time'), totalTime:$('total-time'),
 };
 
+const previewPlayer=createPreviewPlayer({host:els.canvasWrap,initialVideo:els.video,image:els.image,empty:els.empty,onVideoChange:video=>{els.video=video}});
 function uid(prefix='id'){return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}`}
 function clamp(v,min,max){return Math.min(max,Math.max(min,Number(v)||0))}
 function fmt(seconds){const s=Math.max(0,Number(seconds)||0);const m=Math.floor(s/60);return `${String(m).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}.${Math.floor((s%1)*10)}`}
@@ -285,13 +287,24 @@ function updatePlayhead(){els.playhead.style.transform=`translate3d(${state.play
 function seekBy(seconds){if(state.playing)stopTimelinePlayback();setTimelinePlayhead(clamp(state.playhead+seconds,0,totalDuration()),true)}
 function timelineTimeFromPointer(clientX){const scroll=$('timeline-scroll'),rect=scroll.getBoundingClientRect(),label=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--track-label'))||92,max=Math.max(totalDuration(),(scroll.scrollWidth-label)/state.pixelsPerSecond);return clamp((clientX-rect.left+scroll.scrollLeft-label)/state.pixelsPerSecond,0,max)}
 function setTimelinePlayhead(time,seek=false){state.playhead=Math.max(0,Number(time)||0);$('current-time').textContent=fmt(state.playhead);updatePlayhead();if(seek)seekTimelinePreview(state.playhead)}
-function showTimelineFrame(time,autoplay=false){const clip=visibleClipAtTime(time),asset=clip&&assetFor(clip.assetId);if(!clip||!asset){els.video.pause();els.video.style.display='none';els.image.style.display='none';els.empty.style.display='flex';state.playbackClipId='';return}const local=clamp(time-timelineStartOf(clip),0,durationOf(clip)),sourceChanged=state.playbackClipId!==clip.id;state.playbackClipId=clip.id;els.empty.style.display='none';if(asset.type==='image'){els.video.pause();els.video.style.display='none';if(sourceChanged)els.image.src=asset.url;els.image.style.display='block';return}els.image.style.display='none';els.video.style.display='block';if(sourceChanged){els.video.src=asset.url;els.video.currentTime=clip.start+local}else if(Math.abs(els.video.currentTime-(clip.start+local))>.3){els.video.currentTime=clip.start+local}els.video.muted=autoplay||state.previewMuted||clip.muted;els.video.volume=clamp(clip.volume,0,1);if(autoplay&&els.video.paused)els.video.play().catch(()=>{})}
+function showTimelineFrame(time,autoplay=false){
+  const clip=visibleClipAtTime(time),asset=clip&&assetFor(clip.assetId),next=nextPreviewClip(state.clips,state.videoTracks,time);
+  state.playbackClipId=clip?.id||'';
+  return previewPlayer.show(clip,asset,clip?clip.start+clamp(time-timelineStartOf(clip),0,durationOf(clip)):0,autoplay,next?{...next,asset:assetFor(next.clip.assetId)}:null);
+}
 function stopTimelineAudio(){state.playbackAudioElements.forEach(audio=>audio.pause())}
 function syncTimelineAudio(time,autoplay=true){const active=new Set(),clips=[...state.clips,...state.audioTracks];for(const clip of clips){const asset=assetFor(clip.assetId),from=timelineStartOf(clip),to=from+durationOf(clip);if(!asset||asset.type==='image'||time<from||time>=to||clip.muted||state.previewMuted)continue;active.add(clip.id);let audio=state.playbackAudioElements.get(clip.id);if(!audio){audio=new Audio(asset.url);audio.preload='auto';state.playbackAudioElements.set(clip.id,audio)}const desired=clip.start+(time-from);audio.volume=clamp(volumeOf(clip)*clipGainAtTime(clip,time),0,1);if(Math.abs(audio.currentTime-desired)>.3)audio.currentTime=desired;if(autoplay&&audio.paused)audio.play().catch(()=>{})}state.playbackAudioElements.forEach((audio,id)=>{if(!active.has(id))audio.pause()})}
 function seekTimelinePreview(time){showTimelineFrame(time,false);state.playhead=time;$('current-time').textContent=fmt(time);updatePlayhead()}
 function startPlayheadDrag(event){if(event.button!==0)return;event.preventDefault();event.stopPropagation();if(state.playing)stopTimelinePlayback();document.body.classList.add('playhead-dragging');const move=pointer=>setTimelinePlayhead(timelineTimeFromPointer(pointer.clientX));const end=pointer=>{move(pointer);window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);document.body.classList.remove('playhead-dragging');seekTimelinePreview(state.playhead)};move(event);window.addEventListener('pointermove',move);window.addEventListener('pointerup',end,{once:true});window.addEventListener('pointercancel',end,{once:true})}
-function stopTimelinePlayback(){state.playing=false;cancelAnimationFrame(state.playbackRaf);state.playbackRaf=0;els.video.pause();stopTimelineAudio();updatePlayIcon()}
-function timelinePlaybackTick(now){if(!state.playing)return;const time=state.playbackStartTime+(now-state.playbackStartedAt)/1000,total=totalDuration();if(time>=total){state.playhead=total;$('current-time').textContent=fmt(total);updatePlayhead();stopTimelinePlayback();return}state.playhead=time;$('current-time').textContent=fmt(time);updatePlayhead();showTimelineFrame(time,true);syncTimelineAudio(time,true);state.playbackRaf=requestAnimationFrame(timelinePlaybackTick)}
+function stopTimelinePlayback(){state.playing=false;cancelAnimationFrame(state.playbackRaf);state.playbackRaf=0;previewPlayer.pause();stopTimelineAudio();updatePlayIcon()}
+function timelinePlaybackTick(now){
+  if(!state.playing)return;
+  const previous=state.playhead,time=state.playbackStartTime+(now-state.playbackStartedAt)/1000,total=totalDuration();
+  if(time>=total){state.playhead=total;$('current-time').textContent=fmt(total);updatePlayhead();stopTimelinePlayback();return}
+  if(showTimelineFrame(time,true)){state.playhead=time;syncTimelineAudio(time,true)}
+  else{stopTimelineAudio();state.playhead=previous;state.playbackStartTime=previous;state.playbackStartedAt=now}
+  $('current-time').textContent=fmt(state.playhead);updatePlayhead();state.playbackRaf=requestAnimationFrame(timelinePlaybackTick);
+}
 function playSelected(){if(!state.clips.length&&!state.audioTracks.length)return toast('Añade contenido a la línea de tiempo.');if(state.playing){stopTimelinePlayback();return}if(state.playhead>=totalDuration())state.playhead=0;state.playbackStartTime=state.playhead;state.playbackStartedAt=performance.now();state.playing=true;updatePlayIcon();showTimelineFrame(state.playhead,true);syncTimelineAudio(state.playhead,true);state.playbackRaf=requestAnimationFrame(timelinePlaybackTick)}
 function updatePlayIcon(){els.playBtn.innerHTML=`<i data-lucide="${state.playing?'pause':'play'}"></i>`;refreshIcons()}
 function nextClip(delta=1){if(!state.clips.length)return;const ordered=[...state.clips].sort((a,b)=>timelineStartOf(a)-timelineStartOf(b));let i=ordered.findIndex(c=>c.id===state.selectedId);i=clamp((i<0?0:i)+delta,0,ordered.length-1);if(state.playing)stopTimelinePlayback();setTimelinePlayhead(timelineStartOf(ordered[i]),true);selectClip(ordered[i].id)}
@@ -368,6 +381,7 @@ async function openProject(projectId){
   if(!state.user)return;
   stopTimelinePlayback();
   clearTimeout(markSaved.t);
+  previewPlayer.reset();
   if(state.projectId&&state.projectId!==projectId)await saveProject();
   try{
     const headers=await authHeaders();
