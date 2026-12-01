@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { video25Credits, normalizeVideo25, VIDEO25_ROUTES, mp4Duration, VIDEO25_USD_EUR, VIDEO25_EUR_PER_CREDIT } from '../src/lib/kreateVideo25.mjs';
+import { video25Credits, normalizeVideo25, VIDEO25_ROUTES, VIDEO25_FLASH_ROUTES, mp4Duration, VIDEO25_USD_EUR, VIDEO25_EUR_PER_CREDIT } from '../src/lib/kreateVideo25.mjs';
+
+test('Flash is cheaper, supports four seconds, and enforces media limits', () => {
+    assert.ok(video25Credits(5, 0, false, 'flash') < video25Credits(5));
+    assert.ok(video25Credits(4, 0, false, 'flash') > 0);
+    assert.throws(() => video25Credits(4));
+    for (const [key, count] of [['images_list',11],['videos_list',6],['audios_list',6]]) {
+        assert.throws(() => normalizeVideo25(VIDEO25_FLASH_ROUTES.reference, {prompt:'Move',[key]:Array(count).fill('https://example.com/media')}));
+    }
+});
 
 test('480p billing covers twice provider cost even at the cheapest credit package', () => {
     const cases = [[5,0,false,0.85], [30,0,false,5.1], [10,10,true,2.21], [5,3.5,true,0.93925]];

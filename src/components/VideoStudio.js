@@ -34,14 +34,21 @@ import { onAuthStateChanged } from 'firebase/auth';
 
 const V_MODELS = [
     { uiId: 'kreate-25', name: 'Kreate Video 2.5', desc: '480p · Texto, foto, vídeo y audio' },
+    { uiId: 'kreate-25-flash', name: 'Kreate Video 2.5 Flash', desc: '480p · Menor coste · Texto y referencias' },
     { uiId: 'kreate-2',        name: 'KreateVideo 2',         desc: 'Texto, imagen y vídeo a vídeo' },
     { uiId: 'kreate-2-extend', name: 'KreateVideo 2 Extend',  desc: 'Alarga el último vídeo generado' },
     { uiId: 'veo-fast',        name: 'KreateVideo Fast',       desc: 'Generación ultrarrápida' },
     { uiId: 'veo-i2v',         name: 'KreateVideo Fast I2V',   desc: 'Imagen a vídeo rápido' },
     { uiId: 'kling-mc',        name: 'KreateMotion Control',   desc: 'Control avanzado de cámara' }
 ];
+const isVideo25 = id => id === 'kreate-25' || id === 'kreate-25-flash';
 
 const getApiId = (uiId, mode) => {
+    if (uiId === 'kreate-25-flash') {
+        if (mode === 'omni') return 'seedance-2.5-flash-reference-to-video';
+        if (mode === 'i2v') return 'seedance-2.5-flash-image-to-video';
+        return 'seedance-2.5-flash-text-to-video';
+    }
     if (uiId === 'kreate-25') {
         if (mode === 'omni') return 'seedance-2.5-omni-reference';
         if (mode === 'i2v') return 'seedance-2.5-image-to-video';
@@ -61,6 +68,9 @@ const getApiId = (uiId, mode) => {
 
 // Mapa de apiId a ruta opaca del backend
 const API_TO_ROUTE = {
+    'seedance-2.5-flash-text-to-video': 'generate/video/v25-flash-text',
+    'seedance-2.5-flash-image-to-video': 'generate/video/v25-flash-image',
+    'seedance-2.5-flash-reference-to-video': 'generate/video/v25-flash-reference',
     'seedance-2.5-text-to-video': 'generate/video/v25-text',
     'seedance-2.5-image-to-video': 'generate/video/v25-image',
     'seedance-2.5-omni-reference': 'generate/video/v25-reference',
@@ -76,7 +86,7 @@ const API_TO_ROUTE = {
 const getVideoCost = (apiId, duration, quality = 'basic', refs = []) => {
     if (apiId.startsWith('seedance-2.5-')) {
         const videos = refs.filter(ref => ref.kind === 'video');
-        return video25Credits(Number(duration), videos.reduce((sum, ref) => sum + ref.duration, 0), videos.length > 0);
+        return video25Credits(Number(duration), videos.reduce((sum, ref) => sum + ref.duration, 0), videos.length > 0, apiId.includes('-flash-') ? 'flash' : 'standard');
     }
     const costPer5s = {
         'seedance-v2.0-t2v':                     0.75,
@@ -183,8 +193,8 @@ export function VideoStudio() {
     container.dataset.build = 'kreatevideo-recovery-1';
     container.className = 'w-full h-full flex flex-col items-center bg-[#050505] relative p-2 md:p-6 pb-24 overflow-y-auto custom-scrollbar overflow-x-hidden';
 
-    let selectedUiId      = 'kreate-2';
-    let selectedModelName = 'KreateVideo 2';
+    let selectedUiId      = 'kreate-25';
+    let selectedModelName = 'Kreate Video 2.5';
     let selectedAr        = '16:9';
     let selectedDuration  = 5;
     let selectedQuality   = 'basic';
@@ -198,7 +208,7 @@ export function VideoStudio() {
     const dd = createDropdownSystem();
 
     const getCurrentMode = () => {
-        if (selectedUiId === 'kreate-25') {
+        if (isVideo25(selectedUiId)) {
             if (references25.some(ref => ref.kind !== 'image') || references25.length > 1) return 'omni';
             return references25.length ? 'i2v' : 't2v';
         }
@@ -485,7 +495,7 @@ export function VideoStudio() {
 
     function renderReferences25() {
         references25Panel.replaceChildren();
-        references25Panel.style.display = selectedUiId === 'kreate-25' && references25.length ? 'flex' : 'none';
+        references25Panel.style.display = isVideo25(selectedUiId) && references25.length ? 'flex' : 'none';
         const counts = { image: 0, video: 0, audio: 0 };
         references25.forEach((ref, index) => {
             const row = document.createElement('div');
@@ -510,7 +520,7 @@ export function VideoStudio() {
         try {
             for (const file of Array.from(fileList || [])) {
                 const kind = file.type.split('/')[0];
-                const maximum = kind === 'image' ? 30 : 10;
+                const maximum = selectedUiId === 'kreate-25-flash' ? (kind === 'image' ? 10 : 5) : (kind === 'image' ? 30 : 10);
                 if (!['image', 'video', 'audio'].includes(kind)) throw new Error('Formato de referencia no admitido.');
                 if (references25.filter(ref => ref.kind === kind).length >= maximum) throw new Error(`Máximo ${maximum} referencias de ${kind}.`);
                 reference25Btn.textContent = '…';
@@ -644,7 +654,7 @@ export function VideoStudio() {
             e.preventDefault();
             e.stopPropagation();
             if (eventName === 'drop') {
-                if (selectedUiId === 'kreate-25') {
+                if (isVideo25(selectedUiId)) {
                     bar.style.border = '1px solid #2a2a2a'; bar.style.background = '#111';
                     addReferences25(e.dataTransfer?.files);
                     return;
@@ -707,7 +717,7 @@ export function VideoStudio() {
         const mode       = getCurrentMode();
         const finalApiId = getApiId(selectedUiId, mode);
         const cost       = getVideoCost(finalApiId, selectedDuration, selectedQuality, references25);
-        const is25 = selectedUiId === 'kreate-25';
+        const is25 = isVideo25(selectedUiId);
         reference25Btn.style.display = is25 ? 'block' : 'none';
         picker.trigger.style.display = is25 ? 'none' : '';
         videoPickerBtn.style.display = is25 ? 'none' : 'flex';
@@ -742,9 +752,10 @@ export function VideoStudio() {
             const m = V_MODELS.find(x => x.uiId === id);
             if (!m) return;
             selectedUiId = m.uiId; selectedModelName = m.name;
-            if (m.uiId !== 'kreate-25' && selectedDuration > 15) selectedDuration = 15;
+            if (!isVideo25(m.uiId) && selectedDuration > 15) selectedDuration = 15;
+            if (m.uiId !== 'kreate-25-flash' && selectedDuration < 5) selectedDuration = 5;
             if (m.uiId !== 'kreate-2-extend') lastGenerationId = null;
-            if (m.uiId !== 'kreate-25') renderImageReferences();
+            if (!isVideo25(m.uiId)) renderImageReferences();
             updateControlsForModel();
         });
     });
@@ -752,7 +763,7 @@ export function VideoStudio() {
     arBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         const finalApiId = getApiId(selectedUiId, getCurrentMode());
-        const items = selectedUiId === 'kreate-25' || ['sd-2-vip-extend','seedance-2.0-omni-reference-480p'].includes(finalApiId) ? AR_ITEMS_EXTENDED : AR_ITEMS_BASIC;
+        const items = isVideo25(selectedUiId) || ['sd-2-vip-extend','seedance-2.0-omni-reference-480p'].includes(finalApiId) ? AR_ITEMS_EXTENDED : AR_ITEMS_BASIC;
         dd.openList('Relación de aspecto', items, selectedAr, arBtn, (val) => {
             selectedAr = val; updateControlsForModel();
         });
@@ -760,14 +771,14 @@ export function VideoStudio() {
 
     durationBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const items = selectedUiId === 'kreate-25' ? [5,10,15,20,25,30].map(v => ({ id: String(v), name: `${v} segundos` })) : DURATION_ITEMS;
+        const items = isVideo25(selectedUiId) ? (selectedUiId === 'kreate-25-flash' ? [4,5,10,15,20,25,30] : [5,10,15,20,25,30]).map(v => ({ id: String(v), name: `${v} segundos` })) : DURATION_ITEMS;
         dd.openList('Duración', items, String(selectedDuration), durationBtn, (val) => {
             selectedDuration = parseInt(val); updateControlsForModel();
         });
     });
 
     qualityBtn.addEventListener('click', (e) => {
-        if (selectedUiId === 'kreate-25') return;
+        if (isVideo25(selectedUiId)) return;
         e.stopPropagation();
         dd.openList('Calidad', QUALITY_ITEMS, selectedQuality, qualityBtn, (val) => {
             selectedQuality = val; updateControlsForModel();
@@ -936,7 +947,7 @@ export function VideoStudio() {
         const cost        = getVideoCost(finalApiId, selectedDuration, selectedQuality, references25);
         const generationSettings = {
             duration: selectedDuration,
-            quality: selectedUiId === 'kreate-25' ? '480p' : selectedQuality,
+            quality: isVideo25(selectedUiId) ? '480p' : selectedQuality,
             aspect_ratio: selectedAr,
             model: selectedModelName,
         };
@@ -946,7 +957,8 @@ export function VideoStudio() {
             return alert('Debes iniciar sesión.');
         }
         const generationUser = auth.currentUser;
-        if (selectedUiId === 'kreate-25' && !promptText) return alert('Escribe un prompt para generar el vídeo.');
+        if (isVideo25(selectedUiId) && !promptText) return alert('Escribe un prompt para generar el vídeo.');
+        if (selectedUiId === 'kreate-25-flash' && ['image', 'video', 'audio'].some(kind => references25.filter(ref => ref.kind === kind).length > (kind === 'image' ? 10 : 5))) return alert('Flash admite hasta 10 imágenes, 5 vídeos y 5 audios. Elimina las referencias sobrantes o utiliza el modelo normal.');
         if (['seedance-v2.0-t2v','veo3.1-fast-text-to-video','kling-v3.0-std-motion-control'].includes(finalApiId) && !promptText)
             return alert('Escribe un prompt para generar el vídeo.');
         if (finalApiId === 'seedance-2-vip-image-to-video-fast' && !imageReferences.length && !uploadedImageUrl)
@@ -962,7 +974,7 @@ export function VideoStudio() {
 
         galleryHeader.classList.remove('hidden');
         const params      = buildVideoParams({ finalApiId, promptText, selectedAr, selectedDuration, selectedQuality, uploadedImageUrl, imageReferences, uploadedVideoUrl, lastGenerationId, references25 });
-        const cleanPrompt = String(params.prompt || promptText || '').replace(/@image\d/g,'').replace(/@video\d/g,'').trim();
+        const cleanPrompt = isVideo25(selectedUiId) ? String(params.prompt || promptText || '').trim() : String(params.prompt || promptText || '').replace(/@image\d/g,'').replace(/@video\d/g,'').trim();
 
         const loadingCard = document.createElement('div');
         loadingCard.className = 'relative aspect-video rounded-xl md:rounded-2xl overflow-hidden bg-white/5 border border-white/10 flex flex-col items-center justify-center';

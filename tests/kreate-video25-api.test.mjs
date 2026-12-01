@@ -64,6 +64,31 @@ test('no session or insufficient credits never calls MuAPI',async()=>{
     }
 });
 
+test('Flash text, image and mixed references use their own schema and verified price', async () => {
+    for (const mode of ['text', 'image', 'reference']) {
+        const body = { prompt: '@image1 @video1 @audio1', duration: 4, variant: 'standard', resolution: '4k' };
+        if (mode !== 'text') body.images_list = ['https://example.com/photo.png'];
+        if (mode === 'reference') { body.videos_list = [video]; body.audios_list = ['https://example.com/a.mp3']; }
+        const result = await request('generate/video/v25-flash-' + mode, body);
+        assert.equal(result.response.status, 200, await result.response.clone().text());
+        const call = result.providerCalls[0];
+        assert.ok(call.url.endsWith('seedance-2.5-flash-' + (mode === 'reference' ? 'reference-to-video' : mode + '-to-video')));
+        assert.equal(call.body.prompt, '@Image1 @Video1 @Audio1');
+        assert.equal(call.body.resolution, '480p');
+        assert.equal(call.body.generate_audio, true);
+        assert.equal(call.body.draft, undefined);
+        assert.equal(call.body.variant, undefined);
+        assert.equal(result.credits, 2000 - video25Credits(4, mode === 'reference' ? 10 : 0, mode === 'reference', 'flash'));
+    }
+    for (const [options, status] of [[{token:false},401],[{balance:0},402]]) {
+        const result = await request('generate/video/v25-flash-text', {prompt:'Move',duration:4}, options);
+        assert.equal(result.response.status, status);
+        assert.equal(result.providerCalls.length, 0);
+    }
+    const rejected = await request('generate/video/v25-flash-text', {prompt:'Move',duration:4}, {upstreamStatus:400});
+    assert.equal(rejected.credits, 2000);
+});
+
 test('foreign, unmeasured and overlong video references are rejected before spending',async()=>{
     for(const [url,metadataSeconds] of [[video.replace('test-user','another-user'),10],[video,0],[video,31],['https://example.com/external.mp4',10]]) {
         const result=await request('generate/video/v25-reference',{prompt:'Move',duration:5,videos_list:[url]},{metadataSeconds});

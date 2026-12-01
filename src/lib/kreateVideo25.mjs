@@ -4,27 +4,40 @@ export const VIDEO25_ROUTES = {
     image: 'generate/video/v25-image',
     reference: 'generate/video/v25-reference',
 };
+export const VIDEO25_FLASH_ROUTES = {
+    text: 'generate/video/v25-flash-text',
+    image: 'generate/video/v25-flash-image',
+    reference: 'generate/video/v25-flash-reference',
+};
+// MuAPI Flash 480p: $0.114/s, verified 2026-12-01. Same 2x markup as standard.
+// ECB reference via Frankfurter, 2026-11-30; keep existing standard prices unchanged.
+export const VIDEO25_FLASH_USD_EUR = 0.91794;
 // ECB reference via Frankfurter, 2026-11-02 (latest available on 2026-11-03).
 // Use the cheapest credit package so bulk buyers still pay >= 2x provider cost,
 // before payment fees and tax. Reprice when FX or package prices change.
 export const VIDEO25_USD_EUR = 0.89158;
 export const VIDEO25_EUR_PER_CREDIT = 69.99 / 10000;
 
-export function video25Credits(duration, referenceSeconds = 0, hasVideo = false) {
-    if (!Number.isInteger(duration) || duration < 5 || duration > 30) {
-        throw new Error('Selecciona una duración de 5 a 30 segundos.');
+export function video25Credits(duration, referenceSeconds = 0, hasVideo = false, variant = 'standard') {
+    const flash = variant === 'flash';
+    if (!['standard', 'flash'].includes(variant)) throw new Error('Variante de vídeo no válida.');
+    if (!Number.isInteger(duration) || duration < (flash ? 4 : 5) || duration > 30) {
+        throw new Error(`Selecciona una duración de ${flash ? 4 : 5} a 30 segundos.`);
     }
     if (!Number.isFinite(referenceSeconds) || referenceSeconds < 0 || (hasVideo && referenceSeconds <= 0)) {
         throw new Error('No se pudo verificar la duración de las referencias.');
     }
-    const usd = hasVideo ? 0.17 * 0.65 * (duration + referenceSeconds) : 0.17 * duration;
-    return Math.ceil(usd * VIDEO25_USD_EUR * 2 / VIDEO25_EUR_PER_CREDIT - 1e-9);
+    const rate = flash ? 0.114 : 0.17;
+    const usd = hasVideo ? rate * 0.65 * (duration + referenceSeconds) : rate * duration;
+    return Math.ceil(usd * (flash ? VIDEO25_FLASH_USD_EUR : VIDEO25_USD_EUR) * 2 / VIDEO25_EUR_PER_CREDIT - 1e-9);
 }
 
 export function normalizeVideo25(route, body) {
-    if (!Object.values(VIDEO25_ROUTES).includes(route)) return null;
+    const flash = Object.values(VIDEO25_FLASH_ROUTES).includes(route);
+    const routes = flash ? VIDEO25_FLASH_ROUTES : VIDEO25_ROUTES;
+    if (!Object.values(routes).includes(route)) return null;
     const duration = Number(body.duration ?? 5);
-    video25Credits(duration);
+    video25Credits(duration, 0, false, flash ? 'flash' : 'standard');
     const prompt = String(body.prompt || '').trim();
     if (!prompt || prompt.length > 10000) throw new Error('Escribe un prompt de hasta 10.000 caracteres.');
     const list = (key, max) => {
@@ -35,22 +48,24 @@ export function normalizeVideo25(route, body) {
             return url;
         });
     };
-    const result = { prompt, duration, resolution: '480p', high_bitrate: false, draft: false };
+    const result = flash
+        ? { prompt: prompt.replace(/@(image|video|audio)(\d+)\b/gi, (_, kind, index) => `@${kind[0].toUpperCase()}${kind.slice(1).toLowerCase()}${index}`), duration, resolution: '480p', generate_audio: true, seed: -1 }
+        : { prompt, duration, resolution: '480p', high_bitrate: false, draft: false };
     const ratios = ['16:9', '9:16', '1:1', '4:3', '3:4', '21:9', '9:21'];
     const ratio = body.aspect_ratio || '16:9';
-    if (!ratios.includes(ratio)) throw new Error('Formato de vídeo no válido.');
-    if (route === VIDEO25_ROUTES.image) {
+    if (!ratios.includes(ratio) || (flash && ratio === '9:21')) throw new Error('Formato de vídeo no válido.');
+    if (route === routes.image) {
         const images = list('images_list', 1);
         result.image_url = body.image_url || images[0];
         if (typeof result.image_url !== 'string' || !result.image_url.startsWith('https://')) throw new Error('Añade una imagen.');
     } else {
         result.aspect_ratio = ratio;
-        if (route === VIDEO25_ROUTES.reference) {
-            result.images_list = list('images_list', 30);
-            result.videos_list = list('videos_list', 10);
-            result.audios_list = list('audios_list', 10);
+        if (route === routes.reference) {
+            result.images_list = list('images_list', flash ? 10 : 30);
+            result.videos_list = list('videos_list', flash ? 5 : 10);
+            result.audios_list = list('audios_list', flash ? 5 : 10);
             if (!result.images_list.length && !result.videos_list.length && !result.audios_list.length) throw new Error('Añade una referencia.');
-            result.omni_reference_task_type = 'reference';
+            if (!flash) result.omni_reference_task_type = 'reference';
         }
     }
     return result;

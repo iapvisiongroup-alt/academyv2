@@ -12,6 +12,9 @@ const MAIN_ADMIN_EMAILS = new Set([
 ]);
 
 const ROUTE_MAP = {
+    'generate/video/v25-flash-text': { endpoint: 'seedance-2.5-flash-text-to-video', costType: 'video25', variant: 'flash' },
+    'generate/video/v25-flash-image': { endpoint: 'seedance-2.5-flash-image-to-video', costType: 'video25', variant: 'flash' },
+    'generate/video/v25-flash-reference': { endpoint: 'seedance-2.5-flash-reference-to-video', costType: 'video25', variant: 'flash' },
     'generate/video/v25-text': { endpoint: 'seedance-2.5-text-to-video', costType: 'video25' },
     'generate/video/v25-image': { endpoint: 'seedance-2.5-image-to-video', costType: 'video25' },
     'generate/video/v25-reference': { endpoint: 'seedance-2.5-omni-reference', costType: 'video25' },
@@ -110,7 +113,7 @@ function calculateCost(route, body) {
 
     let cost = mapped.cost ?? 0;
     if (mapped.costType === 'video25') {
-        cost = video25Credits(body.duration, body.verifiedReferenceSeconds || 0, Boolean(body.videos_list?.length));
+        cost = video25Credits(body.duration, body.verifiedReferenceSeconds || 0, Boolean(body.videos_list?.length), mapped.variant || 'standard');
     }
 
     if (mapped.costType === 'gptImage2') {
