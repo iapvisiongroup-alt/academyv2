@@ -1,8 +1,8 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
-import { renderTimelineExport } from './exporter-v1.mjs?v=media-9';
+import { renderTimelineExport } from './exporter-v1.mjs?v=media-11';
 import { createPreviewPlayer, nextPreviewClip } from './preview-player-v1.mjs';
-import {editorMediaUrl} from './export-media-v1.mjs?v=origin-10';
+import {editorMediaUrl} from './export-media-v1.mjs?v=origin-11';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyDVD2Sbu7nVbFfVkgujMcgOC_S0oDla-zQ',

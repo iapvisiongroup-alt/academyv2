@@ -17,8 +17,10 @@ export async function fetchExportMedia(asset, signal) {
             if (signal?.aborted) throw new DOMException('Exportación cancelada.', 'AbortError');
             const response = await fetch(editorMediaUrl(asset.url), {signal:controller.signal, cache:'no-store', credentials:'same-origin'});
             if (!response.ok) throw new Error(`No se puede descargar ${asset.name}: HTTP ${response.status}.`);
-            if (response.status === 206) throw new Error(`La descarga de ${asset.name} llegó incompleta.`);
+            const range=response.headers.get('Content-Range')?.match(/^bytes\s+0-(\d+)\/(\d+)$/i);
+            if (response.status === 206 && (!range || Number(range[1])+1!==Number(range[2]))) throw new Error(`La descarga de ${asset.name} llegó incompleta.`);
             const blob = await response.blob();
+            if (response.status===206 && blob.size!==Number(range[2])) throw new Error(`La descarga de ${asset.name} llegó incompleta.`);
             if (!blob.size) throw new Error(`${asset.name} está vacío.`);
             const prefix = new TextDecoder().decode(await blob.slice(0,128).arrayBuffer()).trimStart();
             if (/^(<!doctype|<html|<\?xml|<Error|\{\s*"error")/i.test(prefix)) throw new Error(`El servidor devolvió un error en lugar de ${asset.name}.`);

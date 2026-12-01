@@ -17,6 +17,18 @@ test('download retries transient failures and returns the full original bytes',a
     try {assert.equal(await (await fetchExportMedia({url:'https://test/file',name:'test.mp4'})).text(),'valid-media-bytes');assert.equal(calls,2);}finally{globalThis.fetch=original;}
 });
 
+test('full-range 206 media is accepted only when every byte is received',async()=>{
+    const original=globalThis.fetch;
+    try{
+        globalThis.fetch=async()=>new Response('1234567890',{status:206,headers:{'Content-Range':'bytes 0-9/10'}});
+        assert.equal((await fetchExportMedia({url:'https://test/file',name:'test.mp4'})).size,10);
+        globalThis.fetch=async()=>new Response('12345',{status:206,headers:{'Content-Range':'bytes 0-9/10'}});
+        await assert.rejects(fetchExportMedia({url:'https://test/file',name:'test.mp4'}),/incompleta/);
+        globalThis.fetch=async()=>new Response('67890',{status:206,headers:{'Content-Range':'bytes 5-9/10'}});
+        await assert.rejects(fetchExportMedia({url:'https://test/file',name:'test.mp4'}),/incompleta/);
+    }finally{globalThis.fetch=original;}
+});
+
 test('missing files, partial bodies, HTML and empty responses are not recorded as media',async()=>{
     const original=globalThis.fetch;
     try{
