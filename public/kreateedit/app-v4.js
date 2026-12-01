@@ -1,6 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
-import { renderTimelineExport } from './exporter-v1.mjs';
+import { renderTimelineExport } from './exporter-v1.mjs?v=media-9';
 import { createPreviewPlayer, nextPreviewClip } from './preview-player-v1.mjs';
 
 const firebaseConfig = {
@@ -437,6 +437,9 @@ async function exportProjectV2(){
   if(!state.clips.length)return toast('Añade al menos un clip.');
   stopTimelinePlayback();
   const controller=new AbortController();state.exportController=controller;state.exporting=true;
+  previewPlayer.reset();
+  state.playbackAudioElements.forEach(media=>{media.removeAttribute('src');media.load()});state.playbackAudioElements.clear();
+  document.querySelectorAll('.clip-video-thumb,.media-thumb video,#selected-thumb video').forEach(media=>{media.pause();media.removeAttribute('src');media.load()});
   $('app').inert=true;$('start-export').disabled=true;$('export-download').classList.add('hidden');
   $('cancel-export').textContent='Cancelar';$('export-progress-wrap').classList.remove('hidden');updateExport(0);
   try{
@@ -450,6 +453,7 @@ async function exportProjectV2(){
     if(error.name!=='AbortError')toast(error.message||'No se pudo exportar.');
   }finally{
     $('app').inert=false;state.exporting=false;state.exportController=null;$('start-export').disabled=false;
+    renderAll();
   }
 }
 

@@ -291,8 +291,18 @@ async function serveFile(request, bucket, route) {
   headers.set('Accept-Ranges', 'bytes');
   headers.set('Cache-Control', 'private, max-age=3600');
   headers.set('X-Content-Type-Options', 'nosniff');
+  // Conditional R2 reads can return metadata without a body, not an empty file.
+  if (!object.body) {
+    const failedPrecondition = request.headers.has('If-Match') || request.headers.has('If-Unmodified-Since');
+    return new Response(null, {status:failedPrecondition?412:304,headers});
+  }
   if (object.range) {
-    headers.set('Content-Range', `bytes ${object.range.offset}-${object.range.offset + object.range.length - 1}/${object.size}`);
+    const offset=object.range.offset??Math.max(0,object.size-(object.range.suffix||object.range.length||object.size));
+    const length=Math.min(object.range.length??object.range.suffix??(object.size-offset),object.size-offset);
+    headers.set('Content-Range', `bytes ${offset}-${offset+length-1}/${object.size}`);
+    headers.set('Content-Length',String(length));
+  } else {
+    headers.set('Content-Length',String(object.size));
   }
   return new Response(object.body, { status: object.range ? 206 : 200, headers });
 }
