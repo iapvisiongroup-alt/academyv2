@@ -42,7 +42,8 @@ export function createPreviewPlayer({host, initialVideo, image, empty, onVideoCh
             lastShow = [clip,asset,target,autoplay,next];
             const wanted = new Set([clip?.id]);
             if (next?.asset?.type === 'video') {
-                entryFor(next.clip, next.asset, Number(next.clip.start || 0) + next.time - Number(next.clip.timelineStart || 0));
+                // Do not seek the outgoing visible frame while an overlay is loading.
+                if (entries.get(next.clip.id)?.video !== displayed) entryFor(next.clip, next.asset, Number(next.clip.start || 0) + next.time - Number(next.clip.timelineStart || 0));
                 wanted.add(next.clip.id);
             }
             if (!clip || !asset) {
