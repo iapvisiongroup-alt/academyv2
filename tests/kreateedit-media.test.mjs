@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fetchExportMedia,exportDecoderSlots} from '../public/kreateedit/export-media-v1.mjs';
+import {fetchExportMedia,exportDecoderSlots,editorMediaUrl} from '../public/kreateedit/export-media-v1.mjs';
+
+test('editor media stays on the visible domain behind the Pages proxy',()=>{
+    const path='/api/kreateedit/file/user/00000000-0000-4000-8000-000000000001';
+    assert.equal(editorMediaUrl('https://academyv2-6ed.pages.dev'+path,'https://kreateia.com'),'https://kreateia.com'+path);
+    assert.equal(editorMediaUrl('https://hash.academyv2.pages.dev'+path,'https://www.kreateia.com'),'https://www.kreateia.com'+path);
+    assert.equal(editorMediaUrl(path,'https://kreateia.com'),'https://kreateia.com'+path);
+    assert.equal(editorMediaUrl('https://external.example'+path,'https://kreateia.com'),'https://external.example'+path);
+    assert.equal(editorMediaUrl('blob:https://kreateia.com/example','https://kreateia.com'),'blob:https://kreateia.com/example');
+});
 
 test('download retries transient failures and returns the full original bytes',async()=>{
     const original=globalThis.fetch;let calls=0;

@@ -2,6 +2,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/fireba
 import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
 import { renderTimelineExport } from './exporter-v1.mjs?v=media-9';
 import { createPreviewPlayer, nextPreviewClip } from './preview-player-v1.mjs';
+import {editorMediaUrl} from './export-media-v1.mjs?v=origin-10';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyDVD2Sbu7nVbFfVkgujMcgOC_S0oDla-zQ',
@@ -146,6 +147,7 @@ async function addFiles(files){
         await readMetadata(draft);
         const row=createUploadRow(file);
         const asset=await uploadFile(file,draft.duration,percent=>updateUploadRow(row,percent));
+        asset.url=editorMediaUrl(asset.url);
         state.assets.unshift(asset);finishUploadRow(row);
       }finally{URL.revokeObjectURL(draft.url)}
     }
@@ -395,7 +397,7 @@ async function openProject(projectId){
     if(!libraryResponse.ok)throw new Error(libraryData.error||'No se pudo cargar el contenido del proyecto.');
     const project=data.project;
     state.projectId=project.id||projectId;
-    state.assets=libraryData.assets||[];
+    state.assets=(libraryData.assets||[]).map(asset=>({...asset,url:editorMediaUrl(asset.url)}));
     state.projectKind=project.kind==='photo'?'photo':'video';
     state.projectCreatedAt=project.createdAt||new Date().toISOString();
     $('project-name').value=project.name||'Proyecto sin nombre';

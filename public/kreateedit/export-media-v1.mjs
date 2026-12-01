@@ -1,3 +1,11 @@
+export function editorMediaUrl(value, origin = globalThis.location?.origin) {
+    if (!origin || !value) return value;
+    const url = new URL(value, origin);
+    const internal = /^\/api\/kreateedit\/file\/[^/]+\/[a-f0-9-]{36}$/i.test(url.pathname);
+    const ownedHost = /(^|\.)(academyv2|academyv2-6ed)\.pages\.dev$/i.test(url.hostname) || ['kreateia.com','www.kreateia.com'].includes(url.hostname);
+    return internal && (ownedHost || url.origin === origin) ? new URL(url.pathname + url.search, origin).href : value;
+}
+
 export async function fetchExportMedia(asset, signal) {
     let lastError;
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -7,7 +15,7 @@ export async function fetchExportMedia(asset, signal) {
         const timeout = setTimeout(() => controller.abort(), 60000);
         try {
             if (signal?.aborted) throw new DOMException('Exportación cancelada.', 'AbortError');
-            const response = await fetch(asset.url, {signal:controller.signal, cache:'no-store', credentials:'same-origin'});
+            const response = await fetch(editorMediaUrl(asset.url), {signal:controller.signal, cache:'no-store', credentials:'same-origin'});
             if (!response.ok) throw new Error(`No se puede descargar ${asset.name}: HTTP ${response.status}.`);
             if (response.status === 206) throw new Error(`La descarga de ${asset.name} llegó incompleta.`);
             const blob = await response.blob();

@@ -86,14 +86,13 @@ async function upload(request, bucket, user) {
     customMetadata: { id, uid: user.uid, projectId, name, type, duration: String(duration), createdAt },
   });
 
-  const origin = new URL(request.url).origin;
   return json({
     asset: {
       id,
       name,
       type,
       duration,
-      url: `${origin}/api/kreateedit/file/${user.uid}/${id}`,
+      url: `/api/kreateedit/file/${user.uid}/${id}`,
       cloud: true,
       projectId,
       createdAt,
@@ -116,7 +115,6 @@ async function library(request, bucket, user) {
     include: ['customMetadata', 'httpMetadata'],
     limit: 500,
   });
-  const origin = new URL(request.url).origin;
   const assets = result.objects.map((object) => {
     const meta = object.customMetadata || {};
     const id = meta.id || object.key.split('/').pop();
@@ -126,7 +124,7 @@ async function library(request, bucket, user) {
       name: meta.name || 'Archivo',
       type: meta.type || mediaType(object.httpMetadata?.contentType),
       duration: Number(meta.duration || 0),
-      url: `${origin}/api/kreateedit/file/${user.uid}/${id}`,
+      url: `/api/kreateedit/file/${user.uid}/${id}`,
       cloud: true,
       projectId: meta.projectId || projectId,
       createdAt: meta.createdAt || object.uploaded,
