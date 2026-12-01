@@ -1,5 +1,5 @@
 import { AuthModal } from './AuthModal.js';
-import { video25Credits } from '../lib/kreateVideo25.mjs';
+import { video25Credits, video25EditCredits, video25ReferenceLimits } from '../lib/kreateVideo25.mjs';
 import { generationHistoryRecord, recentVideoHistory } from '../lib/generationHistory.mjs';
 import { createUploadPicker } from './UploadPicker.js';
 import { createControlBtn, createDropdownSystem } from './dropdowns.js';
@@ -45,11 +45,13 @@ const isVideo25 = id => id === 'kreate-25' || id === 'kreate-25-flash';
 
 const getApiId = (uiId, mode) => {
     if (uiId === 'kreate-25-flash') {
+        if (mode === 'edit') return 'seedance-2.5-flash-video-edit';
         if (mode === 'omni') return 'seedance-2.5-flash-reference-to-video';
         if (mode === 'i2v') return 'seedance-2.5-flash-image-to-video';
         return 'seedance-2.5-flash-text-to-video';
     }
     if (uiId === 'kreate-25') {
+        if (mode === 'edit') return 'seedance-2.5-video-edit';
         if (mode === 'omni') return 'seedance-2.5-omni-reference';
         if (mode === 'i2v') return 'seedance-2.5-image-to-video';
         return 'seedance-2.5-text-to-video';
@@ -68,6 +70,8 @@ const getApiId = (uiId, mode) => {
 
 // Mapa de apiId a ruta opaca del backend
 const API_TO_ROUTE = {
+    'seedance-2.5-video-edit': 'generate/video/v25-edit',
+    'seedance-2.5-flash-video-edit': 'generate/video/v25-flash-edit',
     'seedance-2.5-flash-text-to-video': 'generate/video/v25-flash-text',
     'seedance-2.5-flash-image-to-video': 'generate/video/v25-flash-image',
     'seedance-2.5-flash-reference-to-video': 'generate/video/v25-flash-reference',
@@ -86,6 +90,7 @@ const API_TO_ROUTE = {
 const getVideoCost = (apiId, duration, quality = 'basic', refs = []) => {
     if (apiId.startsWith('seedance-2.5-')) {
         const videos = refs.filter(ref => ref.kind === 'video');
+        if (apiId.endsWith('-video-edit')) return videos.length === 1 && videos[0].duration >= 4 ? video25EditCredits(videos[0].duration, apiId.includes('-flash-') ? 'flash' : 'standard') : 0;
         return video25Credits(Number(duration), videos.reduce((sum, ref) => sum + ref.duration, 0), videos.length > 0, apiId.includes('-flash-') ? 'flash' : 'standard');
     }
     const costPer5s = {
@@ -204,11 +209,13 @@ export function VideoStudio() {
     let lastGenerationId  = null;
     let references25 = [];
     let uploading25 = false;
+    let video25Task = 'create';
 
     const dd = createDropdownSystem();
 
     const getCurrentMode = () => {
         if (isVideo25(selectedUiId)) {
+            if (video25Task === 'edit') return 'edit';
             if (references25.some(ref => ref.kind !== 'image') || references25.length > 1) return 'omni';
             return references25.length ? 'i2v' : 't2v';
         }
@@ -490,12 +497,17 @@ export function VideoStudio() {
     bar.appendChild(topRow);
     bar.appendChild(referencesPanel);
     const references25Panel = document.createElement('div');
-    references25Panel.style.cssText = 'display:none;gap:8px;flex-direction:column';
+    references25Panel.style.cssText = 'display:none;gap:8px;flex-direction:column;max-height:264px;overflow-y:auto';
     bar.appendChild(references25Panel);
 
     function renderReferences25() {
         references25Panel.replaceChildren();
-        references25Panel.style.display = isVideo25(selectedUiId) && references25.length ? 'flex' : 'none';
+        references25Panel.style.display = isVideo25(selectedUiId) ? 'flex' : 'none';
+        const limits = video25ReferenceLimits(selectedUiId === 'kreate-25-flash' ? 'flash' : 'standard', video25Task === 'edit');
+        const totals = document.createElement('div');
+        totals.style.cssText = 'font-size:11px;color:#999;line-height:1.5';
+        totals.textContent = `Imágenes ${references25.filter(ref => ref.kind === 'image').length}/${limits.image} · Vídeos ${references25.filter(ref => ref.kind === 'video').length}/${limits.video} · Audios ${references25.filter(ref => ref.kind === 'audio').length}/${limits.audio}`;
+        references25Panel.appendChild(totals);
         const counts = { image: 0, video: 0, audio: 0 };
         references25.forEach((ref, index) => {
             const row = document.createElement('div');
@@ -520,7 +532,7 @@ export function VideoStudio() {
         try {
             for (const file of Array.from(fileList || [])) {
                 const kind = file.type.split('/')[0];
-                const maximum = selectedUiId === 'kreate-25-flash' ? (kind === 'image' ? 10 : 5) : (kind === 'image' ? 30 : 10);
+                const maximum = video25ReferenceLimits(selectedUiId === 'kreate-25-flash' ? 'flash' : 'standard', video25Task === 'edit')[kind];
                 if (!['image', 'video', 'audio'].includes(kind)) throw new Error('Formato de referencia no admitido.');
                 if (references25.filter(ref => ref.kind === kind).length >= maximum) throw new Error(`Máximo ${maximum} referencias de ${kind}.`);
                 reference25Btn.textContent = '…';
@@ -696,8 +708,10 @@ export function VideoStudio() {
     const arBtn       = createControlBtn(`<svg style="opacity:.5;flex-shrink:0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>`, selectedAr, 'v-ar-btn');
     const durationBtn = createControlBtn(`<svg style="opacity:.5;flex-shrink:0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`, `${selectedDuration}s`, 'v-duration-btn');
     const qualityBtn  = createControlBtn(`<svg style="opacity:.5;flex-shrink:0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg>`, 'Básica', 'v-quality-btn');
+    const task25Btn = createControlBtn('', 'Crear vídeo', 'v-task-btn');
 
     controlsLeft.appendChild(modelBtn);
+    controlsLeft.appendChild(task25Btn);
     controlsLeft.appendChild(arBtn);
     controlsLeft.appendChild(durationBtn);
     controlsLeft.appendChild(qualityBtn);
@@ -718,24 +732,41 @@ export function VideoStudio() {
         const finalApiId = getApiId(selectedUiId, mode);
         const cost       = getVideoCost(finalApiId, selectedDuration, selectedQuality, references25);
         const is25 = isVideo25(selectedUiId);
+        const editing = is25 && video25Task === 'edit';
+        const source = references25.find(ref => ref.kind === 'video');
+        task25Btn.style.display = is25 ? 'flex' : 'none';
+        updateLabel('v-task-btn-label', editing ? 'Editar vídeo' : 'Crear vídeo');
+        arBtn.disabled = editing;
+        durationBtn.disabled = editing;
         reference25Btn.style.display = is25 ? 'block' : 'none';
         picker.trigger.style.display = is25 ? 'none' : '';
         videoPickerBtn.style.display = is25 ? 'none' : 'flex';
         qualityBtn.disabled = is25;
-        generateBtn.disabled = uploading25;
-        generateBtn.style.opacity = uploading25 ? '.5' : '1';
+        const invalidEdit = editing && (references25.filter(ref => ref.kind === 'video').length !== 1 || !source || source.duration < 4);
+        generateBtn.disabled = uploading25 || invalidEdit;
+        generateBtn.title = invalidEdit ? 'Añade un único vídeo original de entre 4 y 30 segundos' : '';
+        generateBtn.style.opacity = generateBtn.disabled ? '.5' : '1';
         if (is25) referencesPanel.style.display = 'none';
         renderReferences25();
 
         updateLabel('v-model-btn-label',    selectedModelName);
-        updateLabel('v-ar-btn-label',       selectedAr);
-        updateLabel('v-duration-btn-label', `${selectedDuration}s`);
+        updateLabel('v-ar-btn-label', editing ? 'Original' : selectedAr);
+        updateLabel('v-duration-btn-label', editing ? source ? `${source.duration.toFixed(1)}s` : 'Original' : `${selectedDuration}s`);
         updateLabel('v-quality-btn-label', is25 ? '480p' : selectedQuality === 'high' ? 'Alta' : 'Básica');
 
         extendBanner.style.display = selectedUiId === 'kreate-2-extend' ? 'flex' : 'none';
 
-        generateBtn.innerHTML = `Generar ✨ <span style="background:rgba(0,0,0,.25);padding:2px 8px;border-radius:100px;font-size:11px;font-family:monospace">${cost} 🪙</span>`;
+        generateBtn.innerHTML = `Generar ✨ <span style="background:rgba(0,0,0,.25);padding:2px 8px;border-radius:100px;font-size:11px;font-family:monospace">${invalidEdit ? '—' : cost} 🪙</span>`;
     }
+
+    task25Btn.addEventListener('click', e => {
+        e.stopPropagation();
+        dd.openList('Modo de vídeo', [{id:'create',name:'Crear vídeo'},{id:'edit',name:'Editar vídeo'}], video25Task, task25Btn, value => {
+            video25Task = value;
+            textarea.placeholder = value === 'edit' ? 'Describe los cambios: fondo, iluminación, estilo...' : 'Describe el vídeo que quieres crear...';
+            updateControlsForModel();
+        });
+    });
 
     // DROPDOWN HANDLERS
     const AR_ITEMS_BASIC    = ['16:9','9:16','4:3','3:4'].map(v => ({ id: v, name: v, sub: AR_LABELS[v] }));
@@ -761,6 +792,7 @@ export function VideoStudio() {
     });
 
     arBtn.addEventListener('click', (e) => {
+        if (isVideo25(selectedUiId) && video25Task === 'edit') return;
         e.stopPropagation();
         const finalApiId = getApiId(selectedUiId, getCurrentMode());
         const items = isVideo25(selectedUiId) || ['sd-2-vip-extend','seedance-2.0-omni-reference-480p'].includes(finalApiId) ? AR_ITEMS_EXTENDED : AR_ITEMS_BASIC;
@@ -770,6 +802,7 @@ export function VideoStudio() {
     });
 
     durationBtn.addEventListener('click', (e) => {
+        if (isVideo25(selectedUiId) && video25Task === 'edit') return;
         e.stopPropagation();
         const items = isVideo25(selectedUiId) ? (selectedUiId === 'kreate-25-flash' ? [4,5,10,15,20,25,30] : [5,10,15,20,25,30]).map(v => ({ id: String(v), name: `${v} segundos` })) : DURATION_ITEMS;
         dd.openList('Duración', items, String(selectedDuration), durationBtn, (val) => {
@@ -946,9 +979,9 @@ export function VideoStudio() {
         const finalApiId  = getApiId(selectedUiId, currentMode);
         const cost        = getVideoCost(finalApiId, selectedDuration, selectedQuality, references25);
         const generationSettings = {
-            duration: selectedDuration,
+            duration: currentMode === 'edit' ? references25.find(ref => ref.kind === 'video')?.duration : selectedDuration,
             quality: isVideo25(selectedUiId) ? '480p' : selectedQuality,
-            aspect_ratio: selectedAr,
+            aspect_ratio: currentMode === 'edit' ? 'adaptive' : selectedAr,
             model: selectedModelName,
         };
 
@@ -958,7 +991,12 @@ export function VideoStudio() {
         }
         const generationUser = auth.currentUser;
         if (isVideo25(selectedUiId) && !promptText) return alert('Escribe un prompt para generar el vídeo.');
-        if (selectedUiId === 'kreate-25-flash' && ['image', 'video', 'audio'].some(kind => references25.filter(ref => ref.kind === kind).length > (kind === 'image' ? 10 : 5))) return alert('Flash admite hasta 10 imágenes, 5 vídeos y 5 audios. Elimina las referencias sobrantes o utiliza el modelo normal.');
+        if (isVideo25(selectedUiId)) {
+            const limits = video25ReferenceLimits(selectedUiId === 'kreate-25-flash' ? 'flash' : 'standard', currentMode === 'edit');
+            if (Object.entries(limits).some(([kind, maximum]) => references25.filter(ref => ref.kind === kind).length > maximum)) return alert('Demasiadas referencias para este modelo o modo. Elimina las sobrantes antes de generar.');
+            if (currentMode === 'edit' && references25.filter(ref => ref.kind === 'video').length !== 1) return alert('Añade un único vídeo original para editar.');
+            if (currentMode === 'edit' && references25.find(ref => ref.kind === 'video').duration < 4) return alert('Para editar, usa un vídeo de entre 4 y 30 segundos.');
+        }
         if (['seedance-v2.0-t2v','veo3.1-fast-text-to-video','kling-v3.0-std-motion-control'].includes(finalApiId) && !promptText)
             return alert('Escribe un prompt para generar el vídeo.');
         if (finalApiId === 'seedance-2-vip-image-to-video-fast' && !imageReferences.length && !uploadedImageUrl)
@@ -1089,10 +1127,7 @@ export function VideoStudio() {
             const isRecent = Date.now() - Number(transfer.createdAt || 0) < 5 * 60 * 1000;
 
             if (isRecent && transfer.url) {
-                picker.setImages([{
-                    url: transfer.url,
-                    thumbnail: transfer.url,
-                }]);
+                references25.push({kind:'image',url:transfer.url,name:'Imagen de tus creaciones',duration:0});
                 textarea.placeholder = 'Describe cómo quieres animar @image1...';
             }
         }

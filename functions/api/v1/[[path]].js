@@ -1,6 +1,6 @@
 // /functions/api/v1/[[path]].js
 // Rutas opacas — el frontend nunca ve los nombres reales de modelos
-import { normalizeVideo25, video25Credits, mp4Duration } from '../../../src/lib/kreateVideo25.mjs';
+import { normalizeVideo25, video25Credits, video25EditCredits, mp4Duration } from '../../../src/lib/kreateVideo25.mjs';
 
 // ─── Mapeo interno de rutas ───────────────────────────────────────────────────
 // Frontend envía: /api/v1/generate/image/create
@@ -12,6 +12,8 @@ const MAIN_ADMIN_EMAILS = new Set([
 ]);
 
 const ROUTE_MAP = {
+    'generate/video/v25-edit': { endpoint: 'seedance-2.5-omni-reference', costType: 'video25', edit: true },
+    'generate/video/v25-flash-edit': { endpoint: 'seedance-2.5-flash-video-edit', costType: 'video25', variant: 'flash', edit: true },
     'generate/video/v25-flash-text': { endpoint: 'seedance-2.5-flash-text-to-video', costType: 'video25', variant: 'flash' },
     'generate/video/v25-flash-image': { endpoint: 'seedance-2.5-flash-image-to-video', costType: 'video25', variant: 'flash' },
     'generate/video/v25-flash-reference': { endpoint: 'seedance-2.5-flash-reference-to-video', costType: 'video25', variant: 'flash' },
@@ -113,7 +115,9 @@ function calculateCost(route, body) {
 
     let cost = mapped.cost ?? 0;
     if (mapped.costType === 'video25') {
-        cost = video25Credits(body.duration, body.verifiedReferenceSeconds || 0, Boolean(body.videos_list?.length), mapped.variant || 'standard');
+        cost = mapped.edit
+            ? video25EditCredits(body.verifiedReferenceSeconds, mapped.variant || 'standard')
+            : video25Credits(body.duration, body.verifiedReferenceSeconds || 0, Boolean(body.videos_list?.length), mapped.variant || 'standard');
     }
 
     if (mapped.costType === 'gptImage2') {
@@ -157,10 +161,11 @@ function calculateCost(route, body) {
 
 async function verifyVideo25References(body, uid, env) {
     let seconds = 0;
-    if (!body.videos_list?.length) return seconds;
+    const videos = body.video_url ? [body.video_url] : body.videos_list || [];
+    if (!videos.length) return seconds;
     const bucket = getFirebaseStorageBucket(env);
     const accessToken = await getServiceAccountToken(env);
-    for (const value of body.videos_list) {
+    for (const value of videos) {
         const url = new URL(value);
         const prefix = `/v0/b/${encodeURIComponent(bucket)}/o/`;
         if (url.hostname !== 'firebasestorage.googleapis.com' || !url.pathname.startsWith(prefix)) {
@@ -1781,6 +1786,7 @@ export async function onRequest(context) {
                 try {
                     body = normalizeVideo25(route, body);
                     body.verifiedReferenceSeconds = await verifyVideo25References(body, authenticatedUser.uid, env);
+                    if (ROUTE_MAP[route].edit) video25EditCredits(body.verifiedReferenceSeconds, ROUTE_MAP[route].variant || 'standard');
                 } catch (error) {
                     return jsonError(error.message, 400);
                 }

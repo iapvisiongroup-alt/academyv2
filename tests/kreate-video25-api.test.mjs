@@ -2,7 +2,55 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
 import { onRequest } from '../functions/api/v1/[[path]].js';
-import { video25Credits } from '../src/lib/kreateVideo25.mjs';
+import { video25Credits, video25EditCredits } from '../src/lib/kreateVideo25.mjs';
+
+test('edit routes preserve source length and bill server-measured input plus output', async () => {
+    for (const variant of ['standard', 'flash']) {
+        const route = 'generate/video/' + (variant === 'flash' ? 'v25-flash-edit' : 'v25-edit');
+        const body = { prompt:'Change the background to a beach', duration:1, resolution:'4k', verifiedReferenceSeconds:0.01, videos_list:[video], images_list:['https://example.com/ref.png'] };
+        const result = await request(route, body, {metadataSeconds:7.5});
+        assert.equal(result.response.status, 200, await result.response.clone().text());
+        assert.equal(result.credits, 2000 - video25EditCredits(7.5, variant));
+        const payload = result.providerCalls[0].body;
+        assert.equal(payload.resolution, '480p');
+        assert.equal(payload.verifiedReferenceSeconds, undefined);
+        if (variant === 'flash') {
+            assert.ok(result.providerCalls[0].url.endsWith('seedance-2.5-flash-video-edit'));
+            assert.equal(payload.video_url, video);
+            assert.equal(payload.duration, undefined);
+            assert.equal(payload.videos_list, undefined);
+        } else {
+            assert.ok(result.providerCalls[0].url.endsWith('seedance-2.5-omni-reference'));
+            assert.equal(payload.duration, -1);
+            assert.equal(payload.aspect_ratio, 'adaptive');
+            assert.equal(payload.omni_reference_task_type, 'edit');
+        }
+        for (const invalid of [{...body,videos_list:[]},{...body,videos_list:[video,video]},{...body,videos_list:[video.replace('test-user','other-user')]}]) {
+            const denied = await request(route, invalid);
+            assert.equal(denied.response.status,400);
+            assert.equal(denied.providerCalls.length,0);
+            assert.equal(denied.writes.length,0);
+        }
+        for (const [options, expected] of [[{token:false},401],[{balance:0},402],[{metadataSeconds:2},400]]) {
+            const denied = await request(route, body, options);
+            assert.equal(denied.response.status, expected);
+            assert.equal(denied.providerCalls.length,0);
+        }
+        const failed = await request(route, body, {upstreamStatus:400});
+        assert.equal(failed.credits,2000);
+    }
+});
+
+test('reference limits exceed four and reach the documented maximum without truncating', async () => {
+    for (const [route, maximum] of [['v25-reference',30],['v25-flash-reference',10]]) {
+        const result = await request('generate/video/' + route, {prompt:'Combine references',duration:5,images_list:Array(maximum).fill('https://example.com/a.png')});
+        assert.equal(result.response.status,200);
+        assert.equal(result.providerCalls[0].body.images_list.length,maximum);
+        const denied = await request('generate/video/' + route, {prompt:'Combine',duration:5,images_list:Array(maximum+1).fill('https://example.com/a.png')});
+        assert.equal(denied.response.status,400);
+        assert.equal(denied.writes.length,0);
+    }
+});
 
 const {privateKey} = generateKeyPairSync('rsa',{modulusLength:2048,privateKeyEncoding:{type:'pkcs8',format:'pem'},publicKeyEncoding:{type:'spki',format:'pem'}});
 const env={MUAPI_KEY:'test-only',FIREBASE_API_KEY:'test-only',FIREBASE_PROJECT_ID:'test',FIREBASE_CLIENT_EMAIL:'test@example.com',FIREBASE_PRIVATE_KEY:privateKey,FIREBASE_APP_ID:'appiapvision',FIREBASE_STORAGE_BUCKET:'test.bucket'};

@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { video25Credits, normalizeVideo25, VIDEO25_ROUTES, VIDEO25_FLASH_ROUTES, mp4Duration, VIDEO25_USD_EUR, VIDEO25_EUR_PER_CREDIT } from '../src/lib/kreateVideo25.mjs';
+import { video25Credits, video25EditCredits, normalizeVideo25, VIDEO25_ROUTES, VIDEO25_FLASH_ROUTES, mp4Duration, VIDEO25_USD_EUR, VIDEO25_EUR_PER_CREDIT } from '../src/lib/kreateVideo25.mjs';
+
+test('every 2.5 edit price covers twice both source and output cost, including fractional seconds', () => {
+    for (const [variant, rate] of [['standard',0.17],['flash',0.114]]) {
+        for (const seconds of [4,5,7.5,30]) {
+            const price = video25EditCredits(seconds,variant) * VIDEO25_EUR_PER_CREDIT;
+            const target = rate * .65 * (seconds + seconds) * VIDEO25_USD_EUR * 2;
+            assert.ok(price >= target);
+            assert.ok(price < target + VIDEO25_EUR_PER_CREDIT);
+        }
+        for (const invalid of [0,3.9,31,NaN,Infinity]) assert.throws(() => video25EditCredits(invalid,variant));
+    }
+});
 
 test('Flash is cheaper, supports four seconds, and enforces media limits', () => {
     assert.ok(video25Credits(5, 0, false, 'flash') < video25Credits(5));
