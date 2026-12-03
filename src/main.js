@@ -210,7 +210,8 @@ function navigate(page, options = {}) {
     }
 }
 
-app.innerHTML = '';
+const footer = app.querySelector('#site-footer');
+app.replaceChildren();
 
 app.appendChild(Header(navigate));
 
@@ -219,7 +220,7 @@ contentArea.id = 'content-area';
 contentArea.className = 'flex-1 relative w-full overflow-hidden flex flex-col bg-[#050505]';
 app.appendChild(contentArea);
 
-app.appendChild(Footer());
+app.appendChild(Footer(footer));
 
 const cookieBanner = CookieBanner();
 if (cookieBanner) document.body.appendChild(cookieBanner);

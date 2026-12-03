@@ -196,10 +196,7 @@ const PAGES = {
     }
 };
 
-export function Footer() {
-    const footer = document.createElement('footer');
-    footer.className = 'w-full bg-[#030303] border-t border-white/5 py-5 px-6 z-40 relative flex-shrink-0';
-
+export function Footer(footer) {
     const links = [
         { label: 'Servicios a Empresas', page: 'empresas' },
         { label: 'Preguntas Frecuentes', page: 'faq' },
@@ -224,7 +221,7 @@ export function Footer() {
         nav.appendChild(a);
     });
 
-    footer.innerHTML = `
+    footer.insertAdjacentHTML('afterbegin', `
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex flex-col items-center md:items-start gap-1">
                 <div class="flex items-center font-bold tracking-tight text-md opacity-80">
@@ -235,7 +232,7 @@ export function Footer() {
             </div>
             <div id="footer-nav-placeholder"></div>
         </div>
-    `;
+    `);
 
     footer.querySelector('#footer-nav-placeholder').replaceWith(nav);
     return footer;
