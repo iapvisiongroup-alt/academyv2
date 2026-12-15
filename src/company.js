@@ -57,6 +57,26 @@ document.querySelector('.mobile-book').addEventListener('click', () => {
     document.querySelector('[data-kia-chat-launcher]').click();
 });
 
+// The standard links also work without JavaScript and in a new tab.
+document.querySelectorAll('.film-preview').forEach(link => {
+    link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        const params = new URL(link.href).searchParams;
+        const player = new URL('https://www.youtube-nocookie.com/embed/' + params.get('v'));
+        player.search = 'autoplay=1&playsinline=1&rel=0';
+        if (params.has('t')) player.searchParams.set('start', parseInt(params.get('t'), 10));
+        const frame = document.createElement('iframe');
+        frame.title = link.closest('article').querySelector('h2').textContent;
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.src = player.href;
+        link.replaceWith(frame);
+        frame.focus({ preventScroll: true });
+    });
+});
+
 const reel = document.querySelector('.reel video');
 if (reel) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');

@@ -70,9 +70,16 @@
 .reel video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
 #company .tiles svg { display: none; }
 #company .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding-block: 24px 64px; }
-#company .features iframe {
+#company .features :is(iframe, .film-preview) {
   display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #101525;
 }
+#company .film-preview { overflow: hidden; position: relative; }
+#company .film-preview img { width: 100%; height: 100%; display: block; object-fit: cover; }
+#company .film-preview svg {
+  position: absolute; bottom: 14px; left: 14px; width: 50px; height: 50px; padding: 13px;
+  fill: white; color: white; background: #101525e6; border-radius: 50%;
+}
+#company .film-preview:is(:hover, :focus-visible) svg { background: var(--blue); }
 #company .features h2 { margin: 20px 0 8px; font-size: 24px; line-height: 1.15; }
 #company .features p { color: #515967; font-size: 16px; }
 @media (max-width: 760px) {
@@ -92,7 +99,7 @@
 #company .tiles a { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 1.83; background: #202b38; }
 #company .tiles img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 #company .tiles a:hover img { transform: scale(1.05); }
-#company .tiles h3 {
+#company .tiles h2 {
   position: absolute; inset: 0; display: flex; align-items: flex-end; color: white;
   padding: 24px; font-size: 32px; line-height: 1; background: linear-gradient(30deg, #000a, transparent 60%);
 }
@@ -153,7 +160,7 @@
   #company .studio-link { padding-left: 30px; }
   #company .pill { padding-inline: 23px; }
   #company .actions .pill { min-width: 150px; }
-  #company .tiles h3 { font-size: 29px; }
+  #company .tiles h2 { font-size: 29px; }
   .home-contact h2 { font-size: 42px; }
   .home-contact p { font-size: 16px; max-width: 250px; padding-left: 20px; }
   #company .home-contact .pill { padding-inline: 16px; }
@@ -165,7 +172,7 @@
   #company .studio-link { padding-left: 22px; }
   #company .pill { padding-inline: 18px; min-height: 46px; }
   #company .actions .pill { min-width: 128px; }
-  #company .tiles h3 { font-size: 26px; padding: 18px; }
+  #company .tiles h2 { font-size: 26px; padding: 18px; }
   #company .services-heading h1 { font-size: 34px; }
   #company #cursos { padding-block: 48px; }
   #cursos h2 { font-size: 54px; }
@@ -201,7 +208,7 @@
   #company .actions .pill { min-width: 115px; }
   #company .tiles { gap: 12px; }
   #company .tiles a { aspect-ratio: 1.4; }
-  #company .tiles h3 { font-size: 23px; padding: 16px; }
+  #company .tiles h2 { font-size: 23px; padding: 16px; }
   #company .home-contact .wrap { flex-wrap: wrap; justify-content: center; }
   .home-contact p { max-width: 340px; }
   #company .company-footer { flex-wrap: wrap; justify-content: center; gap: 16px 30px; }
@@ -239,7 +246,7 @@
   #company .tiles { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
   #company .tiles a { aspect-ratio: 1.02; max-height: 236px; width: 100%; }
   #company .tiles a:first-child { grid-column: 1 / -1; aspect-ratio: 2.25; }
-  #company .tiles h3 {
+  #company .tiles h2 {
     font-size: 21px; line-height: 1.05; padding: 14px;
     background: linear-gradient(0deg,#020817de,transparent 70%);
   }
@@ -272,7 +279,7 @@
   #company .wordmark img { width: 113px; }
   #company .masthead .mobile-book { padding-inline: 10px; font-size: 12px; }
   #company .masthead .wrap { gap: 4px; }
-  #company .tiles h3 { font-size: 18px; padding: 12px; }
+  #company .tiles h2 { font-size: 18px; padding: 12px; }
   #company .pill { padding-inline: 10px; }
   #company .actions .pill { min-width: 100px; }
   #company .services-heading h1 { font-size: 23px; }
