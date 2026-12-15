@@ -27,8 +27,9 @@ document.addEventListener('keydown', event => {
         menu.focus();
     }
 });
-document.querySelector('.masthead').addEventListener('focusout', event => {
-    if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+// Safari can blur a link with no relatedTarget before a tap becomes a click.
+document.addEventListener('focusin', event => {
+    if (nav.classList.contains('open') && !event.target.closest('.masthead')) setMenu(false);
 });
 
 function updateLocation() {
