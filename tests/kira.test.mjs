@@ -21,7 +21,7 @@ test('KIRA requires privacy consent and uses Workers AI when Gemini has no balan
   t.mock.method(console, 'warn', () => {});
   assert.equal((await ask({ privacyConsent: false, action: 'availability' })).status, 400);
   const messages = [{ role: 'user', content: '¿Qué cursos ofrecéis?' }];
-  const res = await ask({ messages }, { GEMINI_API_KEY: 'test', AI: { run: async () => ({ response: 'Cursos de IA' }) } });
+  const res = await ask({ messages }, { GEMINI_API_KEY: 'test', AI: { run: async () => ({ choices: [{ message: { content: 'Cursos de IA' } }] }) } });
   assert.equal((await res.json()).source, 'workers-ai');
   assert.match((await (await ask({ messages })).json()).reply, /890/);
 });

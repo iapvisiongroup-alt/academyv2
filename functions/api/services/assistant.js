@@ -180,15 +180,15 @@ export async function onRequest(context) {
     }
     if (env.AI?.run) {
       try {
-        const answer = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fp8', {
+        const answer = await env.AI.run('@cf/meta/llama-3.2-3b-instruct', {
           messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages.slice(-8)],
           temperature: 0.2,
           max_tokens: 320,
         });
-        const reply = answer?.response?.trim();
+        const reply = (answer?.response || answer?.choices?.[0]?.message?.content)?.trim();
         if (reply) return json({ ok: true, reply, source: 'workers-ai' });
-      } catch {
-        console.warn('KIRA: Workers AI no disponible');
+      } catch (error) {
+        console.warn('KIRA: Workers AI no disponible', error.name, /^\d+/.exec(error.message)?.[0]);
       }
     }
     return json({ ok: true, reply: catalogAnswer(question), source: 'catalog' });
