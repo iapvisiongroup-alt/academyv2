@@ -11,6 +11,7 @@
 .inside .agentes-ia { --base: #e8f4ff; --art: url('/assets/inicio/agentes.webp'); }
 .inside .software-a-medida { --base: #e8f4ff; --art: url('/assets/inicio/software.webp'); }
 .inside .consulting { --base: #e8f4ff; --art: url('/assets/inicio/empresas.webp'); }
+.inside .audiovisual { --base: #fff3e6; --art: url('/assets/inicio/rodaje.webp'); }
 .inside .furniture { --base: #e1eef9; --art: url('/assets/inicio/catalogo.webp'); }
 .feature::before {
   content: ""; position: absolute; inset: 0 0 0 38%; z-index: -1;

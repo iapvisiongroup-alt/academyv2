@@ -38,6 +38,7 @@ function updateLocation() {
         '/agentes-ia/': '/servicios/',
         '/software-a-medida/': '/servicios/',
         '/integraciones-api/': '/servicios/',
+        '/produccion-audiovisual/': '/servicios/',
         '/cursos-ia/murcia/': '/cursos/',
     };
     const active = path === '/' && location.hash === '#quienes-somos'

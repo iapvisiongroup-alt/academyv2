@@ -143,6 +143,8 @@ export async function onRequest(context) {
         if (body.confirmed !== true) throw badRequest('Confirma los datos antes de reservar.');
         const result = await createServiceBooking(env, ip, body.booking || {}, {
           privacyConsentAt: new Date().toISOString(),
+          assistantReferral: ['ChatGPT', 'Gemini', 'Copilot', 'Perplexity', 'Claude'].includes(body.assistantReferral)
+            ? body.assistantReferral : '',
           conversation: messages,
         });
         if (!result.ok) return json(result, 409);
@@ -390,6 +392,7 @@ async function saveBooking({ env, accessToken, transaction, booking, slotId, slo
     teamMail: 'pending',
     clientMail: 'pending',
     notes: booking.topic,
+    ...(privacyContext.assistantReferral ? { assistantReferral: privacyContext.assistantReferral } : {}),
     conversationSummary,
     conversationExcerpt,
     privacyConsent: true,
@@ -465,6 +468,7 @@ async function saveBooking({ env, accessToken, transaction, booking, slotId, slo
       phone: booking.phone,
       email: booking.email,
       topic: conversationSummary,
+      assistantReferral: privacyContext.assistantReferral,
       conversationExcerpt,
       date: booking.date,
       time: booking.time,
@@ -530,6 +534,7 @@ function buildInternalBookingEmail(sender, booking) {
           ['Teléfono', booking.phone],
           ['Email', booking.email],
           ['Motivo', booking.topic],
+          ...(booking.assistantReferral ? [['Referencia de IA', booking.assistantReferral]] : []),
           ['Fecha y hora', `${dateLabel} · ${booking.time} · Europe/Madrid`],
           ['Reserva', booking.bookingId],
         ])}

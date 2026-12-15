@@ -82,7 +82,7 @@
 }
 #company .tiles svg { display: none; }
 #company .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding-block: 24px 64px; }
-#company .features :is(iframe, .film-preview) {
+#company :is(.features, .film-case) :is(iframe, .film-preview) {
   display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #101525;
 }
 #company .film-preview { overflow: hidden; position: relative; }
@@ -102,7 +102,7 @@
 }
 #servicios { padding-block: 42px 54px; }
 #company .service-intro { max-width: 860px; line-height: 1.55; margin: 24px 0 0; font-size: var(--body); }
-#company .service-intro a, #company .inside .related { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+#company .service-intro a, #company .related { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 #company .services-heading { margin-bottom: 26px; }
 #company .services-heading h1 { font-size: 38px; }
 #company .services-heading a { display: flex; align-items: center; gap: 6px; color: var(--blue); font-size: var(--button); font-weight: 700; white-space: nowrap; }

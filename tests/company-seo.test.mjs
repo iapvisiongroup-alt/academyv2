@@ -1,13 +1,64 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const origin = 'https://kreateia.com';
 const sitemap = read('public/sitemap.xml');
 const home = read('index.html');
 const services = read('servicios/index.html');
-const offers = ['/agentes-ia/', '/software-a-medida/', '/integraciones-api/'];
+const offers = ['/agentes-ia/', '/software-a-medida/', '/integraciones-api/', '/produccion-audiovisual/'];
+
+test('Catalog lists the actual services and the commercial images have descriptions', () => {
+    const graph = JSON.parse(services.match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1])['@graph'];
+    const catalog = graph.find(node => node['@type'] === 'OfferCatalog');
+    assert.ok(home.includes(catalog['@id']));
+    for (const path of offers) {
+        assert.ok(catalog.itemListElement.some(item => item.itemOffered['@id'] === origin + path + '#service'));
+    }
+    for (const path of ['/', '/servicios/', ...offers]) {
+        const html = read(path.slice(1) + 'index.html');
+        for (const image of html.match(/<img\b[^>]+>/g) || []) assert.match(image, /alt="[^"]+"/);
+    }
+});
+
+test('AI referrals are opt-in, limited to a known name and cleared on opt-out or a new campaign', () => {
+    const data = new Map();
+    const sessionStorage = {
+        setItem: (key, value) => data.set(key, value),
+        removeItem: key => data.delete(key),
+        getItem: key => data.get(key),
+    };
+    let optional = false;
+    const visit = (referrer, search = '') => {
+        const window = {};
+        runInNewContext(read('public/servicios/privacy.js'), {
+            window, sessionStorage, location: { origin, search }, URL, URLSearchParams,
+            localStorage: { getItem: () => JSON.stringify({ version: 2, optional }) },
+            document: { referrer, addEventListener() {}, querySelector: () => ({}) },
+        });
+        return window.kreateiaAssistantReferral;
+    };
+    const first = visit('https://chatgpt.com/c/private');
+    assert.equal(first(), '');
+    assert.equal(data.size, 0);
+    optional = true;
+    assert.equal(first(), 'ChatGPT');
+    assert.deepEqual([...data.values()], ['ChatGPT']);
+    const next = visit(origin + '/servicios/');
+    assert.equal(next(), 'ChatGPT');
+    optional = false;
+    assert.equal(next(), '');
+    assert.equal(data.size, 0);
+    optional = true;
+    assert.equal(visit('https://www.perplexity.ai/')(), 'Perplexity');
+    assert.equal(visit('https://chatgpt.com.example.com/')(), '');
+    assert.equal(visit('', '?utm_source=chatgpt.com')(), 'ChatGPT');
+    assert.equal(visit('https://chatgpt.com/', '?utm_medium=cpc')(), '');
+    assert.equal(visit('https://gemini.google.com/', '?gclid=test')(), '');
+    assert.equal(data.size, 0);
+});
 
 test('Company footer and LocalBusiness point to the same verified location', () => {
     const footer = read('src/partials/company-footer.html');

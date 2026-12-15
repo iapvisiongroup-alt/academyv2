@@ -34,9 +34,22 @@
         "publisher": {
           "@id": "https://kreateia.com/#organization"
         },
+        "mainEntity": { "@id": "https://kreateia.com/servicios/#catalogo" },
         "breadcrumb": {
           "@id": "https://kreateia.com/servicios/#breadcrumb"
         }
+      },
+      {
+        "@type": "OfferCatalog",
+        "@id": "https://kreateia.com/servicios/#catalogo",
+        "name": "Servicios de KreateIA para empresas en España",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://kreateia.com/software-a-medida/#service", "name": "Software a medida", "url": "https://kreateia.com/software-a-medida/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://kreateia.com/agentes-ia/#service", "name": "Reservas IA por WhatsApp y teléfono", "url": "https://kreateia.com/agentes-ia/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://kreateia.com/integraciones-api/#service", "name": "Integración de catálogos por API", "url": "https://kreateia.com/integraciones-api/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://kreateia.com/produccion-audiovisual/#service", "name": "Producción audiovisual con IA", "url": "https://kreateia.com/produccion-audiovisual/" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web, SEO y publicidad", "url": "https://kreateia.com/servicios/#marketing" } }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -78,10 +91,10 @@
           },
           {
             "@type": "Question",
-            "name": "¿Puedo contratar solamente un servicio?",
+            "name": "¿Cómo sé si necesito una aplicación a medida o automatizar una tarea?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Puedes contratar una web, una auditoría SEO, contenido audiovisual, una automatización o una aplicación concreta sin contratar el resto."
+              "text": "Si tu equipo copia pedidos de una tienda a un programa de gestión, primero estudiamos cómo conectarlos. Si cada pedido pasa por varios departamentos que necesitan permisos, avisos y aprobaciones, puede tener sentido un panel a medida."
             }
           },
           {
@@ -129,25 +142,25 @@
       <h2>¿Qué necesita tu negocio?</h2>
       <div class="solutions">
         <article id="software">
-          <img src="/assets/inicio/software.webp" alt="">
+          <img src="/assets/inicio/software.webp" alt="Código de una aplicación en la pantalla de un portátil">
           <h3>Software a medida</h3>
           <p>Aplicaciones para gestionar pedidos, presupuestos e informes. Integramos tu catálogo con tiendas y distribuidores.</p>
           <a href="/software-a-medida/">Ver aplicaciones y automatizaciones <i data-lucide="arrow-up-right"></i></a>
         </article>
         <article id="reservas-ia">
-          <img src="/assets/inicio/agentes.webp" alt="">
+          <img src="/assets/inicio/agentes.webp" alt="Asistente de voz en un teléfono móvil">
           <h3>Agentes de IA</h3>
           <p>Con Reservas IA puedes atender llamadas y mensajes de WhatsApp, consultar la agenda y confirmar citas automáticamente.</p>
           <a href="/agentes-ia/">Ver chatbots y agentes de voz <i data-lucide="arrow-up-right"></i></a>
         </article>
         <article id="produccion">
-          <img src="/assets/inicio/rodaje.webp" alt="">
+          <img src="/assets/inicio/rodaje.webp" alt="Operador de cámara durante un rodaje en estudio">
           <h3>Producción creativa</h3>
           <p>Fotografía de producto, vídeos publicitarios y contenido para redes sociales. Desde el guion hasta el montaje final.</p>
-          <a href="#contacto">Proponer un proyecto <i data-lucide="arrow-up-right"></i></a>
+          <a href="/produccion-audiovisual/">Ver vídeos y producción <i data-lucide="arrow-up-right"></i></a>
         </article>
         <article id="marketing">
-          <img src="/assets/inicio/diseno.webp" alt="" style="object-position:85% center">
+          <img src="/assets/inicio/diseno.webp" alt="Diseñadora trabajando frente a un monitor" style="object-position:85% center">
           <h3>Web, SEO y publicidad</h3>
           <p>Diseñamos páginas web, mejoramos tu posición en búsquedas locales y gestionamos campañas en Google Ads y Meta Ads.</p>
           <a href="#contacto">Hablar de mi web <i data-lucide="arrow-up-right"></i></a>
@@ -157,7 +170,7 @@
     <section class="block soft">
       <div class="wrap">
         <h2>¿Vendes a través de otras tiendas?</h2>
-        <p class="section-copy">Con una <a class="related" href="/integraciones-api/">API de catálogo y dropshipping</a>, cada distribuidor puede consultar sus precios, ver existencias y enviar pedidos desde su propia tienda.</p>
+        <p class="section-copy">Conectamos tu catálogo con las tiendas de tus distribuidores para que consulten sus tarifas, vean las existencias y envíen pedidos. <a class="related" href="/integraciones-api/">Ver el ejemplo de venta por API y dropshipping</a>.</p>
       </div>
     </section>
     <section id="metodo" class="band">
@@ -209,8 +222,8 @@
             <p>No. La primera conversación sirve para entender tu situación, detectar prioridades y confirmar si podemos ofrecerte una solución útil.</p>
           </details>
           <details>
-            <summary>¿Puedo contratar solamente un servicio?</summary>
-            <p>Sí. Puedes contratar una web, una auditoría SEO, contenido audiovisual, una automatización o una aplicación concreta sin contratar el resto.</p>
+            <summary>¿Cómo sé si necesito una aplicación a medida o automatizar una tarea?</summary>
+            <p>Si tu equipo copia pedidos de una tienda a un programa de gestión, primero estudiamos cómo conectarlos. Si cada pedido pasa por varios departamentos que necesitan permisos, avisos y aprobaciones, puede tener sentido un panel a medida.</p>
           </details>
           <details>
             <summary>¿Cuánto cuesta un proyecto?</summary>
@@ -303,6 +316,7 @@
       if (!form.reportValidity()) return;
 
       const data = new FormData(form);
+      const referral = window.kreateiaAssistantReferral?.();
       const message = [
         'Hola, quiero solicitar un diagnóstico para mi empresa.',
         '',
@@ -312,7 +326,8 @@
         'Servicio: ' + data.get('service'),
         'Necesidad: ' + data.get('message'),
         '',
-        'Origen: kreateia.com/servicios/'
+        'Origen: kreateia.com/servicios/',
+        ...(referral ? ['Referencia: ' + referral] : [])
       ].join('\n');
 
       let redirected = false;

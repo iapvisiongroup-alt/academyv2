@@ -116,7 +116,10 @@
         body: JSON.stringify({
           messages: messages.slice(-12), privacyConsent: true,
           ...(action === 'availability' ? { action } : {}),
-          ...(action === 'book' ? { action, confirmed: true, booking } : {}),
+          ...(action === 'book' ? {
+            action, confirmed: true, booking,
+            assistantReferral: window.kreateiaAssistantReferral?.() || undefined,
+          } : {}),
         }),
         signal: AbortSignal.timeout(30000),
       });

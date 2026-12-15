@@ -67,6 +67,7 @@ test('KIRA respects blocks, requires confirmation, and commits a released slot o
     assert.equal(data.writes.length, 3);
     assert.deepEqual(data.writes[0].currentDocument, { updateTime: 't1' });
     assert.match(data.writes[1].update.name, /private_academy_bookings\/service_/);
+    assert.equal(data.writes[1].update.fields.assistantReferral.stringValue, 'ChatGPT');
     assert.match(data.writes[2].update.name, /service_booking_limits/);
     if (conflict) return Response.json({ error: { status: 'ABORTED' } }, { status: 409 });
     commits++;
@@ -81,6 +82,7 @@ test('KIRA respects blocks, requires confirmation, and commits a released slot o
   }
   const booking = { date: action.days[1].date, time: '10:00', name: 'Test', email: 'test@example.com', phone: '600000000', topic: 'Consulta' };
   const submit = (confirmed = true) => ask({
+    assistantReferral: 'ChatGPT',
     action: 'book', booking, confirmed, messages: [{ role: 'user', content: 'Consulta de prueba privada' }],
   }, { GMAIL_SENDER: 'empresas@kreateia.com' }, waitUntil);
   assert.equal((await submit(false)).status, 400);
@@ -102,6 +104,8 @@ test('KIRA respects blocks, requires confirmation, and commits a released slot o
   const internal = mail.find(m => m.headers.startsWith('To: empresas@kreateia.com\r\n'));
   const customer = mail.find(m => m.headers.startsWith('To: test@example.com\r\n'));
   assert.match(internal.html, /Consulta de prueba privada/);
+  assert.match(internal.html, /ChatGPT/);
+  assert.doesNotMatch(customer.html, /ChatGPT/);
   assert.match(internal.html, /usuariospriv\/#agenda/);
   assert.doesNotMatch(customer.html, /Consulta de prueba privada|usuariospriv/);
   assert.match(customer.html, /kreateia-email.png/);

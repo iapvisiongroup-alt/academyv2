@@ -84,6 +84,13 @@
             },
             "logo": "https://kreateia.com/assets/brand/kreateia-horizontal.svg",
             "email": "empresas@kreateia.com",
+            "hasOfferCatalog": { "@id": "https://kreateia.com/servicios/#catalogo" },
+            "subjectOf": {
+              "@type": "CreativeWork",
+              "name": "Entrevista a KreateIA en El Rincón del Comercio",
+              "url": "https://www.youtube.com/watch?v=Q7luR7dc81U",
+              "inLanguage": "es"
+            },
             "areaServed": { "@type": "Country", "name": "España" },
             "address": {
               "@type": "PostalAddress",
@@ -101,7 +108,22 @@
             "url": "https://kreateia.com/",
             "name": "KreateIA | Software a medida, automatización y agentes de IA",
             "isPartOf": { "@id": "https://kreateia.com/#website" },
-            "mainEntity": { "@id": "https://kreateia.com/#organization" }
+            "mainEntity": { "@id": "https://kreateia.com/#organization" },
+            "mentions": [
+              {
+                "@type": "Person",
+                "name": "Jonathan Romero Toro",
+                "affiliation": { "@id": "https://kreateia.com/#organization" },
+                "award": "Premio Creatividad e Innovación Empresarial del Ayuntamiento de Torre Pacheco (2026)"
+              },
+              {
+                "@type": "CreativeWork",
+                "@id": "https://kreateia.com/produccion-audiovisual/#corto",
+                "name": "Corto sobre la historia de Torre Pacheco",
+                "creator": { "@id": "https://kreateia.com/#organization" },
+                "url": "https://www.youtube.com/watch?v=8hZJg8j4R4Y&t=82s"
+              }
+            ]
           }
         ]
       }
@@ -126,15 +148,15 @@
           </div>
           <div class="tiles">
             <a href="/software-a-medida/">
-              <img src="/assets/inicio/software.webp" alt="" width="1024" height="502">
+              <img src="/assets/inicio/software.webp" alt="Código de una aplicación en la pantalla de un portátil" width="1024" height="502">
               <h2>Software <br>a medida</h2><i data-lucide="arrow-up-right"></i>
             </a>
             <a href="/agentes-ia/">
-              <img src="/assets/inicio/agentes.webp" alt="" width="1024" height="502">
+              <img src="/assets/inicio/agentes.webp" alt="Asistente de voz en un teléfono móvil" width="1024" height="502">
               <h2>Agentes <br>de IA</h2><i data-lucide="arrow-up-right"></i>
             </a>
-            <a href="/servicios/#produccion">
-              <img src="/assets/inicio/rodaje.webp" alt="" width="1024" height="766">
+            <a href="/produccion-audiovisual/">
+              <img src="/assets/inicio/rodaje.webp" alt="Operador de cámara durante un rodaje en estudio" width="1024" height="766">
               <h2>Producción <br>creativa</h2><i data-lucide="arrow-up-right"></i>
             </a>
           </div>
@@ -154,7 +176,7 @@
         <section id="quienes-somos" class="wrap">
           <div>
             <h2>Quiénes somos</h2>
-            <p>Somos KreateIA, un equipo de Torre Pacheco, Murcia. Desarrollamos software para empresas de toda España y enseñamos a usar la IA con proyectos reales.</p>
+            <p>En KreateIA desarrollamos software para empresas de toda España desde Torre Pacheco (Murcia). Hemos creado <a class="related" href="/agentes-ia/">Reservas IA</a> para gestionar citas y <a class="related" href="/?page=image">KreateIA Studio</a> para generar imágenes y vídeos. También impartimos cursos prácticos.</p>
             <div class="story award">
               <i data-lucide="trophy"></i>
               <div><h3>Premio Creatividad e Innovación Empresarial</h3>
@@ -171,7 +193,7 @@
           <article>
             <a class="film-preview" href="https://www.youtube.com/watch?v=Q7luR7dc81U"
               aria-label="Reproducir: Entrevista en El Rincón del Comercio">
-              <img src="https://i.ytimg.com/vi/Q7luR7dc81U/sddefault.jpg" alt="" width="640" height="480" loading="lazy" referrerpolicy="no-referrer">
+              <img src="https://i.ytimg.com/vi/Q7luR7dc81U/sddefault.jpg" alt="Entrevista a KreateIA en El Rincón del Comercio" width="640" height="480" loading="lazy" referrerpolicy="no-referrer">
               <i data-lucide="play"></i>
             </a>
             <h2>Entrevista en El Rincón del Comercio</h2>
@@ -180,7 +202,7 @@
           <article>
             <a class="film-preview" href="https://www.youtube.com/watch?v=8hZJg8j4R4Y&amp;t=82s"
               aria-label="Reproducir: El corto del pregón de fiestas de Torre Pacheco">
-              <img src="https://i.ytimg.com/vi/8hZJg8j4R4Y/sddefault.jpg" alt="" width="640" height="480" loading="lazy" referrerpolicy="no-referrer">
+              <img src="https://i.ytimg.com/vi/8hZJg8j4R4Y/sddefault.jpg" alt="Grabación del pregón de Torre Pacheco de 2026" width="640" height="480" loading="lazy" referrerpolicy="no-referrer">
               <i data-lucide="play"></i>
             </a>
             <h2>El corto del pregón de fiestas</h2>

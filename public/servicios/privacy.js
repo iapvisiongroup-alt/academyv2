@@ -1,6 +1,39 @@
 (() => {
   const STORAGE_KEY = 'kreateia_cookie_consent_v2';
   const GOOGLE_TAG_ID = 'AW-18195089658';
+  const REFERRAL_KEY = 'kreateia_ai_referral';
+  const assistants = new Map([
+    ['chatgpt.com', 'ChatGPT'], ['chat.openai.com', 'ChatGPT'],
+    ['gemini.google.com', 'Gemini'], ['copilot.microsoft.com', 'Copilot'],
+    ['perplexity.ai', 'Perplexity'], ['claude.ai', 'Claude'],
+  ]);
+  // Keep only a known label, never the URL, conversation ID or query.
+  function assistantReferral() {
+    try {
+      if (readPreferences()?.optional !== true) {
+        sessionStorage.removeItem(REFERRAL_KEY);
+        return '';
+      }
+      const params = new URLSearchParams(location.search);
+      const ref = document.referrer && new URL(document.referrer);
+      if (!params.has('utm_source') && !params.has('utm_medium') && !params.has('gclid')
+          && ref && ref.origin === location.origin) {
+        const label = sessionStorage.getItem(REFERRAL_KEY);
+        return [...assistants.values()].includes(label) ? label : '';
+      }
+      const medium = params.get('utm_medium')?.toLowerCase();
+      const source = params.get('utm_source') || ref?.hostname || '';
+      const label = !params.has('gclid') && (!medium || ['organic', 'referral'].includes(medium))
+        ? assistants.get(source.toLowerCase().replace(/^www\./, '')) : '';
+      if (label) sessionStorage.setItem(REFERRAL_KEY, label);
+      else sessionStorage.removeItem(REFERRAL_KEY);
+      return label || '';
+    } catch {
+      return '';
+    }
+  }
+  window.kreateiaAssistantReferral = assistantReferral;
+  assistantReferral();
   let preferences = readPreferences();
   let banner = null;
   let modal = null;
@@ -74,7 +107,7 @@
           <label class="cookie-choice">
             <div>
               <strong>Medición y publicidad</strong>
-              <p>Permiten medir campañas de Google Ads y saber qué acciones generan contactos.</p>
+              <p>Permiten medir campañas de Google Ads e identificar consultas y reservas procedentes de asistentes de IA.</p>
             </div>
             <input type="checkbox" data-cookie-optional />
           </label>
@@ -134,6 +167,7 @@
       updatedAt: new Date().toISOString(),
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences));
+    assistantReferral();
     banner?.classList.remove('open');
     closeSettings();
 
