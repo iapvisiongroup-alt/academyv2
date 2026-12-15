@@ -23,5 +23,9 @@
 /kreateedit/
   Cache-Control: no-cache, no-store, must-revalidate
 
+/usuariospriv/*
+  X-Robots-Tag: noindex, nofollow
+
 /kreateedit/*
+  X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache, no-store, must-revalidate

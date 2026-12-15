@@ -18,19 +18,19 @@
       content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; frame-src 'self' https://www.youtube-nocookie.com https://*.firebaseapp.com https://accounts.google.com https://buy.stripe.com https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://buy.stripe.com https://checkout.stripe.com; upgrade-insecure-requests"
     />
 
-    <title>KreateIA | Inteligencia artificial para empresas y cursos de IA</title>
+    <title>KreateIA | Software a medida, automatización y agentes de IA</title>
 
     <meta
       name="description"
       content="Software a medida, agentes de IA, automatización y producción audiovisual para empresas de toda España. Cursos de IA en Torre Pacheco (Murcia) y online."
     />
 
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://kreateia.com/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="KreateIA" />
-    <meta property="og:title" content="KreateIA | Inteligencia artificial para tu negocio" />
+    <meta property="og:title" content="KreateIA | Software a medida y agentes de IA para empresas" />
     <meta
       property="og:description"
       content="Desarrollamos software, automatizamos procesos y formamos a personas y empresas en IA, en Torre Pacheco y online."
@@ -61,13 +61,14 @@
             "publisher": { "@id": "https://kreateia.com/#organization" }
           },
           {
-            "@type": "Organization",
+            "@type": "LocalBusiness",
+            "image": "https://kreateia.com/assets/brand/kreateia-local.jpg",
             "@id": "https://kreateia.com/#organization",
             "name": "KreateIA",
             "url": "https://kreateia.com/",
             "logo": "https://kreateia.com/assets/brand/kreateia-horizontal.svg",
             "email": "empresas@kreateia.com",
-            "areaServed": "ES",
+            "areaServed": { "@type": "Country", "name": "España" },
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "Calle Lino León Martínez, 6",
@@ -78,18 +79,12 @@
             "telephone": "+34614403913"
           },
           {
-            "@type": "SoftwareApplication",
-            "name": "KreateIA Studio",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "Web",
-            "url": "https://kreateia.com/?page=image",
-            "description": "Plataforma profesional de inteligencia artificial para crear imágenes, vídeos y contenido visual generativo.",
-            "creator": { "@id": "https://kreateia.com/#organization" },
-            "offers": {
-              "@type": "Offer",
-              "priceCurrency": "EUR",
-              "availability": "https://schema.org/InStock"
-            }
+            "@type": "WebPage",
+            "@id": "https://kreateia.com/#webpage",
+            "url": "https://kreateia.com/",
+            "name": "KreateIA | Software a medida, automatización y agentes de IA",
+            "isPartOf": { "@id": "https://kreateia.com/#website" },
+            "mainEntity": { "@id": "https://kreateia.com/#organization" }
           }
         ]
       }
@@ -110,14 +105,14 @@
         <section id="servicios" class="wrap">
           <div class="services-heading">
             <h1>Servicios de IA para empresas</h1>
-            <a href="/servicios/">Ver todos <i data-lucide="arrow-up-right"></i></a>
+            <a href="/servicios/">Ver servicios <i data-lucide="arrow-up-right"></i></a>
           </div>
           <div class="tiles">
-            <a href="/servicios/#software">
+            <a href="/software-a-medida/">
               <img src="/assets/inicio/software.webp" alt="" width="1024" height="502">
               <h3>Software<br>a medida</h3><i data-lucide="arrow-up-right"></i>
             </a>
-            <a href="/servicios/#reservas-ia">
+            <a href="/agentes-ia/">
               <img src="/assets/inicio/agentes.webp" alt="" width="1024" height="502">
               <h3>Agentes<br>de IA</h3><i data-lucide="arrow-up-right"></i>
             </a>
@@ -126,6 +121,7 @@
               <h3>Producción<br>creativa</h3><i data-lucide="arrow-up-right"></i>
             </a>
           </div>
+          <p class="service-intro">Desde Torre Pacheco (Murcia) trabajamos con empresas de toda España. Desarrollamos <a href="/software-a-medida/">aplicaciones a medida</a>, conectamos <a href="/integraciones-api/">catálogos y pedidos por API</a> y automatizamos <a href="/agentes-ia/">reservas por WhatsApp y teléfono</a>.</p>
         </section>
         <section id="cursos" class="learning">
           <div class="wrap">

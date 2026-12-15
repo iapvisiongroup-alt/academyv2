@@ -8,6 +8,8 @@
 #company .inside p { margin-top: 12px; color: var(--muted); line-height: 1.55; text-wrap: pretty; }
 .inside :is(.section-copy,.section-lead) { max-width: 760px; font-size: 18px; }
 .inside .feature { position: relative; isolation: isolate; background: var(--base); padding: 64px 0; min-height: 405px; display: grid; align-items: center; }
+.inside .agentes-ia { --base: #e8f4ff; --art: url('/assets/inicio/agentes.webp'); }
+.inside .software-a-medida { --base: #e8f4ff; --art: url('/assets/inicio/software.webp'); }
 .inside .consulting { --base: #e8f4ff; --art: url('/assets/inicio/empresas.webp'); }
 .inside .furniture { --base: #e1eef9; --art: url('/assets/inicio/catalogo.webp'); }
 .feature::before {

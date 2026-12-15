@@ -35,6 +35,8 @@ document.addEventListener('focusin', event => {
 function updateLocation() {
     const path = location.pathname.replace(/index\.html$/, '');
     const destinations = {
+        '/agentes-ia/': '/servicios/',
+        '/software-a-medida/': '/servicios/',
         '/integraciones-api/': '/servicios/',
         '/cursos-ia/murcia/': '/cursos/',
     };

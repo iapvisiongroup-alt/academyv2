@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'node:fs';
 
 const companyPages = [
-    'servicios', 'cursos', 'integraciones-api', 'cursos-ia/murcia',
+    'servicios', 'agentes-ia', 'software-a-medida', 'cursos', 'integraciones-api', 'cursos-ia/murcia',
     'aviso-legal', 'privacidad', 'cookies',
 ];
 
