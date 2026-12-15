@@ -9,6 +9,14 @@
       const query = new URLSearchParams(location.search);
       const page = (query.get('page') || '').toLowerCase().trim();
       document.documentElement.dataset.site = (page && page !== 'home') || query.has('academy_payment') ? 'studio' : 'company';
+      if (document.documentElement.dataset.site === 'company') {
+        const poster = document.createElement('link');
+        poster.rel = 'preload';
+        poster.as = 'image';
+        poster.href = '/assets/inicio/molino.webp';
+        poster.fetchPriority = 'high';
+        document.head.appendChild(poster);
+      }
     </script>
     <link rel="stylesheet" href="/servicios/privacy.css" />
     <link rel="stylesheet" href="/src/styles/company.css" />
