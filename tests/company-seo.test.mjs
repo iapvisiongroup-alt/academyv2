@@ -9,6 +9,17 @@ const home = read('index.html');
 const services = read('servicios/index.html');
 const offers = ['/agentes-ia/', '/software-a-medida/', '/integraciones-api/'];
 
+test('Company footer and LocalBusiness point to the same verified location', () => {
+    const footer = read('src/partials/company-footer.html');
+    const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1])['@graph'];
+    const business = graph.find(node => node['@type'] === 'LocalBusiness');
+    assert.equal(business.address.streetAddress, 'Calle Lino León Martínez, 6B');
+    assert.match(footer, /Lino León Martínez, 6B · Torre Pacheco<\/a>/);
+    assert.ok(footer.includes('href="' + business.hasMap + '"'));
+    assert.equal(new URL(business.hasMap).hostname, 'www.google.com');
+    assert.ok(business.hasMap.includes('!3d' + business.geo.latitude + '!4d' + business.geo.longitude + '!'));
+});
+
 test('Commercial and training pages have distinct, canonical metadata before JS loads', () => {
     const titles = new Set();
     const descriptions = new Set();

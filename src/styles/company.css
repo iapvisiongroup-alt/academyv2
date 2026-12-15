@@ -138,6 +138,7 @@
 #company .home-contact a:hover { box-shadow: 0 6px 26px #03143c55; }
 #company .company-footer { padding-block: 34px; font-size: 14px; }
 .company-footer address { font-style: normal; line-height: 1.75; }
+#company .location-link { text-decoration: underline; text-underline-offset: 3px; }
 [data-site="company"] #site-footer { color: #535c6c; text-align: center; padding: 16px 5%; font-size: 13px; border-top: 1px solid #e8ebf3; }
 [data-site="company"] #site-footer p { margin: 0; }
 #site-footer .footer-cookie-settings { margin-left: 8px; text-decoration: underline; }
