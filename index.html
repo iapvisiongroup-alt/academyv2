@@ -36,7 +36,7 @@
       content="Desarrollamos software, automatizamos procesos y formamos a personas y empresas en IA, en Torre Pacheco y online."
     />
     <meta property="og:url" content="https://kreateia.com/" />
-    <meta property="og:image" content="https://kreateia.com/assets/inicio/negocio.webp" />
+    <meta property="og:image" content="https://kreateia.com/assets/inicio/diseno.webp" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="KreateIA | Inteligencia artificial para tu negocio" />
@@ -44,7 +44,7 @@
       name="twitter:description"
       content="Servicios de IA para empresas y cursos presenciales y online."
     />
-    <meta name="twitter:image" content="https://kreateia.com/assets/inicio/negocio.webp" />
+    <meta name="twitter:image" content="https://kreateia.com/assets/inicio/diseno.webp" />
 
     <meta name="theme-color" content="#ffffff" />
 
@@ -100,68 +100,19 @@
 
   <body>
     <div id="company">
-      <header class="masthead">
-        <div class="wrap">
-          <a class="wordmark" href="/" aria-label="KreateIA, inicio">
-            <img src="/assets/brand/kreateia-horizontal.svg" alt="KreateIA" width="180" height="45">
-          </a>
-          <nav id="company-nav" aria-label="Navegación principal">
-            <a href="#inicio" aria-current="location">Inicio</a>
-            <a href="#servicios">Servicios</a>
-            <a href="#cursos">Cursos</a>
-            <a href="#quienes-somos">Quiénes somos</a>
-            <a class="studio-link" href="/?page=image"><i data-lucide="sparkles"></i>Genera tu contenido</a>
-          </nav>
-          <a class="pill talk" href="#contacto">Hablemos <i data-lucide="arrow-up-right"></i></a>
-          <button type="button" class="menu" aria-label="Menú" aria-expanded="false" aria-controls="company-nav">
-            <i data-lucide="menu"></i><i data-lucide="x"></i>
+      <!-- company-header -->
+      <main>
+        <div id="inicio" class="reel">
+          <video muted loop playsinline preload="none" width="1280" height="720"
+            aria-label="Escenas de nuestro corto sobre la historia de Torre Pacheco"></video>
+          <button type="button" aria-label="Reproducir vídeo" hidden>
+            <i data-lucide="play"></i><i data-lucide="pause"></i>
           </button>
         </div>
-      </header>
-      <main>
-        <section id="inicio" aria-label="KreateIA" aria-roledescription="carrusel">
-          <div class="slides" aria-live="polite">
-            <div class="slide business">
-              <div class="wrap">
-                <h1>Inteligencia<br>artificial<br><span>para tu negocio.</span></h1>
-                <p>Creamos software a medida, automatizamos procesos y formamos a personas y empresas en IA.</p>
-                <div class="actions">
-                  <a class="pill solid" href="/servicios/">Explorar servicios <i data-lucide="arrow-up-right"></i></a>
-                  <a class="pill" href="#cursos">Ver cursos <i data-lucide="arrow-up-right"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="slide learning" hidden>
-              <div class="wrap">
-                <h2>Aprende IA<br>con casos<br><span>de tu día a día.</span></h2>
-                <p>Practica con tus propios proyectos, en nuestra academia de Torre Pacheco o por Zoom.</p>
-                <div class="actions">
-                  <a class="pill solid" href="/cursos/">Presenciales <i data-lucide="arrow-up-right"></i></a>
-                  <a class="pill" href="/?page=academy">Online <i data-lucide="arrow-up-right"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="slide creative" hidden>
-              <div class="wrap">
-                <h2>Genera<br>contenido<br><span>con KreateIA.</span></h2>
-                <p>Crea imágenes, vídeos y música con IA. Monta tus clips en KreateEdit desde el navegador.</p>
-                <div class="actions">
-                  <a class="pill solid" href="/?page=image">Crear imágenes <i data-lucide="arrow-up-right"></i></a>
-                  <a class="pill" href="/?page=video">Crear vídeos <i data-lucide="arrow-up-right"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="wrap slider-tools">
-            <button type="button" aria-label="Anterior"><i data-lucide="arrow-left"></i></button>
-            <button type="button" aria-label="Siguiente"><i data-lucide="arrow-right"></i></button>
-            <span class="number">01</span><span class="rail"></span><span>03</span>
-          </div>
-        </section>
 
         <section id="servicios" class="wrap">
-          <div class="section-title">
-            <h2>Servicios para empresas</h2>
+          <div class="services-heading">
+            <h1>Servicios de IA para empresas</h1>
             <a href="/servicios/">Ver todos <i data-lucide="arrow-up-right"></i></a>
           </div>
           <div class="tiles">
@@ -174,7 +125,7 @@
               <h3>Agentes<br>de IA</h3>
             </a>
             <a href="/servicios/#produccion">
-              <img src="/assets/inicio/produccion.webp" alt="" width="1024" height="502">
+              <img src="/assets/inicio/rodaje.webp" alt="" width="1024" height="766">
               <h3>Producción<br>creativa</h3>
             </a>
           </div>
@@ -220,7 +171,7 @@
             <img loading="lazy" src="/assets/inicio/premio.webp" alt="Placa del Premio Creatividad e Innovación Empresarial de KreateIA" width="990" height="1320">
           </div>
         </section>
-        <section id="contacto">
+        <section id="contacto" class="home-contact">
           <div class="wrap">
             <h2>¿Hablamos?</h2>
             <p>Cuéntanos tu idea y vemos cómo la IA puede ayudarte.</p>
@@ -231,25 +182,9 @@
           </div>
         </section>
       </main>
-      <footer class="wrap company-footer">
-        <a class="wordmark" href="/"><img src="/assets/brand/kreateia-horizontal.svg" alt="KreateIA" width="164" height="41"></a>
-        <address>C/ Lino León Martínez, 6 · Torre Pacheco<br>
-          <a href="tel:+34614403913" data-track="phone_click">+34 614 403 913</a> · <a href="mailto:empresas@kreateia.com" data-track="email_click">empresas@kreateia.com</a>
-        </address>
-        <nav aria-label="Información legal">
-          <a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/cookies/">Cookies</a>
-        </nav>
-      </footer>
+      <!-- company-footer -->
     </div>
-    <div id="app">
-      <footer id="site-footer" class="w-full bg-[#030303] border-t border-white/5 py-5 px-6 z-40 relative flex-shrink-0">
-        <p class="max-w-6xl mx-auto mt-3 text-center md:text-left text-xs leading-relaxed text-white/65">
-          Natalia Grande Gimenez ejerce como autónoma bajo el nombre comercial KreateIA.
-          Jonathan Romero también factura servicios bajo esta marca.
-          <button type="button" class="footer-cookie-settings" data-cookie-settings>Configurar cookies</button>
-        </p>
-      </footer>
-    </div>
+    <div id="app"></div>
     <script type="module" src="/src/entry.js"></script>
   </body>
 </html>

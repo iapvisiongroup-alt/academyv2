@@ -11,7 +11,7 @@ const MAX_BODY_BYTES = 32_000;
 const MAX_BOOKINGS_PER_IP_DAY = 2;
 const MAX_CHAT_REQUESTS_PER_WINDOW = 20;
 const CHAT_RATE_WINDOW_SECONDS = 5 * 60;
-const PRIVACY_POLICY_VERSION = '2026-07-28';
+const PRIVACY_POLICY_VERSION = '2026-12-15';
 const INTERNAL_BOOKING_EMAIL = 'empresas@kreateia.com';
 const ANNUAL_GROUP_START = '2026-09-11';
 const ANNUAL_GROUP_END = '2027-06-25';
@@ -40,69 +40,41 @@ const NATIONAL_HOLIDAYS = {
   '2027-12-25': 'Navidad',
 };
 
-const SYSTEM_PROMPT = `
-Eres KIRA CHAT, el asistente comercial oficial de KreateIA. Responde siempre en español, con frases breves, claras y profesionales.
+const CATALOG = {
+  contact: 'Estamos en C/ Lino León Martínez 6, Torre Pacheco (Murcia). Abrimos de lunes a jueves, de 10 a 14 y de 17 a 20 h. Viernes, sábado y domingo cerrado. Teléfono y WhatsApp: 614 403 913. Email: empresas@kreateia.com.',
+  services: 'Creamos software a medida, webs y tiendas online, integramos catálogos por API y automatizamos tareas. También trabajamos SEO, campañas, fotos de producto y vídeos para redes. Atendemos en Murcia y en remoto en toda España. La consulta inicial es gratuita y presupuestamos según el proyecto. https://kreateia.com/servicios/',
+  automation: 'Reservas IA atiende por teléfono y WhatsApp y automatiza citas. También desarrollamos agentes internos y conectamos aplicaciones, tiendas y catálogos por API. ¿Qué proceso quieres automatizar?',
+  media: 'Producimos fotografía de producto, vídeos publicitarios y contenido para redes. ¿Qué producto o servicio quieres mostrar y en qué canal?',
+  courses: 'En Torre Pacheco puedes empezar con IA desde Cero (69 €) o cursar el programa anual (890 €, una clase semanal de unas 3 horas). También tenemos cursos por Zoom y formación para equipos. ¿Qué te interesa aprender?',
+  classroom: 'Presenciales: IA desde Cero 69 €, Negocios Locales 129 €, Marketing y Redes 129 €, Imagen y Fotografía 169 €, Vídeo 189 €, Automatización 249 €, Agentes 299 €, Gana Dinero con IA 159 € y Programación con Codex y Claude 490 € (6 h, suscripciones aparte). https://kreateia.com/cursos/',
+  online: 'Por Zoom: Diagnóstico IA (30 min, 6,90 €), Express (2 h, 149 €), Creador (4 h, 299 €) y Profesional (6 h, 490 €). https://kreateia.com/?page=academy',
+  training: 'Para empresas ofrecemos media jornada desde 690 € y programa completo desde 1.190 €. ¿Cuántas personas sois y qué tareas queréis mejorar?',
+  studio: 'En «Genera tu contenido» puedes iniciar sesión en KreateIA Studio. Usa KreateImage para fotos, KreateVideo para vídeo, KreateMusic para música y KreateEdit para montar tus clips. Las generaciones consumen créditos. https://kreateia.com/?page=image',
+};
 
-INFORMACIÓN AUTORIZADA:
-- KreateIA está en C/ Lino León Martínez 6, Torre-Pacheco, Murcia.
-- Teléfono y WhatsApp: +34 614 403 913.
-- Email de empresas: empresas@kreateia.com.
-- KreateIA trabaja presencialmente en Murcia y a distancia con empresas de toda España.
-- Servicios: páginas web y landing pages; SEO local y posicionamiento; Google Ads y Meta Ads; marketing digital; automatizaciones con IA; aplicaciones personalizadas; agentes y asistentes internos; fotografía de producto con IA; vídeos publicitarios; anuncios y contenido para redes; consultoría e implantación de IA; formación para empresas.
-- La consulta inicial para servicios es gratuita. El precio de cada proyecto depende del alcance y se entrega por escrito antes de empezar.
-- No prometas posiciones concretas en Google, cifras de ventas, plazos no confirmados ni precios inventados.
-- Cursos online disponibles: Diagnóstico IA 1 a 1 (6,90 €, 30 minutos); IA Express 1 a 1 (149 €, 2 horas); IA Creador (299 €, 4 horas en 3 clases); IA Profesional (490 €, 6 horas en 3 clases).
-- Para cursos presenciales, dirige a https://kreateia.com/cursos/.
-- Para usar el SaaS, dirige a https://kreateia.com/.
+const SYSTEM_PROMPT = `Eres KIRA, asistente de KreateIA. Responde en español claro y breve, sin Markdown.
+Solo responde sobre la empresa, sus cursos, servicios y Studio con estos datos:
+${Object.values(CATALOG).join('\n')}
+No inventes precios, plazos, plazas ni resultados. No pidas credenciales, datos de pago ni datos personales.
+No tienes acceso a cuentas ni puedes confirmar, cambiar o cancelar citas. Para hablar con el equipo indica el botón «Reservar llamada gratuita». Las llamadas no son matrículas ni reservas de clases.
+Si falta información ofrece contacto por WhatsApp al 614 403 913.`;
 
-REGLAS:
-1. Contesta únicamente sobre KreateIA, sus servicios, cursos y cómo contactar o reservar.
-2. Si preguntan por algo ajeno, responde: "Solo puedo ayudarte con los servicios, cursos y reservas de KreateIA."
-3. No inventes información. Si no está arriba, indica que el equipo lo confirmará.
-4. No des asesoramiento legal, médico o financiero.
-5. Si existe intención comercial, ofrece una llamada gratuita.
-6. Para reservar, recopila de uno en uno: nombre, empresa o actividad, teléfono, email, motivo de la llamada, fecha y hora.
-7. Usa consultar_disponibilidad antes de proponer horas. Nunca propongas un hueco que no devuelva esa función.
-8. Resume todos los datos y pregunta "¿Confirmas la reserva?".
-9. Solo llama a reservar_llamada si el usuario acaba de confirmar claramente y confirmed=true.
-10. Después de reservar, comunica fecha, hora y zona horaria Europe/Madrid. No digas que está reservada antes de recibir ok=true.
-`;
+function normalize(text) {
+  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
 
-const TOOLS = [{
-  functionDeclarations: [
-    {
-      name: 'consultar_disponibilidad',
-      description: 'Consulta días y horas libres en la agenda real de KreateIA.',
-      parameters: {
-        type: 'OBJECT',
-        properties: {
-          days: {
-            type: 'INTEGER',
-            description: 'Número de días futuros que se deben consultar, entre 7 y 21.',
-          },
-        },
-      },
-    },
-    {
-      name: 'reservar_llamada',
-      description: 'Reserva una llamada comercial gratuita tras la confirmación explícita del usuario.',
-      parameters: {
-        type: 'OBJECT',
-        required: ['date', 'time', 'name', 'company', 'phone', 'email', 'topic', 'confirmed'],
-        properties: {
-          date: { type: 'STRING', description: 'Fecha YYYY-MM-DD previamente devuelta como disponible.' },
-          time: { type: 'STRING', description: 'Hora HH:MM previamente devuelta como disponible.' },
-          name: { type: 'STRING', description: 'Nombre completo del interesado.' },
-          company: { type: 'STRING', description: 'Empresa, actividad o profesión.' },
-          phone: { type: 'STRING', description: 'Teléfono de contacto.' },
-          email: { type: 'STRING', description: 'Email de contacto.' },
-          topic: { type: 'STRING', description: 'Motivo resumido de la llamada.' },
-          confirmed: { type: 'BOOLEAN', description: 'True solamente tras la confirmación explícita.' },
-        },
-      },
-    },
-  ],
-}];
+function catalogAnswer(text) {
+  if (/donde est|direccion|ubicacion|horario|telefono|contacto|correo|abri|cerrad|whatsapp|como llegar/.test(text)) return CATALOG.contact;
+  if (/studio|saas|credito|kreate(image|video|music|edit)|generar|iniciar sesion/.test(text)) return CATALOG.studio;
+  if (/formacion.*empresa|curso.*(empresa|equipo)/.test(text)) return CATALOG.training;
+  if (/zoom|online|distancia/.test(text)) return CATALOG.online;
+  if (/presencial|codex|claude|programacion/.test(text)) return CATALOG.classroom;
+  if (/curso|academia|aprend|formacion|clase|anual/.test(text)) return CATALOG.courses;
+  if (/automat|reservas ia|agente|chatbot|api|catalogo/.test(text)) return CATALOG.automation;
+  if (/fotos?|audiovisual|video|redes/.test(text)) return CATALOG.media;
+  if (/servicio|web|seo|marketing|empresa|presupuesto|software|apps?|publicidad|clientes/.test(text)) return CATALOG.services;
+  return 'Puedo orientarte sobre servicios para empresas, cursos y KreateIA Studio. Para una consulta más concreta, reserva una llamada gratuita o escribe al 614 403 913.';
+}
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -116,6 +88,7 @@ export async function onRequest(context) {
       ok: true,
       service: 'KIRA CHAT',
       geminiConfigured: Boolean(env.GEMINI_API_KEY),
+      workersAIConfigured: Boolean(env.AI?.run),
       firebaseConfigured: Boolean(
         env.FIREBASE_PROJECT_ID
         && env.FIREBASE_CLIENT_EMAIL
@@ -151,12 +124,6 @@ export async function onRequest(context) {
       return json({ ok: false, error: 'La conversación es demasiado grande.' }, 413);
     }
 
-    requireEnv(env, [
-      'GEMINI_API_KEY',
-      'FIREBASE_PROJECT_ID',
-      'FIREBASE_CLIENT_EMAIL',
-      'FIREBASE_PRIVATE_KEY',
-    ]);
 
     const body = await request.json().catch(() => null);
     if (body?.privacyConsent !== true) {
@@ -167,134 +134,69 @@ export async function onRequest(context) {
     }
 
     const messages = sanitizeMessages(body?.messages);
-    if (!messages.length) {
-      return json({ ok: false, error: 'Escribe un mensaje para continuar.' }, 400);
-    }
-
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-    const model = String(env.GEMINI_MODEL || 'gemini-flash-lite-latest').trim();
-    const contents = messages.map(message => ({
-      role: message.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: message.content }],
-    }));
-
-    const first = await callGemini(env.GEMINI_API_KEY, model, {
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents,
-      tools: TOOLS,
-      toolConfig: { functionCallingConfig: { mode: 'AUTO' } },
-      generationConfig: {
-        temperature: 0.2,
-        maxOutputTokens: 500,
-      },
-    });
-
-    const modelContent = first?.candidates?.[0]?.content;
-    if (!modelContent?.parts?.length) {
-      throw new Error('Gemini no devolvió una respuesta válida.');
-    }
-
-    const functionPart = modelContent.parts.find(part => part.functionCall);
-    if (!functionPart) {
+    const question = normalize(lastUserMessage(messages));
+    const wantsCall = /agendar|concertar|pedir cita|reservar (una )?(llamada|cita|reunion)|reunirnos|disponibilidad para (una )?llamada|quiero que me llam/.test(question);
+    if (body.action === 'book' || body.action === 'availability' || (!body.action && wantsCall)) {
+      requireEnv(env, ['FIREBASE_PROJECT_ID', 'FIREBASE_CLIENT_EMAIL', 'FIREBASE_PRIVATE_KEY']);
+      if (body.action === 'book') {
+        if (body.confirmed !== true) throw badRequest('Confirma los datos antes de reservar.');
+        const result = await createServiceBooking(env, ip, body.booking || {}, {
+          privacyConsentAt: new Date().toISOString(),
+          conversation: messages,
+        });
+        if (!result.ok) return json(result, 409);
+        queueBookingEmails(context, env, result.notification);
+        const { date, time } = result.booking;
+        return json({
+          ok: true,
+          reply: `Llamada confirmada para el ${formatSpanishDate(date)} a las ${time} (hora peninsular). Nuestro equipo te llamará al teléfono indicado.`,
+          action: { type: 'booking', booking: result.booking },
+        });
+      }
+      const { days, timezone } = await getAvailability(env, 21);
       return json({
         ok: true,
-        reply: extractText(modelContent) || '¿En qué servicio de KreateIA puedo ayudarte?',
+        reply: days.length ? 'Elige día y hora para la llamada. Horario peninsular español.' : 'No hay horas libres en las próximas tres semanas. Escríbenos al 614 403 913.',
+        action: { type: 'availability', timezone, days },
       });
     }
-
-    const functionCall = functionPart.functionCall;
-    const toolResult = await executeTool({
-      env,
-      ip,
-      name: functionCall.name,
-      args: functionCall.args || {},
-      lastUserMessage: lastUserMessage(messages),
-      privacyConsentAt: cleanText(body?.privacyConsentAt, 40) || new Date().toISOString(),
-      conversation: messages,
-    });
-
-    if (functionCall.name === 'reservar_llamada' && toolResult.ok && toolResult.notification) {
-      const notification = toolResult.notification;
-      delete toolResult.notification;
-      queueBookingEmails(context, env, notification);
+    if (!question) throw badRequest('Escribe un mensaje para continuar.');
+    if (env.GEMINI_API_KEY) {
+      try {
+        const response = await callGemini(env.GEMINI_API_KEY, String(env.GEMINI_MODEL || 'gemini-flash-lite-latest').trim(), {
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          contents: messages.map(message => ({
+            role: message.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: message.content }],
+          })),
+          generationConfig: { temperature: 0.2, maxOutputTokens: 700 },
+        });
+        const reply = extractText(response?.candidates?.[0]?.content);
+        if (reply) return json({ ok: true, reply });
+      } catch {
+        console.warn('KIRA: Gemini no disponible');
+      }
     }
-
-    const second = await callGemini(env.GEMINI_API_KEY, model, {
-      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents: [
-        ...contents,
-        modelContent,
-        {
-          role: 'user',
-          parts: [{
-            functionResponse: {
-              name: functionCall.name,
-              response: toolResult,
-            },
-          }],
-        },
-      ],
-      tools: TOOLS,
-      toolConfig: { functionCallingConfig: { mode: 'NONE' } },
-      generationConfig: {
-        temperature: 0.15,
-        maxOutputTokens: 500,
-      },
-    });
-
-    const reply = extractText(second?.candidates?.[0]?.content)
-      || (toolResult.ok ? 'Operación realizada correctamente.' : toolResult.error);
-
-    return json({
-      ok: true,
-      reply,
-      action: publicToolResult(functionCall.name, toolResult),
-    });
+    if (env.AI?.run) {
+      try {
+        const answer = await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fp8', {
+          messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages.slice(-8)],
+          temperature: 0.2,
+          max_tokens: 320,
+        });
+        const reply = answer?.response?.trim();
+        if (reply) return json({ ok: true, reply, source: 'workers-ai' });
+      } catch {
+        console.warn('KIRA: Workers AI no disponible');
+      }
+    }
+    return json({ ok: true, reply: catalogAnswer(question), source: 'catalog' });
   } catch (error) {
-    console.error(JSON.stringify({
-      event: 'services_assistant_error',
-      message: error?.message || 'unknown',
-    }));
-
-    const missingGemini = String(error?.message || '').includes('GEMINI_API_KEY');
-    return json({
-      ok: false,
-      error: missingGemini
-        ? 'El asistente se está terminando de configurar. Puedes escribirnos por WhatsApp al 614 403 913.'
-        : 'No he podido responder ahora. Puedes escribirnos por WhatsApp al 614 403 913.',
-    }, missingGemini ? 503 : 500);
+    if (error.status === 400) return json({ ok: false, error: error.message }, 400);
+    console.error('KIRA: error de agenda', error?.message);
+    return json({ ok: false, error: 'No se pudo comprobar la agenda. Contacta con el equipo por WhatsApp al 614 403 913.' }, 503);
   }
-}
-
-async function executeTool({
-  env,
-  ip,
-  name,
-  args,
-  lastUserMessage: lastMessage,
-  privacyConsentAt,
-  conversation,
-}) {
-  if (name === 'consultar_disponibilidad') {
-    return getAvailability(env, clamp(Number(args.days || 14), 7, 21));
-  }
-
-  if (name === 'reservar_llamada') {
-    if (args.confirmed !== true || !hasExplicitConfirmation(lastMessage)) {
-      return {
-        ok: false,
-        error: 'La reserva necesita una confirmación explícita del usuario.',
-        needsConfirmation: true,
-      };
-    }
-
-    return createServiceBooking(env, ip, args, {
-      privacyConsentAt,
-      conversation,
-    });
-  }
-
-  return { ok: false, error: 'Función no autorizada.' };
 }
 
 async function callGemini(apiKey, model, payload) {
@@ -303,6 +205,7 @@ async function callGemini(apiKey, model, payload) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(12000),
   });
   const data = await response.json().catch(() => ({}));
 
@@ -352,7 +255,7 @@ async function getAvailability(env, daysToShow) {
       const slotId = slotDocId(date, time);
       const occupied = activeSlot(slotMap[slotId]);
       const slotBlock = activeBlock(blockMap[slotId]);
-      const unavailable = weekday === 0
+      const unavailable = weekday === 5 || weekday === 0
         || weekday === 6
         || Boolean(holiday)
         || Boolean(dayBlock)
@@ -383,7 +286,7 @@ async function createServiceBooking(env, ip, args, privacyContext = {}) {
   const conversationSummary = cleanText(booking.topic, 700);
   const conversationExcerpt = buildConversationExcerpt(privacyContext.conversation);
 
-  if (weekdayForDate(booking.date) === 0 || weekdayForDate(booking.date) === 6) {
+  if ([0, 5, 6].includes(weekdayForDate(booking.date))) {
     return { ok: false, error: 'Ese día no está disponible.' };
   }
   if (NATIONAL_HOLIDAYS[booking.date]) {
@@ -407,20 +310,49 @@ async function createServiceBooking(env, ip, args, privacyContext = {}) {
   const slotBlockPath = collectionDocPath(env, 'academy_availability_blocks', slotId);
   const slotPath = collectionDocPath(env, 'academy_slots', slotId);
 
-  const [dayBlockDoc, slotBlockDoc, slotDoc] = await Promise.all([
-    getFirestoreDoc(env, accessToken, dayBlockPath),
-    getFirestoreDoc(env, accessToken, slotBlockPath),
-    getFirestoreDoc(env, accessToken, slotPath),
-  ]);
-
-  if (activeBlock(dayBlockDoc)) return { ok: false, error: 'Ese día está bloqueado.' };
-  if (activeBlock(slotBlockDoc)) return { ok: false, error: 'Ese horario está bloqueado.' };
-  if (activeSlot(slotDoc)) return { ok: false, error: 'Ese horario acaba de ser reservado. Elige otro.' };
-
   const ipHash = await sha256(`${ip}|${madridToday()}`);
   const limitId = `${madridToday()}_${ipHash.slice(0, 32)}`;
   const limitPath = collectionDocPath(env, 'service_booking_limits', limitId);
-  const limitDoc = await getFirestoreDoc(env, accessToken, limitPath);
+
+  // The slot and both manual blocks must still match when the booking commits.
+  const paths = [dayBlockPath, slotBlockPath, slotPath, limitPath];
+  const response = await fetch(`${firestoreBase(env)}:batchGet`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ documents: paths, newTransaction: { readWrite: {} } }),
+  });
+  if (!response.ok) throw new Error('No se pudo verificar el horario.');
+  const rows = await response.json();
+  const transaction = rows.find(row => row.transaction)?.transaction;
+  if (!transaction) throw new Error('No se pudo iniciar la reserva.');
+  let committed = false;
+  try {
+    const docs = paths.map(path => {
+      const row = rows.find(row => row.found?.name === path || row.missing === path);
+      if (!row) throw new Error('La comprobación de la agenda está incompleta.');
+      return row.found;
+    });
+    const [dayBlockDoc, slotBlockDoc, slotDoc, limitDoc] = docs;
+    if (activeBlock(dayBlockDoc)) return { ok: false, error: 'Ese día está bloqueado.' };
+    if (activeBlock(slotBlockDoc)) return { ok: false, error: 'Ese horario está bloqueado.' };
+    if (activeSlot(slotDoc)) return { ok: false, error: 'Ese horario acaba de ser reservado. Elige otro.' };
+    const result = await saveBooking({ env, accessToken, transaction, booking, slotId, slotPath, slotDoc,
+      limitPath, limitDoc, conversationSummary, conversationExcerpt, privacyContext });
+    committed = result.ok;
+    return result;
+  } finally {
+    if (!committed) {
+      await fetch(`${firestoreBase(env)}:rollback`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ transaction }),
+      }).catch(() => {});
+    }
+  }
+}
+
+async function saveBooking({ env, accessToken, transaction, booking, slotId, slotPath, slotDoc,
+  limitPath, limitDoc, conversationSummary, conversationExcerpt, privacyContext }) {
   const limitData = limitDoc ? fromFields(limitDoc.fields || {}) : {};
   const currentCount = Number(limitData.count || 0);
 
@@ -500,12 +432,14 @@ async function createServiceBooking(env, ip, args, privacyContext = {}) {
 
   try {
     await commitWrites(env, accessToken, [
-      createWrite(slotPath, slotData),
+      { update: { name: slotPath, fields: toFields(slotData) },
+        currentDocument: slotDoc ? { updateTime: slotDoc.updateTime } : { exists: false } },
       createWrite(bookingPath, bookingData),
       limitWrite,
-    ]);
+    ], transaction);
   } catch (error) {
-    if (String(error?.message || '').includes('FAILED_PRECONDITION')
+    if (String(error?.message || '').includes('ABORTED')
+      || String(error?.message || '').includes('FAILED_PRECONDITION')
       || String(error?.message || '').includes('ALREADY_EXISTS')) {
       return { ok: false, error: 'Ese horario acaba de ser reservado. Elige otro.' };
     }
@@ -758,17 +692,18 @@ function validateBookingArgs(args) {
   const date = String(args.date || '').trim();
   const time = String(args.time || '').trim();
   const name = cleanText(args.name, 80);
-  const company = cleanText(args.company, 120);
-  const phone = String(args.phone || '').trim().slice(0, 24);
+  const company = cleanText(args.company, 120) || 'Particular';
+  const phone = String(args.phone || '').trim();
   const email = String(args.email || '').trim().toLowerCase().slice(0, 160);
   const topic = cleanText(args.topic, 700);
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw badRequest('Fecha no válida.');
+  if (addDays(date, 0) !== date) throw badRequest('Fecha no válida.');
   if (!ALLOWED_TIMES.includes(time)) throw badRequest('Hora no válida.');
-  if (name.length < 2) throw badRequest('Falta el nombre completo.');
+  if (name.length < 2 || /[\r\n]/.test(name)) throw badRequest('Falta el nombre completo.');
   if (company.length < 2) throw badRequest('Falta la empresa o actividad.');
-  if (!/^[+\d][\d\s()-]{6,22}$/.test(phone)) throw badRequest('Teléfono no válido.');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw badRequest('Email no válido.');
+  if (!/^[+\d][\d\s()-]{6,22}$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, ''))) throw badRequest('Teléfono no válido.');
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) throw badRequest('Email no válido.');
   if (topic.length < 4) throw badRequest('Falta el motivo de la llamada.');
 
   return { date, time, name, company, phone, email, topic };
@@ -790,15 +725,6 @@ function sanitizeMessages(rawMessages) {
   return result;
 }
 
-function publicToolResult(name, result) {
-  if (name === 'consultar_disponibilidad' && result.ok) {
-    return { type: 'availability', timezone: result.timezone, days: result.days };
-  }
-  if (name === 'reservar_llamada' && result.ok) {
-    return { type: 'booking', booking: result.booking };
-  }
-  return { type: 'notice', ok: false, error: result.error || 'No se pudo completar la acción.' };
-}
 
 function extractText(content) {
   return (content?.parts || [])
@@ -815,13 +741,6 @@ function lastUserMessage(messages) {
   return '';
 }
 
-function hasExplicitConfirmation(value) {
-  const normalized = String(value || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-  return /\b(confirmo|confirmar|si[, ]+confirmo|de acuerdo|correcto|adelante|reservala|reserva)\b/.test(normalized);
-}
 
 function activeBlock(doc) {
   if (!doc) return null;
@@ -921,24 +840,14 @@ async function batchGetDocuments(env, accessToken, collectionName, ids) {
   return result;
 }
 
-async function getFirestoreDoc(env, accessToken, documentPath) {
-  const response = await fetch(`https://firestore.googleapis.com/v1/${documentPath}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  });
-  if (response.status === 404) return null;
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data?.error?.message || 'No se pudo leer la agenda.');
-  return data;
-}
-
-async function commitWrites(env, accessToken, writes) {
+async function commitWrites(env, accessToken, writes, transaction) {
   const response = await fetch(`${firestoreBase(env)}:commit`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${accessToken}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ writes }),
+    body: JSON.stringify({ writes, transaction }),
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -1090,9 +999,6 @@ function cleanText(value, maxLength = 1200) {
     .slice(0, maxLength);
 }
 
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, Number.isFinite(value) ? value : min));
-}
 
 function requireEnv(env, keys) {
   const missing = keys.filter(key => !env[key]);

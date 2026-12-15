@@ -1,16 +1,22 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-site="company">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kreateia.com/privacidad/" />
-  <link rel="stylesheet" href="/legal.css" />
   <title>Política de privacidad | KreateIA</title>
+  <link rel="icon" type="image/webp" href="/assets/inicio/simbolo.webp">
+  <link rel="stylesheet" href="/servicios/privacy.css">
+  <link rel="stylesheet" href="/src/styles/company.css">
+  <link rel="stylesheet" href="/src/styles/sections.css">
+  <script src="/servicios/privacy.js" defer></script>
+
 </head>
 <body>
-  <header class="legal-header"><nav class="legal-nav"><a class="legal-brand" href="/">Kreate<span>IA</span></a><a class="legal-back" href="/servicios/">Volver a servicios</a></nav></header>
-  <main class="legal-shell">
+  <div id="company">
+    <!-- company-header -->
+    <main class="legal-shell">
     <div class="legal-title"><small>Información y derechos</small><h1>Política de privacidad</h1></div>
     <article class="legal-content">
       <h2>1. Responsable del tratamiento</h2>
@@ -29,10 +35,10 @@
       </ul>
 
       <h2>4. Funcionamiento de KIRA CHAT</h2>
-      <p>KIRA es un asistente automatizado que utiliza Gemini de Google para generar respuestas limitadas a los servicios, cursos y reservas de KreateIA. Si confirmas una reserva, conservamos un resumen comercial y un extracto limitado de los últimos mensajes para preparar la llamada. KIRA no debe utilizarse para decisiones legales, médicas o financieras.</p>
+      <p>KIRA utiliza Google Gemini y, si no está disponible, Cloudflare Workers AI para responder a tus mensajes sobre KreateIA. Los campos del formulario de reserva no se envían a los modelos. Si confirmas una llamada, guardamos el motivo y un extracto de los últimos mensajes para prepararla y avisamos al equipo por correo. KIRA no debe utilizarse para decisiones legales, médicas o financieras.</p>
 
       <h2>5. Destinatarios y encargados</h2>
-      <p>Usamos proveedores necesarios para prestar el servicio: Google Cloud/Gemini y Gmail, Firebase para datos y agenda, y Cloudflare para alojamiento y seguridad. Stripe se utiliza en los procesos de pago de otras áreas. Estos proveedores actúan conforme a sus contratos y medidas de protección de datos.</p>
+      <p>Usamos proveedores necesarios para prestar el servicio: Google Cloud/Gemini y Gmail, Firebase para datos y agenda, y Cloudflare para alojamiento, seguridad y respuestas de IA. Stripe se utiliza en los procesos de pago de otras áreas. Estos proveedores actúan conforme a sus contratos y medidas de protección de datos.</p>
 
       <h2>6. Conservación</h2>
       <p>Las consultas no confirmadas solo permanecen en el navegador durante la sesión. Los datos de reservas y su resumen se conservan durante el tiempo necesario para atender la relación comercial y, con carácter general, un máximo de 24 meses desde el último contacto, salvo obligación legal o solicitud de supresión aplicable.</p>
@@ -45,5 +51,9 @@
       <p class="legal-update">Última actualización: 28 de julio de 2026 · Versión 2026-07-28.</p>
     </article>
   </main>
+    <!-- company-footer -->
+  </div>
+
+  <script type="module" src="/src/company.js"></script>
 </body>
 </html>

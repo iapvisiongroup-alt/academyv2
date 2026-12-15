@@ -1,14 +1,13 @@
-import { createIcons, ArrowLeft, ArrowRight, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X } from 'lucide';
+import { createIcons, ArrowDown, Pause, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X } from 'lucide';
 
 createIcons({
-    icons: { ArrowLeft, ArrowRight, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X },
+    icons: { ArrowDown, Pause, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X },
     attrs: { 'aria-hidden': 'true' },
 });
 
 const menu = document.querySelector('.masthead .menu');
 const nav = document.getElementById('company-nav');
-const links = [...nav.querySelectorAll('a[href^="#"]')];
-const sections = links.map(link => document.querySelector(link.hash));
+const links = [...nav.querySelectorAll('a:not(.studio-link)')];
 
 function setMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
@@ -33,27 +32,68 @@ document.querySelector('.masthead').addEventListener('focusout', event => {
 });
 
 function updateLocation() {
-    const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * 0.35);
-    links.forEach((link, index) => {
-        if (index === active) link.setAttribute('aria-current', 'location');
+    const path = location.pathname.replace(/index\.html$/, '');
+    const destinations = {
+        '/integraciones-api/': '/servicios/',
+        '/cursos-ia/murcia/': '/cursos/',
+    };
+    const active = path === '/' && location.hash === '#quienes-somos'
+        ? '/#quienes-somos'
+        : destinations[path] || path;
+    links.forEach(link => {
+        if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
     });
+    setMenu(false);
 }
-window.addEventListener('scroll', updateLocation, { passive: true });
+window.addEventListener('hashchange', updateLocation);
+window.addEventListener('pageshow', updateLocation);
 updateLocation();
 
-const slides = [...document.querySelectorAll('#inicio .slide')];
-const tools = document.querySelector('.slider-tools');
-let current = 0;
-tools.querySelectorAll('button').forEach((button, index) => {
-    button.addEventListener('click', () => {
-        slides[current].hidden = true;
-        current = (current + (index ? 1 : -1) + slides.length) % slides.length;
-        slides[current].hidden = false;
-        tools.querySelector('.number').textContent = String(current + 1).padStart(2, '0');
-        tools.style.setProperty('--slide', current);
+const reel = document.querySelector('.reel video');
+if (reel) {
+    const control = reel.nextElementSibling;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let wanted = !reduced.matches && !navigator.connection?.saveData;
+    let visible = false;
+
+    function syncVideo() {
+        if (wanted && visible && !document.hidden) {
+            reel.play().catch(() => { if (reel.paused) updateControl(); });
+        } else {
+            reel.pause();
+        }
+    }
+
+    function updateControl() {
+        control.classList.toggle('playing', !reel.paused);
+        control.setAttribute('aria-label', reel.paused ? 'Reproducir vídeo' : 'Pausar vídeo');
+    }
+
+    reel.addEventListener('play', updateControl);
+    reel.addEventListener('pause', updateControl);
+    reel.addEventListener('error', () => {
+        reel.hidden = true;
+        control.hidden = true;
     });
-});
+    reel.muted = true;
+    reel.poster = '/assets/inicio/molino.webp';
+    reel.src = '/assets/inicio/pacheco.mp4';
+    control.hidden = false;
+    control.addEventListener('click', () => {
+        wanted = reel.paused;
+        syncVideo();
+    });
+    document.addEventListener('visibilitychange', syncVideo);
+    reduced.addEventListener('change', () => {
+        wanted = !reduced.matches;
+        syncVideo();
+    });
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncVideo();
+    }).observe(reel);
+}
 
 document.querySelectorAll('#company [data-track]').forEach(link => {
     link.addEventListener('click', () => window.gtag?.('event', link.dataset.track, {

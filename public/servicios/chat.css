@@ -12,7 +12,7 @@
 .kia-chat-launcher {
   position: fixed;
   right: 20px;
-  bottom: 82px;
+  bottom: 20px;
   z-index: 120;
   min-height: 58px;
   display: inline-flex;
@@ -72,11 +72,13 @@
   position: fixed;
   right: 20px;
   bottom: 20px;
-  z-index: 150;
+  z-index: 10000;
+  color: var(--kia-ink);
+  font: 14px/1.45 Inter, system-ui, sans-serif;
   width: min(450px, calc(100vw - 40px));
   height: min(720px, calc(100vh - 40px));
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
   visibility: hidden;
   border: 1px solid rgba(220, 229, 240, .92);
@@ -306,14 +308,6 @@
   50% { opacity: 1; transform: translateY(-2px); }
 }
 
-.kia-quick-title {
-  width: 100%;
-  margin: 3px 0 2px;
-  color: var(--kia-muted);
-  font-size: 10px;
-  font-weight: 950;
-  text-transform: uppercase;
-}
 
 .kia-quick-actions {
   display: grid;
@@ -352,32 +346,6 @@
   transform: none;
 }
 
-.kia-quick-icon {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  color: var(--kia-blue-dark);
-  background: #e7f0ff;
-  font-size: 13px;
-  font-weight: 950;
-}
-
-.kia-quick.booking {
-  grid-column: 1 / -1;
-  min-height: 48px;
-  border-color: #f0cd55;
-  color: #493500;
-  background: #fff7d6;
-}
-
-.kia-quick.booking .kia-quick-icon {
-  color: #493500;
-  background: var(--kia-yellow);
-}
 
 .kia-privacy-consent {
   display: grid;
@@ -419,45 +387,45 @@
   box-shadow: 0 0 0 3px rgba(255, 201, 40, .2);
 }
 
-.kia-slot-list {
-  margin: 4px 0 15px 34px;
-  border: 1px solid var(--kia-line);
+[data-site="studio"] .kia-chat-launcher, .kia-chat-panel [hidden], .kia-chat-launcher[hidden] { display: none; }
+.kia-chat-panel, .kia-chat-panel *, .kia-chat-launcher { box-sizing: border-box; }
+.kia-chat-panel :is(button,input,textarea,select) { font-family: inherit; }
+.kia-book, .kia-cancel {
+  display: block;
+  width: 100%;
+  border: none;
   border-radius: 8px;
-  padding: 12px;
-  background: #fff;
-}
-
-.kia-slot-day {
-  margin: 9px 0 7px;
-  color: #40546d;
-  font-size: 10px;
-  font-weight: 950;
-  text-transform: uppercase;
-}
-
-.kia-slot-day:first-child {
-  margin-top: 0;
-}
-
-.kia-slot {
-  min-width: 70px;
-  min-height: 35px;
-  margin: 0 5px 5px 0;
-  border: 1px solid #c7d7ed;
-  border-radius: 6px;
-  padding: 7px 10px;
-  color: var(--kia-blue-dark);
-  background: #f7faff;
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 900;
-}
-
-.kia-slot:hover {
-  border-color: var(--kia-blue);
-  color: #fff;
+  padding: 11px;
   background: var(--kia-blue);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
+.kia-cancel { background: white; color: var(--kia-blue-dark); }
+.kia-book:hover { background: var(--kia-blue-dark); }
+.kia-book:disabled { opacity: .6; }
+.kia-chat-compose .kia-book { margin-bottom: 10px; }
+.kia-booking { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.kia-booking label { font-size: 13px; font-weight: 650; }
+.kia-booking .wide { grid-column: 1 / -1; }
+.kia-booking :is(input,textarea,select) {
+  display: block;
+  background: white;
+  width: 100%;
+  color: var(--kia-ink);
+  padding: 9px;
+  border: 1px solid #becde1;
+  border-radius: 6px;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.kia-message a, .kia-contact-link { text-decoration: underline; overflow-wrap: anywhere; }
+.kia-contact-link { color: var(--kia-blue-dark); }
+.kia-chat-panel .kia-privacy-consent { font-size: 12px; }
+.kia-chat-panel .kia-chat-input::placeholder { font-size: 13px; }
+.kia-chat-panel .kia-quick:disabled { opacity: .73; }
 
 .kia-chat-compose {
   border-top: 1px solid var(--kia-line);
@@ -532,14 +500,16 @@
 @media (max-width: 640px) {
   .kia-chat-launcher {
     right: 12px;
-    bottom: 76px;
-    min-height: 54px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    min-height: 44px;
+    padding: 6px 6px 6px 12px;
+    gap: 8px;
   }
 
   .kia-chat-panel {
     inset: 0;
     width: 100%;
-    height: 100%;
+    height: 100dvh;
     max-width: none;
     max-height: none;
     border: 0;
@@ -560,21 +530,10 @@
     padding: 15px;
   }
 
-  .kia-quick-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .kia-quick.booking {
-    grid-column: auto;
-  }
-
-  .kia-message {
-    max-width: 88%;
-  }
-
-  .kia-slot-list {
-    margin-left: 0;
-  }
+  .kia-chat-launcher small { display: none; }
+  .kia-message { max-width: 88%; }
+  .kia-chat-input { font-size: 16px; }
+  .kia-booking { grid-template-columns: 1fr; }
 
   .kia-chat-compose {
     padding-bottom: max(10px, env(safe-area-inset-bottom));

@@ -1,0 +1,74 @@
+<button
+    class="kia-chat-launcher"
+    type="button"
+    data-kia-chat-launcher
+    aria-expanded="false"
+    aria-controls="kia-chat-panel"
+  >
+    <span class="kia-chat-launcher-copy">
+      <strong>KIRA CHAT</strong>
+      <small>Pregunta o reserva una llamada</small>
+    </span>
+    <span class="kia-chat-launcher-arrow" aria-hidden="true">↑</span>
+  </button>
+
+  <aside
+    id="kia-chat-panel"
+    class="kia-chat-panel"
+    data-kia-chat-panel
+    aria-hidden="true"
+    aria-label="KIRA CHAT"
+  >
+    <header class="kia-chat-head">
+      <div class="kia-chat-agent">
+        <div class="kia-chat-agent-copy">
+          <span class="kia-chat-brand">KREATEIA</span>
+          <strong>KIRA CHAT</strong>
+          <span>Servicios, cursos y KreateIA Studio</span>
+          <span class="kia-chat-status">Asistente virtual</span>
+        </div>
+      </div>
+      <button class="kia-chat-close" type="button" data-kia-chat-close aria-label="Cerrar chat">×</button>
+    </header>
+
+    <div class="kia-chat-body" data-kia-chat-body aria-live="polite">
+      <div class="kia-welcome" data-kia-welcome>
+        <span class="kia-welcome-label">Cuéntanos qué necesitas</span>
+        <p>Puedo orientarte sobre KreateIA o buscar una hora para que nuestro equipo te llame.</p>
+      </div>
+      <div class="kia-quick-actions" data-kia-quick-actions>
+        <button class="kia-quick" type="button" data-kia-quick="¿Qué servicios ofrecéis para empresas?">Servicios para empresas</button>
+        <button class="kia-quick" type="button" data-kia-quick="¿Qué cursos de IA tenéis?">Cursos de IA</button>
+        <button class="kia-quick" type="button" data-kia-quick="¿Cómo uso KreateIA Studio?">KreateIA Studio</button>
+        <button class="kia-quick" type="button" data-kia-quick="¿Dónde estáis y qué horario tenéis?">Horario y contacto</button>
+      </div>
+      <label class="kia-privacy-consent" data-kia-privacy-notice>
+        <input type="checkbox" data-kia-privacy-consent />
+        <span>
+          Acepto que KreateIA trate los datos que escriba para responder mi consulta y,
+          si reservo, gestionar la cita y enviarme su confirmación.
+          <a href="/privacidad/" target="_blank" rel="noopener">Leer privacidad</a>.
+        </span>
+      </label>
+    </div>
+
+    <div class="kia-chat-compose">
+      <button class="kia-book" type="button" data-kia-book>Reservar llamada gratuita</button>
+      <form class="kia-chat-form" data-kia-chat-form>
+        <textarea
+          class="kia-chat-input"
+          data-kia-chat-input
+          rows="1"
+          maxlength="1200"
+          aria-label="Mensaje"
+          placeholder="Escribe tu consulta..."
+        ></textarea>
+        <button class="kia-chat-send" data-kia-chat-send type="submit" aria-label="Enviar mensaje">↑</button>
+      </form>
+      <p class="kia-chat-privacy">
+        No compartas contraseñas ni datos bancarios. Al confirmar una reserva, el equipo recibirá el motivo y un extracto del chat.
+      </p>
+    </div>
+  </aside>
+
+  <script src="/servicios/chat.js?v=3" defer></script>

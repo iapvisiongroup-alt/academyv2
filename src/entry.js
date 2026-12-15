@@ -1,4 +1,5 @@
 if (document.documentElement.dataset.site === 'studio') {
+    document.getElementById('app').append(document.getElementById('site-footer'));
     document.getElementById('company').remove();
     document.title = 'KreateIA Studio | Imagen, vídeo y música con IA';
     document.querySelector('meta[name="theme-color"]').content = '#050505';

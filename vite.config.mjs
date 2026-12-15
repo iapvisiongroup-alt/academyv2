@@ -1,9 +1,41 @@
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import { readFileSync } from 'node:fs';
+
+const companyPages = [
+    'servicios', 'cursos', 'integraciones-api', 'cursos-ia/murcia',
+    'aviso-legal', 'privacidad', 'cookies',
+];
+
+// Keep the public navigation in the delivered HTML, before JavaScript runs.
+function companyLayout() {
+    const partial = name => readFileSync(new URL(`./src/partials/company-${name}.html`, import.meta.url), 'utf8');
+    return {
+        name: 'kreateia-company-layout',
+        transformIndexHtml: {
+            order: 'pre',
+            handler(html) {
+                if (!html.includes('<!-- company-header -->')) return;
+                const contact = html.includes('id="contacto"') ? '#contacto' : '/#contacto';
+                return html
+                    .replace('<!-- company-header -->', partial('header').replace('{{contact}}', contact))
+                    .replace('<!-- company-footer -->', partial('footer'))
+                    .replace('</head>', '<link rel="stylesheet" href="/servicios/chat.css?v=3"></head>')
+                    .replace('</body>', partial('chat') + '</body>');
+            },
+        },
+    };
+}
 
 export default defineConfig({
     base: '/',
+    build: {
+        rollupOptions: {
+            input: ['index.html', ...companyPages.map(path => `${path}/index.html`)],
+        },
+    },
     plugins: [
+        companyLayout(),
         tailwindcss(),
         {
             name: 'kreateia-stylesheet-compatibility',

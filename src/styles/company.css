@@ -26,7 +26,9 @@
 #company :focus-visible { outline: 3px solid #ec7300; outline-offset: 4px; }
 #company .wrap { width: min(calc(100% - var(--gutter) * 2), 1640px); margin-inline: auto; }
 #company .masthead { background: white; position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 #1118270a; }
-#company :where(.masthead .wrap, nav, .actions, .section-title, .company-footer, #contacto .wrap) {
+#company .masthead i[data-lucide] { width: 1.2em; height: 1.2em; }
+#company .masthead .studio-link i { width: 24px; }
+#company :where(.masthead .wrap, nav, .actions, .services-heading, .company-footer, .home-contact .wrap) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -58,44 +60,31 @@
 #company .pill:hover { background: #101525; border-color: #101525; color: white; transform: translateY(-2px); }
 #company .talk:hover { background: var(--blue); border-color: var(--blue); }
 
-#inicio { position: relative; }
-#company .business { --art: url('/assets/inicio/negocio.webp'); --base: #d3e6fb; }
-#company .learning { --art: url('/assets/inicio/academia.webp'); --base: #f5ebe6; }
-#company .creative { --art: url('/assets/inicio/estudio.webp'); --base: #c8dff8; }
-#company :is(.slide, #cursos) { background: var(--base) var(--art) 34% 45% / cover no-repeat; }
-#company .slide:not([hidden]) {
-  display: grid; align-items: center;
-  min-height: clamp(535px, 38vw, 735px);
-  padding-block: 54px 106px;
-}
-#company .slide :is(h1,h2) { font-size: var(--headline); line-height: .96; font-weight: 900; }
-#company .slide :is(h1,h2) span { color: var(--blue); font-size: .865em; }
-#company .slide p {
-  margin: 24px 0 30px; width: min(39%, 515px); font-size: var(--body); line-height: 1.35; text-wrap: pretty;
-}
-#company .slider-tools {
-  display: flex; align-items: center; gap: 12px; position: absolute; inset: auto 0 30px;
-  font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums;
-}
-#company .slider-tools button {
-  display: grid; place-items: center; width: 42px; height: 42px;
-  border: 1.3px solid; border-radius: 50%; transition: background .18s;
-}
-#company .slider-tools button:hover { background: white; }
-#company .slider-tools svg { width: 21px; height: 21px; }
-.slider-tools .number { margin-left: 24px; }
-.slider-tools span:last-child { color: #536073; }
-.slider-tools .rail { width: 126px; height: 4px; background: #1020472b; border-radius: 4px; }
-.slider-tools .rail::after {
-  display: block; content: ""; width: calc(100% / 3); height: 100%; background: var(--blue);
-  border-radius: inherit; transform: translateX(calc(var(--slide, 0) * 100%)); transition: transform .24s;
-}
 
+#company .learning { --art: url('/assets/inicio/academia.webp'); --base: #f5ebe6; }
+#company #cursos { background: var(--base) var(--art) 34% 45% / cover no-repeat; }
+[data-site="company"] .reel {
+  position: relative; width: 100%; height: clamp(310px, 42vw, 68svh);
+  background: #251e19 url('/assets/inicio/molino.webp') center 40% / cover no-repeat;
+}
+.reel video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.reel video[hidden] { display: none; }
+#company .reel button:not([hidden]) {
+  position: absolute; bottom: 20px; right: var(--gutter); display: grid; place-items: center;
+  width: 44px; height: 44px; color: white; border: 1px solid #ffffff96;
+  border-radius: 50%; background: #10122270;
+}
+#company .reel button:hover { background: var(--ink); }
+.reel .playing svg:first-child, .reel button:not(.playing) svg:last-child { display: none; }
+@media (max-width: 760px) {
+  [data-site="company"] .reel { height: min(72vw, 380px); }
+  #company .reel button:not([hidden]) { bottom: 12px; }
+}
 #servicios { padding-block: 42px 54px; }
-#company .section-title { margin-bottom: 26px; }
-#company .section-title h2 { font-size: 38px; }
-#company .section-title a { display: flex; align-items: center; gap: 6px; color: var(--blue); font-size: var(--button); font-weight: 700; white-space: nowrap; }
-#company .section-title a:hover { text-decoration: underline; }
+#company .services-heading { margin-bottom: 26px; }
+#company .services-heading h1 { font-size: 38px; }
+#company .services-heading a { display: flex; align-items: center; gap: 6px; color: var(--blue); font-size: var(--button); font-weight: 700; white-space: nowrap; }
+#company .services-heading a:hover { text-decoration: underline; }
 #company .tiles { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 #company .tiles a { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 1.83; background: #202b38; }
 #company .tiles img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
@@ -131,12 +120,12 @@
   left: auto; right: 0; width: 37%; object-position: 50% 80%; filter: brightness(1.25);
   mask-image: linear-gradient(to right, transparent, #000 29% 86%, transparent);
 }
-#contacto { background: var(--blue); color: white; padding-block: 44px; }
-#contacto h2 { font-size: 50px; }
-#contacto p { font-size: 18px; border-left: 1px solid white; padding-left: 28px; max-width: 310px; }
-#company #contacto .pill { padding-inline: 23px; }
-#company #contacto .pill:first-child { color: var(--blue); background: white; }
-#company #contacto a:hover { box-shadow: 0 6px 26px #03143c55; }
+.home-contact { background: var(--blue); color: white; padding-block: 44px; }
+.home-contact h2 { font-size: 50px; }
+.home-contact p { font-size: 18px; border-left: 1px solid white; padding-left: 28px; max-width: 310px; }
+#company .home-contact .pill { padding-inline: 23px; }
+#company .home-contact .pill:first-child { color: var(--blue); background: white; }
+#company .home-contact a:hover { box-shadow: 0 6px 26px #03143c55; }
 #company .company-footer { padding-block: 34px; font-size: 14px; }
 .company-footer address { font-style: normal; line-height: 1.75; }
 [data-site="company"] #site-footer { color: #535c6c; text-align: center; padding: 16px 5%; font-size: 13px; border-top: 1px solid #e8ebf3; }
@@ -150,37 +139,31 @@
 
 @media (min-width: 1650px) {
   [data-site="company"] { --headline: 86px; --body: 22px; }
-  #company .slide p { width: 565px; }
 }
 @media (min-width: 1950px) {
-  #company :is(.slide, #cursos) { background-position: 50% 38%; }
-  #company .slide .wrap { padding-right: 120px; }
+  #company #cursos { background-position: 50% 38%; }
   #company #quienes-somos { padding-block: 94px; }
 }
 @media (max-width: 1399px) {
   [data-site="company"] { --headline: 66px; --body: 18px; --button: 16px; }
-  #company .slide:not([hidden]) { min-height: 510px; }
-  #company .slide p { width: min(40%,460px); }
   #company #company-nav { font-size: 16px; gap: 30px; }
   #company .studio-link { padding-left: 30px; }
   #company .pill { padding-inline: 23px; }
   #company .actions .pill { min-width: 150px; }
   #company .tiles h3 { font-size: 29px; }
-  #contacto h2 { font-size: 42px; }
-  #contacto p { font-size: 16px; max-width: 250px; padding-left: 20px; }
-  #company #contacto .pill { padding-inline: 16px; }
+  .home-contact h2 { font-size: 42px; }
+  .home-contact p { font-size: 16px; max-width: 250px; padding-left: 20px; }
+  #company .home-contact .pill { padding-inline: 16px; }
 }
 @media (max-width: 1239px) {
   [data-site="company"] { --headline: 57px; --gutter: 4%; --head: 70px; --button: 15px; }
   #company .wordmark img { width: 150px; }
   #company #company-nav { font-size: 15px; gap: 22px; }
   #company .studio-link { padding-left: 22px; }
-  #company .slide:not([hidden]) { min-height: 474px; padding-block: 42px 98px; }
-  #company .slide p { margin: 20px 0 24px; }
   #company .pill { padding-inline: 18px; min-height: 46px; }
   #company .actions .pill { min-width: 128px; }
   #company .tiles h3 { font-size: 26px; padding: 18px; }
-  #company .section-title h2 { font-size: 34px; }
+  #company .services-heading h1 { font-size: 34px; }
   #company #cursos { padding-block: 48px; }
   #cursos h2 { font-size: 54px; }
   #company #cursos p { font-size: 20px; }
@@ -191,9 +174,9 @@
   #company .story h3 { font-size: 16px; }
   #company .story p { font-size: 14px; }
   #company .photos { inset: 0 -4% 0 39%; max-height: 50vw; margin-block: auto; }
-  #contacto h2 { font-size: 35px; }
-  #company #contacto .actions { gap: 10px; }
-  #company #contacto .pill { font-size: 14px; padding-inline: 13px; }
+  .home-contact h2 { font-size: 35px; }
+  #company .home-contact .actions { gap: 10px; }
+  #company .home-contact .pill { font-size: 14px; padding-inline: 13px; }
 }
 @media (max-width: 1050px) {
   [data-site="company"] { --headline: 50px; --body: 16px; --button: 14px; }
@@ -210,23 +193,19 @@
   #company #company-nav.open { display: grid; }
   #company #company-nav a { padding: 14px 0; border: 0; border-top: 1px solid #e6e9ef; }
   #company [aria-current]::after { display: none; }
-  #company .slide:not([hidden]) { min-height: 430px; padding-block: 36px 92px; }
-  #company .slide p { width: 41%; }
   #company .actions { gap: 10px; }
   #company .pill { padding-inline: 14px; gap: 4px; }
   #company .actions .pill { min-width: 115px; }
-  #company .slider-tools { bottom: 23px; }
   #company .tiles { gap: 12px; }
   #company .tiles a { aspect-ratio: 1.4; }
   #company .tiles h3 { font-size: 23px; padding: 16px; }
-  #company #contacto .wrap { flex-wrap: wrap; justify-content: center; }
-  #contacto p { max-width: 340px; }
+  #company .home-contact .wrap { flex-wrap: wrap; justify-content: center; }
+  .home-contact p { max-width: 340px; }
   #company .company-footer { flex-wrap: wrap; justify-content: center; gap: 16px 30px; }
 }
 @media (min-width: 761px) and (max-width: 920px) {
   [data-site="company"] { --headline: 45px; }
-  #company :is(.slide, #cursos) { background-position-x: 23%; }
-  #company .slide p { width: 44%; }
+  #company #cursos { background-position-x: 23%; }
   #company #quienes-somos { grid-template-columns: 47% 1fr; }
   #company .photos { inset-inline-start: 44%; max-height: 40vw; }
 }
@@ -235,26 +214,16 @@
   #company .wordmark img { width: 136px; }
   #company .masthead .wrap { gap: 8px; }
   #company .talk { min-height: 37px; font-size: 13px; }
-  #company :is(.slide, #cursos) { position: relative; background: var(--base); isolation: isolate; }
-  #company :is(.slide, #cursos)::before {
+  #company #cursos { position: relative; background: var(--base); isolation: isolate; }
+  #company #cursos::before {
     content: ""; position: absolute; inset: auto 0 0; height: min(62vw,340px);
     background: var(--art) 97% 42% / cover no-repeat; z-index: -1;
     mask-image: linear-gradient(transparent, black 21%);
   }
-  #company .slide:not([hidden]) {
-    align-items: start; padding: 32px 0 min(62vw,340px);
-    min-height: calc(322px + min(62vw,340px));
-  }
-  #company .slide p { width: min(100%, 430px); margin: 16px 0 20px; }
-  #company .slide :is(h1,h2) { line-height: 1; }
-  #company .slide :is(h1,h2) span { font-size: .86em; }
   #company .pill { min-height: 44px; padding-inline: 15px; }
-  #company .slider-tools { bottom: 14px; gap: 8px; }
-  #company .slider-tools button { background: #fffe; width: 38px; height: 38px; border: 0; }
-  #company .slider-tools span { display: none; }
   #servicios { padding-block: 30px; }
-  #company .section-title { margin-bottom: 18px; gap: 16px; }
-  #company .section-title h2 { font-size: 27px; text-wrap: balance; }
+  #company .services-heading { margin-bottom: 18px; gap: 16px; }
+  #company .services-heading h1 { font-size: 27px; text-wrap: balance; }
   #company .tiles { grid-template-columns: 1fr; }
   #company .tiles a { aspect-ratio: 2; }
   #company .tiles h3 { font-size: 26px; padding: 20px; }
@@ -269,10 +238,10 @@
   #company .story { padding-block: 18px; }
   #company .story svg:first-child { width: 32px; height: 32px; }
   #company a.story svg:first-child { padding: 9px; }
-  #contacto { padding-block: 36px; text-align: center; }
-  #company #contacto .wrap, #company .company-footer { flex-direction: column; text-align: center; gap: 14px; }
-  #contacto p { border: 0; padding: 0; max-width: 265px; }
-  #company #contacto .actions { display: grid; margin-top: 6px; }
+  .home-contact { padding-block: 36px; text-align: center; }
+  #company .home-contact .wrap, #company .company-footer { flex-direction: column; text-align: center; gap: 14px; }
+  .home-contact p { border: 0; padding: 0; max-width: 265px; }
+  #company .home-contact .actions { display: grid; margin-top: 6px; }
   [data-site="company"] .cookie-banner { gap: 8px; }
   [data-site="company"] .cookie-banner-actions { display: flex; justify-content: stretch; gap: 5px; flex-wrap: nowrap; }
   [data-site="company"] .cookie-button { padding: 6px; font-size: 11px; flex: 1; }
@@ -282,8 +251,7 @@
   #company .wordmark img { width: 116px; }
   #company .pill { padding-inline: 10px; }
   #company .actions .pill { min-width: 100px; }
-  #company .slide p { font-size: 15px; }
-  #company .section-title h2 { font-size: 23px; }
+  #company .services-heading h1 { font-size: 23px; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-site="company"] { scroll-behavior: auto; }

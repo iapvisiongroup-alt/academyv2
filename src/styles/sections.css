@@ -1,0 +1,127 @@
+/* Same layout, type and navigation as the home page. */
+.inside { --rule: 1px solid #dfe4eb; --muted: #46505e; --space: 56px; }
+.inside :is(.block,.band,.content) { padding-block: var(--space); }
+.inside .block + .block, .inside .content + .content, .company-footer { border-top: 1px solid #dfe4eb; }
+.inside .soft { background: #f3f7fc; }
+#company .inside h2 { font-size: 38px; text-wrap: balance; }
+#company .inside h3 { font-size: 23px; line-height: 1.15; }
+#company .inside p { margin-top: 12px; color: var(--muted); line-height: 1.55; text-wrap: pretty; }
+.inside :is(.section-copy,.section-lead) { max-width: 760px; font-size: 18px; }
+.inside .feature { position: relative; isolation: isolate; background: var(--base); padding: 64px 0; min-height: 405px; display: grid; align-items: center; }
+.inside .consulting { --base: #e8f4ff; --art: url('/assets/inicio/empresas.webp'); }
+.inside .furniture { --base: #e1eef9; --art: url('/assets/inicio/catalogo.webp'); }
+.feature::before {
+  content: ""; position: absolute; inset: 0 0 0 38%; z-index: -1;
+  background: var(--art) 50% 35% / cover no-repeat;
+  mask-image: linear-gradient(to right,transparent,black 35%);
+}
+.feature.learning::before { background-position: right 34%; }
+.feature.furniture::before { background-position: center 63%; }
+#company .feature h1 { font-size: calc(var(--headline) * .86); line-height: 1.03; }
+.feature h1 span { color: var(--blue); }
+#company .feature p { color: var(--ink); font-size: var(--body); width: min(45%, 550px); margin-block: 20px 26px; line-height: 1.4; }
+#company .inside .actions { flex-wrap: wrap; }
+#company .inside .actions .pill { min-width: 0; padding-inline: 22px; }
+.inside :is(.solutions,.process,.grid-3,.grid-2,.course-grid,.columns,.flow,.list,.two-col) {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px 22px;
+}
+.inside :is(.solutions,.process,.flow,.list,.course-grid,.columns,.grid-2,.grid-3:not(.wrap)) { margin-top: 32px; }
+.inside :is(.solutions,.process,.flow) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.inside :is(.grid-2,.two-col) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.inside :is(ul,ol) { padding: 0; list-style: none; }
+.inside li span { display: block; color: var(--muted); margin-top: 7px; }
+.inside .two-col { align-items: center; gap: 5%; }
+.inside .location-photo { width: 100%; height: auto; border-radius: 8px; }
+.solutions article { display: flex; flex-direction: column; scroll-margin-top: 20px; }
+.solutions img { width: 100%; aspect-ratio: 1.6; display: block; object-fit: cover; border-radius: 8px; margin-bottom: 20px; }
+#company .solutions a { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 18px; color: var(--blue); font-weight: 720; }
+#company .solutions a:hover { text-decoration: underline; }
+#company .inside :is(.section-kicker,.process-step span,.duration,.level) { display: block; color: var(--blue); font-weight: 720; font-size: 15px; }
+#company .inside :is(.section-kicker,.process-step span) { margin: 0 0 12px; }
+.inside :is(.process-step,.columns article,.flow li,.list li,.card) { border-top: var(--rule); padding-top: 20px; }
+.inside .faq { margin: 32px auto 0; max-width: 920px; }
+.inside details { border-bottom: var(--rule); padding-block: 20px; }
+.inside summary { cursor: pointer; font-size: 18px; font-weight: 700; }
+.inside summary::marker { color: var(--blue); }
+#company .inside #contacto { background: var(--blue); color: white; padding-block: var(--space); }
+#company .inside #contacto p { color: white; }
+#company .inside #contacto .pill { background: white; color: var(--blue); border: none; padding: 14px 24px; }
+#company .inside #contacto .pill:hover { background: var(--ink); color: white; }
+#company #contacto :is(.wrap,.pill) { min-width: 0; }
+.inside :is(.contact-layout,.annual,.contact-band) { display: grid; grid-template-columns: 1.2fr 1fr; gap: 7%; align-items: center; }
+.inside .contact-methods { display: grid; gap: 15px; margin-top: 30px; }
+.contact-method span { display: block; font-size: 14px; opacity: .85; }
+.contact-method a { font-size: 19px; font-weight: 700; }
+.contact-band .cta-row { justify-self: end; }
+.inside .lead-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.lead-form :is(.full,.form-note,button) { grid-column: 1 / -1; }
+.lead-form label { display: block; font-size: 14px; margin-bottom: 6px; }
+.lead-form :is(input,textarea,select) { width: 100%; background: white; color: var(--ink); border: 0; padding: 12px; border-radius: 6px; font: inherit; }
+.lead-form textarea { min-height: 105px; resize: vertical; }
+#company .lead-form .form-note { margin: 0; font-size: 13px; }
+.inside .contact .pill, .inside .wide .pill, .annual .pill { margin-top: 22px; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.inside .wide { grid-column: 1/-1; padding-inline: 5%; }
+.kia-chat-launcher { bottom: 18px; }
+body:has(.kia-chat-launcher) #site-footer { padding-bottom: 100px; }
+
+.inside .annual { grid-template-columns: 2fr 1fr; }
+.offer { border-left: var(--rule); padding-left: 12%; display: grid; gap: 6px; }
+.offer strong { font-size: 54px; color: var(--blue); line-height: 1.1; }
+.offer s { color: var(--muted); font-size: 14px; }
+.course-card { display: flex; flex-direction: column; border: var(--rule); border-radius: 8px; padding: 24px; gap: 22px; }
+.course-top,.course-bottom { display: flex; justify-content: space-between; gap: 12px; }
+.course-top .duration { white-space: nowrap; }
+.course-number { font-weight: 750; color: var(--blue); }
+.course-block span { display: block; color: var(--muted); margin-top: 4px; }
+.course-bottom { border-top: var(--rule); padding-top: 15px; margin-top: auto; align-items: center; }
+.course-bottom .price { display: block; font-size: 28px; font-weight: 800; }
+.course-bottom .price-label { font-size: 13px; color: var(--muted); }
+.course-bottom .level { text-align: right; }
+.inside .card ul { list-style: disc; padding-left: 20px; color: var(--muted); }
+#company .legal-shell { width: min(870px,90%); margin: 64px auto; overflow-wrap: anywhere; }
+#company .legal-shell h1 { font-size: 44px; margin: 10px 0 22px; }
+#company .legal-shell h2 { font-size: 23px; margin: 32px 0 12px; }
+#company .legal-shell p { margin-bottom: 14px; }
+#company .legal-shell :is(a,small) { color: var(--blue); }
+.legal-box { padding: 18px; background: #eff5ff; border-left: 3px solid var(--blue); }
+.legal-table { border-collapse: collapse; display: block; overflow: auto; font-size: 14px; }
+.legal-table :is(td,th) { text-align: left; padding: 12px; border: 1px solid #dfe4eb; min-width: 120px; }
+@media (max-width: 1200px) {
+  .inside :is(.solutions,.process,.course-grid,.flow) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .inside .contact-layout { grid-template-columns: 1fr 1.35fr; gap: 32px; }
+  .inside .feature { padding-block: 42px; min-height: 375px; }
+  #company .inside .actions .pill { padding-inline: 14px; }
+}
+@media (max-width: 900px) {
+  .inside { --space: 38px; }
+  #company .inside h2 { font-size: 32px; }
+  .inside :is(.contact-layout,.contact-band) { grid-template-columns: 1fr; gap: 28px; }
+  .contact-band .cta-row { justify-self: start; }
+  #company .feature h1 { font-size: 40px; }
+  #company .inside .actions .pill { padding-inline: 12px; }
+  .course-card { padding: 18px; }
+  .course-top { flex-wrap: wrap; }
+  .inside :is(.list,.grid-3,.columns) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .inside .feature { padding: 30px 0 min(64vw,340px); }
+  .feature::before { inset: auto 0 0; height: min(64vw,340px); mask-image: linear-gradient(transparent,black 22%); }
+  #company .feature p { width: 100%; margin-block: 14px 18px; }
+  .inside :is(.annual,.two-col) { grid-template-columns: 1fr; gap: 24px; }
+  .inside .offer { padding: 22px 0 0; border-top: var(--rule); border-left: none; }
+  .offer strong { font-size: 38px; }
+  #company .inside h2 { font-size: 28px; }
+  #company .inside h3 { font-size: 21px; }
+  .inside .section-copy { font-size: 16px; }
+  .kia-chat-launcher small { display: none; }
+}
+@media (max-width: 620px) {
+  .inside :is(.grid-2,.grid-3,.course-grid,.solutions,.list,.flow,.process,.columns,.lead-form) { grid-template-columns: 1fr; }
+  .solutions img { aspect-ratio: 2; }
+  #company .feature h1 { font-size: 34px; }
+  #company .inside .actions { gap: 8px; }
+  #company .inside .actions .pill { padding-inline: 11px; font-size: 13px; }
+  .inside .contact-methods { margin-top: 22px; }
+  .inside .contact-links { flex-direction: column; }
+}

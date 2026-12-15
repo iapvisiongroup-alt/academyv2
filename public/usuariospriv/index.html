@@ -2545,6 +2545,7 @@
         $("chat-toggle").classList.remove("hidden");
         subscribeData();
         subscribeChat();
+        if (location.hash === "#agenda") setView("academyAgenda");
       } catch {
         await signOut(auth);
         $("login-error").textContent = "No se pudo validar el permiso de acceso.";
@@ -2755,6 +2756,9 @@
 
     function setView(view) {
       currentView = view;
+      if (view === "academyAgenda" || location.hash === "#agenda") {
+        history.replaceState(null, "", location.pathname + location.search + (view === "academyAgenda" ? "#agenda" : ""));
+      }
       const cfg = VIEW_CONFIG[view];
 
       document.body.classList.toggle("lead-mode", !!cfg.leadView);
@@ -2786,6 +2790,9 @@
       updatePanelHeader();
     }
 
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#agenda" && !$("app").classList.contains("hidden")) setView("academyAgenda");
+    });
     $("tab-academy-clients").addEventListener("click", () => setView("academyClients"));
     $("tab-services-clients").addEventListener("click", () => setView("servicesClients"));
     $("tab-academy-invoices").addEventListener("click", () => setView("academyInvoices"));
@@ -3144,7 +3151,7 @@
               </div>
               <div class="mini">
                 ${escapeHtml(booking.customerEmail || booking.email || "")}
-                ${booking.classNumber ? ` · Clase ${escapeHtml(booking.classNumber)} de ${escapeHtml(booking.totalClasses || "")}` : ""}
+                ${booking.courseId === "service-call" ? ` · ${escapeHtml(booking.contactPhone || "")} · ${escapeHtml(booking.company || "")}` : booking.classNumber ? ` · Clase ${escapeHtml(booking.classNumber)} de ${escapeHtml(booking.totalClasses || "")}` : ""}
               </div>
               ${booking.studentName ? `<div class="agenda-reason">${escapeHtml(booking.studentName)}</div>` : ""}
               ${booking.notes ? `<div class="agenda-reason">${escapeHtml(booking.notes)}</div>` : ""}

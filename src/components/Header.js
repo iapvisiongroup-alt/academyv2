@@ -116,6 +116,16 @@ export function Header(navigate) {
             nav.appendChild(link);
         });
 
+        const chat = document.querySelector('[data-kia-chat-launcher]');
+        if (chat) {
+            const help = document.createElement('button');
+            help.type = 'button';
+            help.className = 'shrink-0 hover:text-white cursor-pointer';
+            help.textContent = 'KIRA Chat';
+            help.setAttribute('aria-controls', 'kia-chat-panel');
+            help.onclick = () => chat.click();
+            nav.appendChild(help);
+        }
         return nav;
     };
 
