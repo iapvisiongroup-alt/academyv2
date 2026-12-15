@@ -4,10 +4,9 @@ import { LandingPage } from './components/LandingPage.js';
 import { ImageStudio } from './components/ImageStudio.js';
 import { KreateMusicStudio } from './components/KreateMusicStudio.js';
 import { Footer } from './components/Footer.js';
-import { CookieBanner } from './components/CookieBanner.js';
 
 function recoverMainStylesheet() {
-    const stylesheet = document.querySelector('link[rel="stylesheet"][href*="/assets/"]');
+    const stylesheet = document.querySelector('link[rel="stylesheet"][href*="/assets/main-"]');
 
     if (!stylesheet) return;
 
@@ -221,9 +220,6 @@ contentArea.className = 'flex-1 relative w-full overflow-hidden flex flex-col bg
 app.appendChild(contentArea);
 
 app.appendChild(Footer(footer));
-
-const cookieBanner = CookieBanner();
-if (cookieBanner) document.body.appendChild(cookieBanner);
 
 navigate(pageFromUrl(), { updateUrl: false });
 

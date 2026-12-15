@@ -16,7 +16,9 @@ export function Header(navigate) {
     const leftPart = document.createElement('div');
     leftPart.className = 'flex items-center gap-8';
 
-    const logoContainer = document.createElement('div');
+    const logoContainer = document.createElement('a');
+    logoContainer.href = '/';
+    logoContainer.setAttribute('aria-label', 'Inicio de KreateIA');
     logoContainer.className = 'flex items-center gap-2 cursor-pointer hover:scale-105 transition-transform';
     logoContainer.innerHTML = `
         <div class="w-8 h-8 flex items-center justify-center drop-shadow-[0_0_10px_rgba(59,130,246,0.3)]">
@@ -36,7 +38,6 @@ export function Header(navigate) {
             <span class="ml-2 text-white/50 font-medium text-sm">Studio</span>
         </div>
     `;
-    logoContainer.onclick = () => navigate('home');
 
     // ── Menú de navegación ──
     // Nombres de marca blanca — sin referencias a tecnologías externas
