@@ -23,6 +23,7 @@
 .feature h1 span { color: var(--blue); }
 #company .feature p { color: var(--ink); font-size: var(--body); width: min(45%, 550px); margin-block: 20px 26px; line-height: 1.4; }
 #company .inside .actions { flex-wrap: wrap; }
+.inside .case-actions { margin-top: 26px; }
 #company .inside .actions .pill { min-width: 0; padding-inline: 22px; }
 .inside :is(.solutions,.process,.grid-3,.grid-2,.course-grid,.columns,.flow,.list,.two-col) {
   display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px 22px;

@@ -53,8 +53,14 @@ window.addEventListener('hashchange', updateLocation);
 window.addEventListener('pageshow', updateLocation);
 updateLocation();
 
-document.querySelector('.mobile-book').addEventListener('click', () => {
-    document.querySelector('[data-kia-chat-launcher]').click();
+document.querySelectorAll('.mobile-book, [data-open-assistant]').forEach(trigger => {
+    trigger.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        const launcher = document.querySelector('[data-kia-chat-launcher]');
+        if (launcher?.getAttribute('aria-expanded') === 'false') launcher.click();
+        // Keep the contact link as a fallback if the chat script failed to load.
+        if (launcher?.getAttribute('aria-expanded') === 'true') event.preventDefault();
+    });
 });
 
 // The standard links also work without JavaScript and in a new tab.
