@@ -121,7 +121,7 @@ export function Header(navigate) {
             const help = document.createElement('button');
             help.type = 'button';
             help.className = 'shrink-0 hover:text-white cursor-pointer';
-            help.textContent = 'KIRA Chat';
+            help.textContent = 'Reserva tu cita';
             help.setAttribute('aria-controls', 'kia-chat-panel');
             help.onclick = () => chat.click();
             nav.appendChild(help);

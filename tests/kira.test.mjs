@@ -32,11 +32,19 @@ test('KIRA respects blocks, requires confirmation, and commits a released slot o
   let occupied = false;
   let blocked = true;
   let conflict = false;
-  const waitUntil = task => { notifications++; return task; };
+  const mail = [];
+  let dispatch;
+  let mailStatus;
+  const waitUntil = task => { notifications++; dispatch = task; };
   t.mock.method(console, 'error', () => {});
   t.mock.method(globalThis, 'fetch', async (url, opts) => {
     if (url.endsWith('/token')) return Response.json({ access_token: 'test' });
     const data = JSON.parse(opts.body);
+    if (url.endsWith('/messages/send')) {
+      const [headers, body] = Buffer.from(data.raw, 'base64url').toString().split('\r\n\r\n');
+      mail.push({ headers, html: Buffer.from(body, 'base64').toString() });
+      return Response.json({ id: 'sent' });
+    }
     if (url.endsWith(':batchGet')) {
       const rows = data.documents.map(name => {
         if (name.includes('academy_slots/')) {
@@ -50,6 +58,11 @@ test('KIRA respects blocks, requires confirmation, and commits a released slot o
     }
     if (url.endsWith(':rollback')) return Response.json({});
     assert.ok(url.endsWith(':commit'));
+    if (data.writes.length === 1) {
+      assert.deepEqual(data.writes[0].updateMask.fieldPaths, ['teamMail', 'clientMail']);
+      mailStatus = data.writes[0].update.fields;
+      return Response.json({});
+    }
     assert.equal(data.transaction, 'tx');
     assert.equal(data.writes.length, 3);
     assert.deepEqual(data.writes[0].currentDocument, { updateTime: 't1' });
@@ -67,7 +80,9 @@ test('KIRA respects blocks, requires confirmation, and commits a released slot o
     assert.ok(!day.slots.some(slot => slot.time === '10:00'));
   }
   const booking = { date: action.days[1].date, time: '10:00', name: 'Test', email: 'test@example.com', phone: '600000000', topic: 'Consulta' };
-  const submit = (confirmed = true) => ask({ action: 'book', booking, confirmed }, {}, waitUntil);
+  const submit = (confirmed = true) => ask({
+    action: 'book', booking, confirmed, messages: [{ role: 'user', content: 'Consulta de prueba privada' }],
+  }, { GMAIL_SENDER: 'empresas@kreateia.com' }, waitUntil);
   assert.equal((await submit(false)).status, 400);
   assert.equal((await submit()).status, 409);
   blocked = false;
@@ -82,5 +97,19 @@ test('KIRA respects blocks, requires confirmation, and commits a released slot o
   assert.equal(result.action.type, 'booking');
   assert.equal(commits, 1);
   assert.equal(notifications, 1);
+  await dispatch;
+  assert.equal(mail.length, 2);
+  const internal = mail.find(m => m.headers.startsWith('To: empresas@kreateia.com\r\n'));
+  const customer = mail.find(m => m.headers.startsWith('To: test@example.com\r\n'));
+  assert.match(internal.html, /Consulta de prueba privada/);
+  assert.match(internal.html, /usuariospriv\/#agenda/);
+  assert.doesNotMatch(customer.html, /Consulta de prueba privada|usuariospriv/);
+  assert.match(customer.html, /kreateia-email.png/);
+  assert.match(customer.html, /calendar.google.com/);
+  assert.match(customer.html, /10:00 h/);
+  assert.match(customer.headers, /Reply-To: empresas@kreateia.com/);
+  assert.equal(mailStatus.teamMail.stringValue, 'sent');
+  assert.equal(mailStatus.clientMail.stringValue, 'sent');
   assert.ok(!JSON.stringify(result).includes(booking.phone));
+  assert.ok(!JSON.stringify(result).includes('accessToken'));
 });

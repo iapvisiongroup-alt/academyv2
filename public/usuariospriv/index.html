@@ -3073,6 +3073,10 @@
       return `${agendaDateLabel(dateText)}${timeText ? ` · ${timeText}` : ""}`;
     }
 
+    function mailStatus(value) {
+      return value === "sent" ? "aceptado por Gmail" : value === "failed" ? "error de envío" : "pendiente";
+    }
+
     function renderAcademyAgenda() {
       if (!$("agenda-calendar")) return;
 
@@ -3155,6 +3159,7 @@
               </div>
               ${booking.studentName ? `<div class="agenda-reason">${escapeHtml(booking.studentName)}</div>` : ""}
               ${booking.notes ? `<div class="agenda-reason">${escapeHtml(booking.notes)}</div>` : ""}
+              ${booking.teamMail ? `<div class="mini">Aviso interno: ${mailStatus(booking.teamMail)} · Correo al cliente: ${mailStatus(booking.clientMail)}</div>` : ""}
               <div>
                 <button class="btn danger" type="button" data-cancel-academy-booking="${escapeHtml(booking.id || booking.bookingId || "")}">Cancelar y liberar hora</button>
               </div>

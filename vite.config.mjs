@@ -18,7 +18,7 @@ function companyLayout() {
                 if (!html.includes('<!-- company-header -->')) return;
                 const contact = html.includes('id="contacto"') ? '#contacto' : '/#contacto';
                 return html
-                    .replace('<!-- company-header -->', partial('header').replace('{{contact}}', contact))
+                    .replace('<!-- company-header -->', partial('header').replaceAll('{{contact}}', contact))
                     .replace('<!-- company-footer -->', partial('footer'))
                     .replace('</head>', '<link rel="stylesheet" href="/servicios/chat.css?v=3"></head>')
                     .replace('</body>', partial('chat') + '</body>');

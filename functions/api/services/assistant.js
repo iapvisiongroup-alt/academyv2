@@ -146,7 +146,7 @@ export async function onRequest(context) {
           conversation: messages,
         });
         if (!result.ok) return json(result, 409);
-        queueBookingEmails(context, env, result.notification);
+        queueBookingEmails(context, env, result.notification, result.accessToken);
         const { date, time } = result.booking;
         return json({
           ok: true,
@@ -387,6 +387,8 @@ async function saveBooking({ env, accessToken, transaction, booking, slotId, slo
     timezone: 'Europe/Madrid',
     status: 'booked',
     internalStatus: 'new_service_lead',
+    teamMail: 'pending',
+    clientMail: 'pending',
     notes: booking.topic,
     conversationSummary,
     conversationExcerpt,
@@ -455,6 +457,7 @@ async function saveBooking({ env, accessToken, transaction, booking, slotId, slo
       timezone: 'Europe/Madrid',
       name: booking.name,
     },
+    accessToken,
     notification: {
       bookingId,
       name: booking.name,
@@ -470,40 +473,44 @@ async function saveBooking({ env, accessToken, transaction, booking, slotId, slo
   };
 }
 
-function queueBookingEmails(context, env, booking) {
-  const task = sendBookingEmails(env, booking).catch(error => {
-    console.error(JSON.stringify({
-      event: 'service_booking_email_error',
-      bookingId: booking.bookingId,
-      message: error?.message || 'unknown',
-    }));
+function queueBookingEmails(context, env, booking, accessToken) {
+  // A mail failure cannot roll back a confirmed call or trigger a duplicate booking.
+  const task = notifyBooking(env, booking, accessToken).catch(() => {
+    console.error('service_booking_status_error', booking.bookingId);
   });
-
-  if (typeof context?.waitUntil === 'function') {
-    context.waitUntil(task);
-  } else {
-    return task;
-  }
+  if (typeof context.waitUntil === 'function') context.waitUntil(task);
 }
 
-async function sendBookingEmails(env, booking) {
-  if (!env.GMAIL_SENDER) {
-    throw new Error('Falta GMAIL_SENDER para enviar confirmaciones.');
+async function notifyBooking(env, booking, accessToken) {
+  const status = { teamMail: 'failed', clientMail: 'failed' };
+  try {
+    requireEnv(env, ['GMAIL_SENDER']);
+    const gmailToken = await getGmailDelegatedToken(env);
+    const messages = {
+      teamMail: buildInternalBookingEmail(env.GMAIL_SENDER, booking),
+      clientMail: buildCustomerBookingEmail(env.GMAIL_SENDER, booking),
+    };
+    await Promise.allSettled(Object.entries(messages).map(async ([key, message]) => {
+      await sendGmail(gmailToken, message);
+      status[key] = 'sent';
+    }));
+  } finally {
+    if (Object.values(status).includes('failed')) {
+      console.error('service_booking_email_error', booking.bookingId, status);
+    }
+    const name = collectionDocPath(env, 'private_academy_bookings', booking.bookingId);
+    await commitWrites(env, accessToken, [{
+      update: { name, fields: toFields(status) },
+      updateMask: { fieldPaths: Object.keys(status) },
+      currentDocument: { exists: true },
+    }]);
   }
-
-  const accessToken = await getGmailDelegatedToken(env);
-  const [internalResult, customerResult] = await Promise.allSettled([
-    sendGmail(accessToken, buildInternalBookingEmail(env.GMAIL_SENDER, booking)),
-    sendGmail(accessToken, buildCustomerBookingEmail(env.GMAIL_SENDER, booking)),
-  ]);
-
-  if (internalResult.status === 'rejected') throw internalResult.reason;
-  if (customerResult.status === 'rejected') throw customerResult.reason;
 }
 
 function buildInternalBookingEmail(sender, booking) {
   const dateLabel = formatSpanishDate(booking.date);
-  const whatsappPhone = String(booking.phone || '').replace(/[^\d+]/g, '');
+  const digits = booking.phone.replace(/\D/g, '');
+  const whatsappPhone = digits.length === 9 ? '34' + digits : digits.replace(/^00/, '');
   const transcript = escapeHtml(booking.conversationExcerpt || 'Sin extracto disponible.')
     .replace(/\n/g, '<br>');
 
@@ -514,7 +521,7 @@ function buildInternalBookingEmail(sender, booking) {
     subject: `Nueva llamada agendada · ${booking.name} · ${booking.date} ${booking.time}`,
     html: emailLayout({
       eyebrow: 'Nueva oportunidad comercial',
-      title: 'KIRA ha agendado una llamada',
+      title: 'Nueva llamada reservada',
       intro: `La reserva está confirmada para el <strong>${escapeHtml(dateLabel)}</strong> a las <strong>${escapeHtml(booking.time)}</strong>.`,
       body: `
         ${emailDataTable([
@@ -531,41 +538,52 @@ function buildInternalBookingEmail(sender, booking) {
           <div style="color:#172b45;font-size:13px;line-height:1.65">${transcript}</div>
         </div>
         <div style="margin-top:18px">
-          <a href="https://wa.me/${encodeURIComponent(whatsappPhone.replace(/^\+/, ''))}" style="display:inline-block;margin-right:8px;padding:11px 15px;color:#fff;background:#159b69;border-radius:7px;text-decoration:none;font-size:13px;font-weight:800">Abrir WhatsApp</a>
+          <a href="https://kreateia.com/usuariospriv/#agenda" style="display:inline-block;margin:0 8px 8px 0;padding:11px 15px;color:#fff;background:#063bea;border-radius:7px;text-decoration:none;font-size:13px;font-weight:800">Ver agenda</a>
+          <a href="https://wa.me/${whatsappPhone}" style="display:inline-block;margin:0 8px 8px 0;padding:11px 15px;color:#fff;background:#087e53;border-radius:7px;text-decoration:none;font-size:13px;font-weight:800">Abrir WhatsApp</a>
           <a href="mailto:${encodeURIComponent(booking.email)}" style="display:inline-block;padding:11px 15px;color:#fff;background:#1268e8;border-radius:7px;text-decoration:none;font-size:13px;font-weight:800">Responder por email</a>
         </div>
       `,
-      footer: 'Aviso interno generado por KIRA CHAT. El cliente ha aceptado el tratamiento de sus datos para gestionar esta solicitud.',
+      footer: 'Aviso interno de KreateIA. El cliente ha aceptado el tratamiento de sus datos para gestionar esta solicitud.',
     }),
   };
 }
 
 function buildCustomerBookingEmail(sender, booking) {
-  const dateLabel = formatSpanishDate(booking.date);
-
+  const dateLabel = formatSpanishDate(booking.date) + ' de ' + booking.date.slice(0, 4);
+  const day = booking.date.replaceAll('-', '');
+  const hour = booking.time.slice(0, 2);
+  const calendar = new URL('https://calendar.google.com/calendar/render');
+  calendar.search = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'Llamada con KreateIA',
+    dates: `${day}T${hour}0000/${day}T${hour}3000`,
+    ctz: booking.timezone,
+    details: 'El equipo de KreateIA te llamará. Contacto: empresas@kreateia.com',
+  });
+  const reference = booking.bookingId.replace(/^service_/, '').slice(0, 8).toUpperCase();
+  const lastDigits = booking.phone.replace(/\D/g, '').slice(-3);
   return {
     to: booking.email,
     from: `KreateIA <${sender}>`,
-    replyTo: sender,
-    subject: `Tu llamada con KreateIA está confirmada · ${booking.date} ${booking.time}`,
+    replyTo: INTERNAL_BOOKING_EMAIL,
+    subject: `Cita confirmada con KreateIA · ${booking.date} a las ${booking.time}`,
     html: emailLayout({
-      eyebrow: 'Reserva confirmada',
-      title: `Gracias, ${booking.name}`,
-      intro: 'Tu llamada gratuita con el equipo de KreateIA ha quedado reservada.',
+      eyebrow: 'Llamada gratuita confirmada',
+      title: 'Tu cita está reservada.',
+      intro: `Hola, <strong>${escapeHtml(booking.name)}</strong>. Nuestro equipo te llamará al número terminado en <strong>${lastDigits}</strong>. No necesitas conectarte a ninguna plataforma.`,
       body: `
-        ${emailDataTable([
-          ['Fecha', dateLabel],
-          ['Hora', `${booking.time} · Europe/Madrid`],
-          ['Motivo', booking.topic],
-          ['Referencia', booking.bookingId],
-        ])}
-        <p style="margin:20px 0 0;color:#536377;font-size:13px;line-height:1.65">
-          Nos pondremos en contacto contigo usando el teléfono o email que nos facilitaste.
-          Para cambiar o cancelar la cita, responde a este correo o escribe por WhatsApp al
-          <a href="https://wa.me/34614403913" style="color:#1268e8">614 403 913</a>.
-        </p>
-      `,
-      footer: 'KreateIA · C/ Lino León Martínez 6, Torre-Pacheco, Murcia · empresas@kreateia.com',
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eff4ff;border-radius:12px">
+          <tr><td style="padding:22px 22px 0;color:#0630bb;font-weight:bold;font-size:17px">${escapeHtml(dateLabel)}</td></tr>
+          <tr><td style="padding:5px 22px 0;font-size:44px;font-weight:bold;color:#0b1530">${booking.time} h</td></tr>
+          <tr><td style="padding:0 22px 22px;font-size:14px;color:#435677">Hora peninsular española</td></tr>
+        </table>
+        <p style="font-size:15px;line-height:1.55;color:#233557;margin:22px 0"><strong>Hablaremos de</strong><br>${escapeHtml(booking.topic)}</p>
+        <a href="${escapeHtml(calendar.href)}" style="display:block;text-align:center;padding:15px 10px;border-radius:28px;background:#063bea;color:white;font-size:15px;font-weight:bold;text-decoration:none">Añadir a Google Calendar</a>
+        <p style="font-size:14px;line-height:1.6;color:#485971;margin:24px 0 0">
+          <strong>¿Necesitas cambiar o cancelar la cita?</strong><br>Responde a este correo o
+          <a href="https://wa.me/34614403913?text=Consulta%20sobre%20mi%20cita%20${reference}" style="color:#063bea">escríbenos por WhatsApp</a>.
+        </p>`,
+      footer: `Referencia ${reference} · KreateIA · C/ Lino León Martínez 6, Torre Pacheco, Murcia · empresas@kreateia.com`,
     }),
   };
 }
@@ -574,17 +592,21 @@ function emailLayout({ eyebrow, title, intro, body, footer }) {
   return `
     <!doctype html>
     <html lang="es">
+    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>@media(max-width:480px){.pad{padding:21px!important}.headline{font-size:27px!important}}</style></head>
     <body style="margin:0;background:#eef3f8;font-family:Arial,Helvetica,sans-serif;color:#07111f">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:28px 14px;background:#eef3f8">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:20px 10px;background:#eef3f8">
         <tr><td align="center">
-          <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:640px;max-width:100%;overflow:hidden;border:1px solid #dce4ee;border-radius:10px;background:#fff">
-            <tr><td style="padding:24px 28px;border-bottom:4px solid #1268e8;background:#07111f;color:#fff">
-              <div style="color:#ffc928;font-size:11px;font-weight:900;text-transform:uppercase">KreateIA</div>
-              <div style="margin-top:8px;font-size:25px;font-weight:900">${escapeHtml(title)}</div>
-              <div style="margin-top:5px;color:#b7c5d7;font-size:12px">${escapeHtml(eyebrow)}</div>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;table-layout:fixed;overflow-wrap:anywhere;overflow:hidden;border:1px solid #dce4ee;border-radius:16px;background:#fff">
+            <tr><td class="pad" style="padding:24px 34px">
+              <a href="https://kreateia.com/"><img src="https://kreateia.com/assets/brand/kreateia-email.png" alt="KreateIA" width="160" height="40" style="display:block;border:0"></a>
             </td></tr>
-            <tr><td style="padding:28px">
-              <p style="margin:0 0 20px;color:#243a54;font-size:15px;line-height:1.65">${intro}</p>
+            <tr><td class="pad" bgcolor="#081532" style="padding:30px 34px;background:#081532;border-bottom:5px solid #ffae00">
+              <div style="font-size:13px;font-weight:bold;text-transform:uppercase;color:#ffbe38">${escapeHtml(eyebrow)}</div>
+              <div class="headline" style="margin-top:10px;font-size:34px;line-height:1.12;font-weight:bold;color:#fff">${escapeHtml(title)}</div>
+            </td></tr>
+            <tr><td class="pad" style="padding:30px 34px">
+              <p style="margin:0 0 20px;color:#243a54;font-size:16px;line-height:1.55">${intro}</p>
               ${body}
             </td></tr>
             <tr><td style="padding:17px 28px;background:#f7f9fc;color:#68778b;font-size:11px;line-height:1.5">${escapeHtml(footer)}</td></tr>
@@ -609,17 +631,32 @@ function emailDataTable(rows) {
   `;
 }
 
+function encodeSubject(subject) {
+  // Fold UTF-8 encoded words without splitting a multibyte character.
+  const words = [];
+  let chunk = '';
+  for (const char of subject) {
+    if (new TextEncoder().encode(chunk + char).length > 42) {
+      words.push(chunk);
+      chunk = '';
+    }
+    chunk += char;
+  }
+  words.push(chunk);
+  return words.map(word => `=?UTF-8?B?${base64(word)}?=`).join('\r\n ');
+}
+
 async function sendGmail(accessToken, mail) {
   const mime = [
     `To: ${mail.to}`,
     `From: ${mail.from}`,
     `Reply-To: ${mail.replyTo}`,
-    `Subject: ${mail.subject}`,
+    `Subject: ${encodeSubject(mail.subject)}`,
     'MIME-Version: 1.0',
     'Content-Type: text/html; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
+    'Content-Transfer-Encoding: base64',
     '',
-    mail.html,
+    base64(mail.html).match(/.{1,76}/g).join('\r\n'),
   ].join('\r\n');
 
   const response = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
@@ -927,7 +964,7 @@ function pemToArrayBuffer(pem) {
   return bytes.buffer;
 }
 
-function base64Url(input) {
+function base64(input) {
   const bytes = typeof input === 'string'
     ? new TextEncoder().encode(input)
     : new Uint8Array(input);
@@ -935,7 +972,11 @@ function base64Url(input) {
   bytes.forEach(byte => {
     binary += String.fromCharCode(byte);
   });
-  return btoa(binary)
+  return btoa(binary);
+}
+
+function base64Url(input) {
+  return base64(input)
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/g, '');

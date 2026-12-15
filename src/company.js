@@ -1,7 +1,7 @@
-import { createIcons, ArrowDown, Pause, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X } from 'lucide';
+import { createIcons, CalendarDays, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X } from 'lucide';
 
 createIcons({
-    icons: { ArrowDown, Pause, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X },
+    icons: { CalendarDays, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X },
     attrs: { 'aria-hidden': 'true' },
 });
 
@@ -50,45 +50,76 @@ window.addEventListener('hashchange', updateLocation);
 window.addEventListener('pageshow', updateLocation);
 updateLocation();
 
+document.querySelector('.mobile-book').addEventListener('click', () => {
+    document.querySelector('[data-kia-chat-launcher]').click();
+});
+
 const reel = document.querySelector('.reel video');
 if (reel) {
-    const control = reel.nextElementSibling;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let wanted = !reduced.matches && !navigator.connection?.saveData;
-    let visible = false;
+    const compact = matchMedia('(max-width: 760px), (pointer: coarse)').matches || navigator.connection?.saveData;
+    const source = compact ? '/assets/inicio/pacheco-movil.mp4' : '/assets/inicio/pacheco.mp4';
+    let visible = reel.getBoundingClientRect().top < innerHeight && reel.getBoundingClientRect().bottom > 0;
+    let motion = !reduced.matches && !navigator.connection?.saveData;
+    let retryUrl;
+
+    reel.defaultMuted = true;
+    reel.muted = true;
+    reel.playsInline = true;
+    reel.poster = '/assets/inicio/molino.webp';
 
     function syncVideo() {
-        if (wanted && visible && !document.hidden) {
-            reel.play().catch(() => { if (reel.paused) updateControl(); });
-        } else {
+        reel.autoplay = motion && visible && !document.hidden;
+        if (!reel.autoplay) {
             reel.pause();
+            return;
         }
+        if (!reel.src) reel.src = source;
+        if (reel.paused) reel.play().catch(() => {
+            // Some mobile browsers require a physical interaction before playback.
+            if (reel.autoplay && reel.paused) {
+                document.addEventListener('touchend', retryPlay, { passive: true });
+                document.addEventListener('click', retryPlay);
+            }
+        });
     }
 
-    function updateControl() {
-        control.classList.toggle('playing', !reel.paused);
-        control.setAttribute('aria-label', reel.paused ? 'Reproducir vídeo' : 'Pausar vídeo');
+    function retryPlay() {
+        if (reel.paused && visible) syncVideo();
     }
-
-    reel.addEventListener('play', updateControl);
-    reel.addEventListener('pause', updateControl);
-    reel.addEventListener('error', () => {
-        reel.hidden = true;
-        control.hidden = true;
+    reel.addEventListener('playing', () => {
+        document.removeEventListener('touchend', retryPlay);
+        document.removeEventListener('click', retryPlay);
     });
-    reel.muted = true;
-    reel.poster = '/assets/inicio/molino.webp';
-    reel.src = '/assets/inicio/pacheco.mp4';
-    control.hidden = false;
-    control.addEventListener('click', () => {
-        wanted = reel.paused;
-        syncVideo();
+    reel.addEventListener('click', () => {
+        if (reel.paused) {
+            motion = true;
+            syncVideo();
+        }
     });
+    // Safari can reject an MP4 served without byte ranges. A local blob supports seeking.
+    reel.addEventListener('error', async () => {
+        if (retryUrl) return;
+        try {
+            const response = await fetch('/assets/inicio/pacheco-movil.mp4');
+            if (!response.ok || !response.headers.get('Content-Type')?.startsWith('video/mp4')) return;
+            retryUrl = URL.createObjectURL(await response.blob());
+            reel.src = retryUrl;
+            syncVideo();
+        } catch {
+            // Keep the poster visible offline.
+        }
+    });
+    window.addEventListener('pagehide', event => {
+        if (!event.persisted && retryUrl) URL.revokeObjectURL(retryUrl);
+    });
+    window.addEventListener('pageshow', syncVideo);
     document.addEventListener('visibilitychange', syncVideo);
     reduced.addEventListener('change', () => {
-        wanted = !reduced.matches;
+        motion = !reduced.matches && !navigator.connection?.saveData;
         syncVideo();
     });
+    syncVideo();
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         syncVideo();

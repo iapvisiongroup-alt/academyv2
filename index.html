@@ -15,7 +15,7 @@
 
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://buy.stripe.com https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://buy.stripe.com https://checkout.stripe.com; upgrade-insecure-requests"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; frame-src 'self' https://www.youtube-nocookie.com https://*.firebaseapp.com https://accounts.google.com https://buy.stripe.com https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://buy.stripe.com https://checkout.stripe.com; upgrade-insecure-requests"
     />
 
     <title>KreateIA | Inteligencia artificial para empresas y cursos de IA</title>
@@ -103,11 +103,8 @@
       <!-- company-header -->
       <main>
         <div id="inicio" class="reel">
-          <video muted loop playsinline preload="none" width="1280" height="720"
+          <video muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" width="1280" height="720"
             aria-label="Escenas de nuestro corto sobre la historia de Torre Pacheco"></video>
-          <button type="button" aria-label="Reproducir vídeo" hidden>
-            <i data-lucide="play"></i><i data-lucide="pause"></i>
-          </button>
         </div>
 
         <section id="servicios" class="wrap">
@@ -118,15 +115,15 @@
           <div class="tiles">
             <a href="/servicios/#software">
               <img src="/assets/inicio/software.webp" alt="" width="1024" height="502">
-              <h3>Software<br>a medida</h3>
+              <h3>Software<br>a medida</h3><i data-lucide="arrow-up-right"></i>
             </a>
             <a href="/servicios/#reservas-ia">
               <img src="/assets/inicio/agentes.webp" alt="" width="1024" height="502">
-              <h3>Agentes<br>de IA</h3>
+              <h3>Agentes<br>de IA</h3><i data-lucide="arrow-up-right"></i>
             </a>
             <a href="/servicios/#produccion">
               <img src="/assets/inicio/rodaje.webp" alt="" width="1024" height="766">
-              <h3>Producción<br>creativa</h3>
+              <h3>Producción<br>creativa</h3><i data-lucide="arrow-up-right"></i>
             </a>
           </div>
         </section>
@@ -151,25 +148,27 @@
                 <p>El Ayuntamiento de Torre Pacheco reconoció a Jonathan Romero Toro por su trabajo en KreateIA en diciembre de 2026.</p>
               </div>
             </div>
-            <a class="story" href="https://www.youtube.com/watch?v=8hZJg8j4R4Y&amp;t=82s" target="_blank" rel="noopener">
-              <i data-lucide="play"></i>
-              <div><h3>El corto del pregón de fiestas</h3>
-                <p>Nuestro corto sobre la historia de Torre Pacheco abrió el pregón de 2026. Vídeo del Ayuntamiento desde el minuto 1:22.</p>
-              </div>
-              <i data-lucide="arrow-up-right"></i>
-            </a>
-            <a class="story" href="https://www.youtube.com/watch?v=Q7luR7dc81U" target="_blank" rel="noopener">
-              <i data-lucide="play"></i>
-              <div><h3>Entrevista en El Rincón del Comercio</h3>
-                <p>Hablamos de cómo aplicar la IA en un negocio local.</p>
-              </div>
-              <i data-lucide="arrow-up-right"></i>
-            </a>
           </div>
           <div class="photos">
             <img loading="lazy" src="/assets/inicio/entrega.webp" alt="Jonathan Romero Toro recibe el premio del Ayuntamiento de Torre Pacheco" width="1280" height="960">
             <img loading="lazy" src="/assets/inicio/premio.webp" alt="Placa del Premio Creatividad e Innovación Empresarial de KreateIA" width="990" height="1320">
           </div>
+        </section>
+        <section class="wrap features" aria-label="KreateIA en los medios">
+          <article>
+            <iframe loading="lazy" title="Entrevista en El Rincón del Comercio"
+              src="https://www.youtube-nocookie.com/embed/Q7luR7dc81U?autoplay=0&amp;playsinline=1&amp;rel=0"
+              referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            <h2>Entrevista en El Rincón del Comercio</h2>
+            <p>Hablamos de cómo aplicar la IA en un negocio local.</p>
+          </article>
+          <article>
+            <iframe loading="lazy" title="El corto del pregón de fiestas de Torre Pacheco"
+              src="https://www.youtube-nocookie.com/embed/8hZJg8j4R4Y?start=82&amp;autoplay=0&amp;playsinline=1&amp;rel=0"
+              referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+            <h2>El corto del pregón de fiestas</h2>
+            <p>Nuestro corto sobre la historia de Torre Pacheco abrió el pregón de 2026. Vídeo del Ayuntamiento desde el minuto 1:22.</p>
+          </article>
         </section>
         <section id="contacto" class="home-contact">
           <div class="wrap">
