@@ -33,6 +33,18 @@
 .inside :is(ul,ol) { padding: 0; list-style: none; }
 .inside li span { display: block; color: var(--muted); margin-top: 7px; }
 .inside .two-col { align-items: center; gap: 5%; }
+.stock-example { border-collapse: collapse; width: min(940px,100%); text-align: left; line-height: 1.45; margin: 28px 0; }
+.stock-example caption { text-align: left; margin-bottom: 12px; font-weight: 700; }
+.stock-example th, .stock-example td { text-align: left; border-bottom: var(--rule); padding: 14px 12px; vertical-align: top; }
+.stock-example thead { background: var(--ink); color: white; }
+.stock-example tr > :last-child { text-align: center; }
+.stock-example td:last-child { color: var(--blue); font-size: 19px; font-weight: 750; }
+@media (max-width: 640px) {
+  .stock-example { font-size: 14px; }
+  .stock-example tr > :first-child { width: 30%; }
+  .stock-example tr > :last-child { width: 16%; }
+  .stock-example th, .stock-example td { padding: 10px 5px; overflow-wrap: normal; }
+}
 .inside .location-photo { width: 100%; height: auto; border-radius: 8px; }
 .solutions article { display: flex; flex-direction: column; scroll-margin-top: 20px; }
 .solutions img { width: 100%; aspect-ratio: 1.6; display: block; object-fit: cover; border-radius: 8px; margin-bottom: 20px; }

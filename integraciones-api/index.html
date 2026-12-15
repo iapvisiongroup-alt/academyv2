@@ -100,8 +100,29 @@
         <p>Desarrollamos la conexión entre tu catálogo y las tiendas de tus distribuidores. Sincroniza precios, existencias y pedidos.</p>
         <div class="actions">
           <a class="pill solid" href="#contacto">Consultar proyecto <i data-lucide="arrow-up-right"></i></a>
-          <a class="pill" href="#como-funciona">Cómo funciona</a>
+          <a class="pill" href="#ejemplo-stock">Ver ejemplo</a>
         </div>
+      </div>
+    </section>
+    <section class="content soft" id="ejemplo-stock">
+      <div class="wrap">
+        <p class="section-kicker">Ejemplo con datos ficticios · Mobiliario</p>
+        <h2>Dos tiendas venden las mismas seis sillas. ¿Cómo evitas vender siete?</h2>
+        <p class="section-lead">Una API de dropshipping permite que cada tienda consulte el catálogo del fabricante y le envíe pedidos sin llevar su propio almacén. Para no vender dos veces la última unidad, el fabricante debe comprobar y reservar las existencias en una sola operación.</p>
+        <table class="stock-example">
+          <caption>Silla de roble natural · Ref. SIL-01</caption>
+          <thead>
+            <tr><th scope="col">Petición</th><th scope="col">Respuesta de la API</th><th scope="col">Stock</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Consulta inicial</th><td>Ven las mismas seis unidades disponibles.</td><td>6</td></tr>
+            <tr><th scope="row">La tienda A pide 4</th><td>El fabricante reserva cuatro y confirma el pedido.</td><td>2</td></tr>
+            <tr><th scope="row">La tienda B pide 3</th><td>La API rechaza el pedido e informa de que solo quedan dos.</td><td>2</td></tr>
+            <tr><th scope="row">La tienda B acepta 2</th><td>Se confirman las dos últimas unidades. Ambas tiendas reciben el aviso de producto agotado.</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p class="section-lead">¿Y si una tienda pierde la conexión y vuelve a enviar el pedido? Con un identificador único por pedido, la API puede devolver la confirmación original sin descontar las unidades otra vez.</p>
+        <p class="section-lead">En KreateIA revisamos cómo reserva stock tu ERP antes de proponer la integración. Si tus distribuidores no tienen tienda online, podemos crear un <a class="related" href="/software-a-medida/">portal de pedidos a medida</a>.</p>
       </div>
     </section>
     <section class="content" id="problema">
