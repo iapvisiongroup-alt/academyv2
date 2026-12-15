@@ -41,7 +41,7 @@ const NATIONAL_HOLIDAYS = {
 };
 
 const CATALOG = {
-  contact: 'Estamos en C/ Lino León Martínez 6, Torre Pacheco (Murcia). Abrimos de lunes a jueves, de 10 a 14 y de 17 a 20 h. Viernes, sábado y domingo cerrado. Teléfono y WhatsApp: 614 403 913. Email: empresas@kreateia.com.',
+  contact: 'Estamos en C/ Lino León Martínez, 6B, Torre Pacheco (Murcia). Abrimos de lunes a jueves, de 10 a 14 y de 17 a 20 h. Viernes, sábado y domingo cerrado. Teléfono y WhatsApp: 614 403 913. Email: empresas@kreateia.com.',
   services: 'Creamos software a medida, webs y tiendas online, integramos catálogos por API y automatizamos tareas. También trabajamos SEO, campañas, fotos de producto y vídeos para redes. Atendemos en Murcia y en remoto en toda España. La consulta inicial es gratuita y presupuestamos según el proyecto. https://kreateia.com/servicios/',
   automation: 'Reservas IA atiende por teléfono y WhatsApp y automatiza citas. También desarrollamos agentes internos y conectamos aplicaciones, tiendas y catálogos por API. ¿Qué proceso quieres automatizar?',
   media: 'Producimos fotografía de producto, vídeos publicitarios y contenido para redes. ¿Qué producto o servicio quieres mostrar y en qué canal?',
@@ -583,7 +583,7 @@ function buildCustomerBookingEmail(sender, booking) {
           <strong>¿Necesitas cambiar o cancelar la cita?</strong><br>Responde a este correo o
           <a href="https://wa.me/34614403913?text=Consulta%20sobre%20mi%20cita%20${reference}" style="color:#063bea">escríbenos por WhatsApp</a>.
         </p>`,
-      footer: `Referencia ${reference} · KreateIA · C/ Lino León Martínez 6, Torre Pacheco, Murcia · empresas@kreateia.com`,
+      footer: `Referencia ${reference} · KreateIA · C/ Lino León Martínez, 6B, Torre Pacheco, Murcia · empresas@kreateia.com`,
     }),
   };
 }
