@@ -1,0 +1,43 @@
+{
+  "title": "Dos tickets, un roscón: ¿se ha duplicado el pedido en Shopify?",
+  "date": "2026-12-23T20:04:13+01:00",
+  "category": "Empresas",
+  "summary": "Antes de preparar dos veces el mismo encargo, comprueba dónde aparece la segunda copia. Puede haber dos ventas, dos órdenes de trabajo o simplemente dos impresiones.",
+  "image": "/assets/blog/shopify-pedidos-duplicados.webp",
+  "alt": "Un roscón de Reyes en una caja abierta junto a dos tickets y una impresora en la mesa de un obrador.",
+  "service": "/integraciones-api/",
+  "sections": [
+    [
+      "Empieza por el pedido, no por el papel",
+      "Imagina que el 5 de enero aparecen dos tickets para recoger a las doce un roscón de nata de medio kilo. Coinciden el nombre y la hora. ¿Preparas uno o dos?",
+      "Abre Shopify y comprueba la referencia, la cantidad y el estado de cada pedido. Si hay dos referencias distintas, no descartes una solo porque coincidan los datos del cliente. Si hay una sola referencia con dos unidades, hacen falta dos roscones.",
+      "¿Solo figura una unidad? Busca esa referencia en el programa del obrador. Si hay dos órdenes de trabajo, revisa cómo se crean. Si hay una sola, comprueba el historial de impresión y si alguien pidió una copia."
+    ],
+    [
+      "Por qué puede llegar dos veces el mismo aviso",
+      "Una tienda puede avisar al programa del obrador cada vez que se crea un pedido. Ese mensaje automático se llama webhook. Shopify explica que, si la conexión se interrumpe, puede repetir el envío aunque el programa ya haya recibido el primero.",
+      "En los webhooks clásicos de Shopify, los reintentos conservan el identificador de entrega. Sirve para reconocer el aviso repetido. Pero si dos conexiones distintas escuchan el mismo evento, cada una puede recibir un identificador diferente.",
+      "Por eso conviene que el programa guarde también la tienda y el identificador del pedido en la ficha de producción. En este ejemplo, un pedido corresponde a una ficha. Si cambia el relleno, el equipo necesita ver el cambio en esa ficha, no recibir otro encargo completo. Si repartes un pedido entre varios obradores, tendrás que distinguir también la parte que le toca a cada uno."
+    ],
+    [
+      "Tres pruebas antes de la campaña de Reyes",
+      "Pide a quien lleva la integración que haga estas pruebas en un entorno de ensayo, sin enviar correos a clientes ni poner en marcha la producción.",
+      "Primera: entregar dos veces el aviso de un pedido de una unidad. Debe quedar una sola ficha con un roscón. Segunda: crear dos pedidos distintos de una unidad con el mismo nombre, producto y hora. Deben quedar dos fichas, una por referencia.",
+      "Tercera: dejar un pedido sin aviso. Shopify recomienda contrastar periódicamente los datos de la tienda con los del sistema conectado. Pide que te enseñen dónde aparece ese pedido pendiente y cómo recuperarlo sin volver a crear los demás."
+    ],
+    [
+      "El detalle que no se ve en el total",
+      "Si falta el pedido 31 y el 32 aparece dos veces, la suma de roscones puede cuadrar y aun así habrá un cliente sin encargo. Antes de cerrar la lista de producción, compara las referencias y las unidades de cada una. Empieza por una sola franja de recogida y anota qué diferencias tendría que señalarte el programa."
+    ]
+  ],
+  "sources": [
+    [
+      "Shopify: avisos automáticos y comprobación periódica de datos",
+      "https://shopify.dev/docs/apps/build/webhooks"
+    ],
+    [
+      "Shopify: cómo reconocer entregas repetidas y reintentos",
+      "https://shopify.dev/docs/apps/build/webhooks/verify-deliveries"
+    ]
+  ]
+}
