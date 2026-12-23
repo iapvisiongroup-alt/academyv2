@@ -1,0 +1,45 @@
+{
+  "title": "Cómo compartir el correo de ventas sin dar la contraseña",
+  "category": "Ciberseguridad",
+  "summary": "Si una persona manda un presupuesto desde el buzón de ventas y su compañera no lo ve en «Enviados», las dos pueden acabar contestando al mismo cliente. Hay dos ajustes que conviene revisar en Microsoft 365.",
+  "image": "/assets/blog/buzon-compartido-ventas-microsoft-365.webp",
+  "alt": "Ilustración de dos personas en una imprenta, cada una en su ordenador, con un sobre abierto entre ambas y carteles recién impresos sobre la mesa.",
+  "service": "/software-a-medida/",
+  "sections": [
+    [
+      "El presupuesto de los 500 carteles",
+      "Imagina que una imprenta recibe una petición de precio para 500 carteles. Ana contesta antes de salir a comer. Por la tarde, el cliente llama para preguntar si el precio incluye el envío. Luis encuentra la consulta original en ventas, pero no la oferta que envió Ana.",
+      "Aunque el cliente vea la dirección de ventas como remitente, la copia de la respuesta puede estar solo en la carpeta de enviados de Ana. No le pidas su contraseña. Revisa cómo está configurado el buzón."
+    ],
+    [
+      "Una dirección para el cliente, una cuenta por persona",
+      "En Microsoft 365 con Exchange Online, pide a quien administra el correo que compruebe si ventas es un buzón compartido o si todos entráis en la misma cuenta. Para usar un buzón compartido, cada miembro accede desde su propio buzón con licencia. Microsoft recomienda mantener bloqueado el inicio de sesión directo en la cuenta del buzón compartido.",
+      "El permiso «Acceso completo» permite leer, modificar y borrar correos, pero por sí solo no permite enviarlos. Si Ana debe responder como ventas, necesita también «Enviar como». Si prefieres que el cliente vea «Ana en nombre de Ventas», la opción es «Enviar en nombre de». Concede solo los permisos que requiera cada puesto."
+    ],
+    [
+      "Dónde se guarda la respuesta",
+      "En el centro de administración de Microsoft 365, entra en «Teams y grupos», abre «Buzones compartidos» y selecciona el de ventas. En «Elementos enviados», pulsa «Editar». Activa la copia en el buzón compartido para la modalidad de envío que utilice el equipo. Si usáis las dos, revisa ambas opciones.",
+      "Haz la prueba con un mensaje nuevo. Desde otra cuenta de la empresa, Luis envía a ventas una consulta ficticia con el asunto «Prueba 500 carteles». Ana responde desde ventas indicando «Transporte incluido». Luis comprueba el remitente en su bandeja personal y busca esa misma frase en los enviados del buzón común. Si la encuentra, puede atender la llamada sin entrar en la cuenta de Ana."
+    ],
+    [
+      "Lo que el buzón no resuelve",
+      "Si Ana y Luis abren la consulta a la vez, los dos pueden empezar a redactar antes de que exista una respuesta enviada. Acordad quién se encarga de cada solicitud antes de preparar el precio. Si ya usáis un programa de presupuestos, guardad allí el responsable y el número de oferta junto al asunto del correo.",
+      "Al terminar una sustitución, revisa los miembros y los permisos de envío. Retira los accesos temporales y repite la prueba con la persona que se queda a cargo del buzón."
+    ]
+  ],
+  "sources": [
+    [
+      "Microsoft Learn: requisitos y acceso a los buzones compartidos",
+      "https://learn.microsoft.com/es-es/microsoft-365/admin/email/about-shared-mailboxes?view=o365-worldwide"
+    ],
+    [
+      "Microsoft Learn: permisos de lectura y envío",
+      "https://learn.microsoft.com/es-es/microsoft-365/admin/email/create-a-shared-mailbox?view=o365-worldwide"
+    ],
+    [
+      "Microsoft Learn: configuración de los elementos enviados",
+      "https://learn.microsoft.com/es-es/microsoft-365/admin/email/configure-a-shared-mailbox?view=o365-worldwide"
+    ]
+  ],
+  "date": "2026-12-23T17:01:07+01:00"
+}
