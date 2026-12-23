@@ -1,0 +1,47 @@
+{
+  "title": "Inventario en Excel: ¿qué te has dejado sin contar?",
+  "category": "Herramientas",
+  "date": "2026-12-23T14:01:34+01:00",
+  "image": "/assets/inicio/empresas.webp",
+  "alt": "Dos profesionales revisan el diseño de un taburete en un portátil",
+  "summary": "Cero taburetes en exposición y ningún recuento en el almacén son dos cosas distintas. Una consulta de Power Query te permite localizar qué queda por revisar.",
+  "service": "/software-a-medida/",
+  "sections": [
+    [
+      "Un taburete en dos sitios",
+      "Imagina una tienda de muebles de Yecla que está cerrando el inventario de diciembre. El taburete T-42 figura en dos ubicaciones: exposición y almacén. En exposición, el equipo ha revisado el hueco y ha apuntado cero. Del almacén todavía no ha llegado el recuento.",
+      "Si buscas T-42 en la hoja de recuentos, lo encuentras. Parece que el trabajo está hecho. El error está en la pregunta: en vez de comprobar si alguien ha contado el taburete, necesitas saber si lo ha contado en cada ubicación prevista."
+    ],
+    [
+      "Prepara dos tablas para probarlo",
+      "En una copia de Excel, crea una tabla llamada «Plan» con las columnas Referencia y Ubicación. Añade tres filas: T-42 en exposición, T-42 en almacén y S-18 en almacén. Esa última referencia corresponde a una silla.",
+      "Crea una segunda tabla, «Recuento», con esas mismas columnas y una tercera llamada Unidades. Introduce solo dos filas: T-42 en exposición con 0 unidades y S-18 en almacén con 6. Deja fuera el taburete del almacén.",
+      "En Excel para Windows, selecciona una celda de Plan y usa la opción de la pestaña Datos para importar una tabla o rango a Power Query. Asigna el tipo texto a Referencia y Ubicación. Pulsa «Cerrar y cargar» y repite el proceso con Recuento. Si utilizas una plantilla que ya trae todas las filas, excluye de la consulta Recuento las que tengan Unidades en blanco. Conserva los ceros."
+    ],
+    [
+      "Cómo obtener la lista de pendientes",
+      "Desde Datos, abre Consultas y conexiones y haz doble clic en Plan. En el editor de Power Query, abre Inicio y elige «Combinar consultas como nuevas». Coloca Plan arriba y Recuento abajo. En cada tabla selecciona primero Referencia y, manteniendo pulsada la tecla Ctrl, selecciona Ubicación. Comprueba que ambas tablas muestran el mismo orden: 1 y 2.",
+      "Elige el tipo de combinación «Anti izquierda» y acepta. Como explica Microsoft, esta opción conserva las filas de la primera tabla que no tienen coincidencia en la segunda. Para esta comprobación basta con leer las dos columnas de Plan.",
+      "Llama «Pendientes» a la consulta y pulsa «Cerrar y cargar». Deberías ver una sola fila: T-42 en almacén. Prueba ahora a añadir esa fila a la tabla original Recuento, con cero unidades, y actualiza las consultas. La lista debería quedar vacía. Acabas de comprobar que tu informe distingue un cero confirmado de un dato pendiente."
+    ],
+    [
+      "Antes de ajustar las existencias",
+      "Una lista vacía solo indica que todas las parejas previstas tienen algún recuento. Si dos personas han contado la misma silla o si el almacén añadió una estantería que no figura en Plan, esta prueba no lo detectará. Tampoco compara cantidades con el programa de gestión.",
+      "Para el próximo recuento, entrega a cada responsable su lista de ubicaciones pendientes. Si el mismo problema se repite en varias tiendas, una mejora concreta para el software de almacén sería mostrar «Sin contar» hasta que alguien registre una cantidad, incluso cuando sea cero."
+    ]
+  ],
+  "sources": [
+    [
+      "Microsoft Learn · Combinar consultas por varias columnas en Power Query",
+      "https://learn.microsoft.com/es-es/power-query/merge-queries-overview"
+    ],
+    [
+      "Microsoft Learn · Cómo funciona la anticombinación izquierda",
+      "https://learn.microsoft.com/es-es/power-query/merge-queries-left-anti"
+    ],
+    [
+      "Microsoft · Crear, cargar o editar una consulta en Excel",
+      "https://support.microsoft.com/es-es/excel/create-load-or-edit-a-query-in-excel-power-query"
+    ]
+  ]
+}
