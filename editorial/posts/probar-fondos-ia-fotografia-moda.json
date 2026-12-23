@@ -1,0 +1,42 @@
+{
+  "title": "Fotografía de moda: cómo probar fondos con IA antes del rodaje",
+  "category": "Audiovisual",
+  "date": "2026-12-23T11:03:23+01:00",
+  "image": "/assets/inicio/produccion.webp",
+  "alt": "Modelo con gafas de sol de color ámbar y chaqueta naranja sobre un fondo del mismo color",
+  "summary": "¿Qué venderías con la foto de portada: las gafas o la chaqueta? Una prueba con dos fondos y un recorte de móvil puede cambiar el rumbo de la sesión.",
+  "service": "/produccion-audiovisual/",
+  "sections": [
+    [
+      "¿Qué has visto primero?",
+      "Mira la foto de portada un segundo y aparta la vista. Si recuerdas el volumen de la chaqueta antes que la forma de las gafas, la imagen podría encajar en una campaña de ropa. ¿La elegirías también para el escaparate de una óptica?",
+      "Esa es una buena pregunta para resolver antes de encargar el decorado. La IA permite ensayar distintas versiones de una misma escena. Para poder compararlas hay que decidir qué parte de la imagen se puede tocar."
+    ],
+    [
+      "Una idea de la pasarela de Nueva York",
+      "El 17 de diciembre de 2026, Google publicó un balance de su trabajo con equipos creativos. Entre los ejemplos recuperó dos proyectos que había presentado en septiembre para la Semana de la Moda de Nueva York.",
+      "Según Google, Jane Wade ensayó combinaciones de prendas y accesorios antes de confeccionar nuevas piezas. Sergio Hudson probó cambios de iluminación y decorado en una pasarela virtual. Los dos trabajaron con herramientas de Google Flow diseñadas para sus necesidades. Una tienda puede aplicar la misma idea a una decisión mucho más pequeña: qué fondo llevar al estudio."
+    ],
+    [
+      "Dos fondos, las mismas gafas",
+      "Imagina una óptica que quiere lanzar una montura ámbar. Parte de una foto de prueba propia, con permiso para este uso. Reserva una copia intacta y selecciona solo el fondo en el editor. Prepara una versión naranja y otra azul grisácea. Mantén iguales el tamaño de las gafas, la ropa, la luz y el encuadre.",
+      "Una instrucción para la segunda versión: «Sustituye únicamente el fondo seleccionado por un fondo liso azul grisáceo mate. Conserva el contorno del pelo, la montura y los reflejos originales de los cristales».",
+      "Amplía las dos imágenes y alterna entre ellas. Si la IA ha engrosado la patilla o ha oscurecido las lentes, descarta esa versión. Ya no sabrías si el producto destaca por el fondo o porque ha cambiado la montura."
+    ],
+    [
+      "La prueba que llevaríamos al estudio",
+      "Coloca cada propuesta en una maqueta de la tienda con el recorte real de móvil, el titular y el botón de compra. Enseña una sola versión a cada compañero, sin decirle qué se anuncia. Pregunta qué producto cree que verá al pulsar el botón.",
+      "Si ambas versiones parecen anuncios de chaquetas, cambia el vestuario antes de pedir más fondos. Si una deja claras las gafas, lleva esa referencia al rodaje y comprueba con la montura real cómo se refleja el decorado en los cristales. El montaje sirve para elegir una dirección visual. Para saber cuál vende más, habría que comparar las campañas con compradores reales."
+    ]
+  ],
+  "sources": [
+    [
+      "Google · Balance del trabajo con equipos creativos, 17 de diciembre de 2026",
+      "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/"
+    ],
+    [
+      "Google · Cómo prepararon sus desfiles Jane Wade y Sergio Hudson, 18 de septiembre de 2026",
+      "https://blog.google/innovation-and-ai/technology/ai/google-flow-fashion-week/"
+    ]
+  ]
+}
