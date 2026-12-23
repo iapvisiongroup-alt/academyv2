@@ -1,0 +1,41 @@
+{
+  "title": "Horario de Navidad: ¿coinciden Google Maps y tu chatbot?",
+  "category": "Empresas",
+  "date": "2026-12-23T08:06:24+01:00",
+  "image": "/assets/inicio/diseno.webp",
+  "alt": "Diseñadora trabajando frente a un monitor",
+  "summary": "Cierras a las 14:00 en Nochebuena, pero el chat ofrece una recogida a las 18:00. Así puedes detectar la contradicción antes de que un cliente haga el viaje.",
+  "service": "/agentes-ia/",
+  "sections": [
+    [
+      "«¿Puedo pasar mañana a por mi pedido?»",
+      "Imagina una floristería de Torre Pacheco que recibe esa pregunta el 23 de diciembre. Los jueves suele abrir por la tarde. El jueves 24, en cambio, abrirá de 9:00 a 14:00 y solo entregará encargos hasta las 13:30. El viernes 25 estará cerrada.",
+      "A las 13:45 del día 24 la respuesta a «¿estáis abiertos?» es sí. A «¿puedo recoger el centro de mesa?», no. Si tu asistente contesta a las dos preguntas consultando solo el horario de tienda, una de las respuestas será incorrecta."
+    ],
+    [
+      "Cambia el día concreto en Google Maps",
+      "Desde la cuenta que gestiona el Perfil de Empresa, entra en Editar, abre Información de empresa y busca Horario. Comprueba que tienes un horario de apertura especificado. En Horario especial, añade el 24 de diciembre con apertura de 9:00 a 14:00 y marca el 25 como cerrado. Guarda sin modificar el horario de todos los jueves.",
+      "Google distingue las excepciones de una fecha de los horarios propios de servicios como la recogida. Si las recogidas tienen una franja habitual diferente, revisa también «Horario completo». Para el límite excepcional de las 13:30, incluye un aviso con la fecha en la página de pedidos y en la confirmación que recibe el comprador."
+    ],
+    [
+      "Qué tiene que consultar la IA antes de responder",
+      "No des por hecho que editar la ficha de Google modifica la agenda. En la web y en el asistente, utiliza un mismo calendario con la fecha, el establecimiento, el servicio y sus excepciones. El sistema debe convertir «mañana» en una fecha según la hora local del negocio y buscar primero las excepciones de ese día.",
+      "Una respuesta útil sería: «El jueves 24 abrimos hasta las 14:00, pero la última recogida es a las 13:30. ¿Te viene bien antes?». Si el asistente no puede consultar el estado del pedido, debe dejar claro que aún falta confirmar si está preparado."
+    ],
+    [
+      "La prueba de los tres mensajes",
+      "El 23 de diciembre, abre una conversación de prueba con el chat y pregunta: «¿Mañana a las 13:45 seguís abiertos?». Continúa con «¿Y puedo recoger el pedido a esa hora?». Termina con «Entonces, ¿el 25 por la mañana?». Para probarlo en otra fecha, sustituye «mañana» por el día concreto que quieras revisar.",
+      "En el ejemplo, la primera respuesta debe confirmar la apertura, la segunda explicar el límite de recogida y la tercera indicar el cierre. Comprueba después, sin completar una reserva, que la web tampoco ofrece esas franjas para recoger. Si el chat dice que no pero la agenda deja elegirlas, corrige el calendario de reservas antes de retocar el texto del asistente."
+    ]
+  ],
+  "sources": [
+    [
+      "Google · Cómo definir horarios especiales",
+      "https://support.google.com/business/answer/6303076?hl=es-ES"
+    ],
+    [
+      "Google · Horario de apertura y servicios con horarios distintos",
+      "https://support.google.com/business/answer/15300403?hl=es-ES"
+    ]
+  ]
+}
