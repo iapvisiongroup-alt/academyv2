@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
 const origin = 'https://kreateia.com';
@@ -20,6 +21,7 @@ const media = file => /^\/assets\/(blog|inicio)\/[a-z0-9-]+\.(webp|jpg|mp4)$/.te
 
 export function readPosts() {
     const titles = new Set();
+    const covers = new Map();
     return readdirSync('editorial/posts').filter(name => name.endsWith('.json')).map(name => {
         const slug = name.slice(0, -5);
         const p = JSON.parse(readFileSync('editorial/posts/' + name, 'utf8'));
@@ -36,6 +38,13 @@ export function readPosts() {
             (v && !(media(v.url) && v.url.endsWith('.mp4') && media(v.poster) && !v.poster.endsWith('.mp4') && text(v.transcript) && Number.isInteger(v.duration) && v.duration > 0))) {
             throw Error('Artículo incompleto o duplicado: ' + name);
         }
+        // A video poster is also a cover in the archive and on the homepage.
+        for (const file of [p.image, v?.poster].filter(Boolean)) {
+            const hash = createHash('sha256').update(readFileSync('public' + file)).digest('hex');
+            const previous = covers.get(hash);
+            if (previous && previous !== name) throw Error(`Portada repetida en ${previous} y ${name}: ${file}`);
+            covers.set(hash, name);
+        }
         titles.add(p.title.toLowerCase());
         return {...p, slug};
     }).sort((a,b) => Date.parse(b.date) - Date.parse(a.date));
@@ -46,8 +55,8 @@ function meta(p) {
         ${p.video ? `<span>Vídeo · ${p.video.duration} s</span>` : ''}</div>`;
 }
 
-function card(p) {
-    return `<article data-category="${p.category}">
+function card(p, featured = false) {
+    return `<article data-category="${p.category}"${featured ? ' hidden' : ''}>
         <a href="${href(p)}"><div class="story-image${p.video ? ' portrait' : ''}"><img src="${p.video?.poster || p.image}" alt="${p.video ? '' : esc(p.alt)}" loading="lazy"></div>
         ${meta(p)}<h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></a>
     </article>`;
@@ -56,7 +65,7 @@ function card(p) {
 function collection(title, posts) {
     return `<section class="wrap journal collection">
         <div class="journal-row"><h2>${title}</h2><a href="/blog/">Ver blog ${icon('arrow-up-right')}</a></div>
-        <div class="stories">${posts.map(card).join('')}</div>
+        <div class="stories">${posts.map(p => card(p)).join('')}</div>
     </section>`;
 }
 
@@ -93,7 +102,7 @@ function archive(posts, page, total) {
                 `<button type="button" aria-pressed="${!i}">${topic}</button>`).join('')}
             </div>
             <p class="search-status" role="status"></p>
-            <div class="stories" id="results">${posts.map(card).join('')}</div>
+            <div class="stories" id="results">${posts.map((p,i) => card(p, page === 1 && i === 0)).join('')}</div>
             <nav class="archive-pages" aria-label="Páginas del blog">
                 ${page > 1 ? `<a href="${path(page-1)}" rel="prev">Anteriores</a>` : ''}
                 ${page < total ? `<a href="${path(page+1)}" rel="next">Más artículos ${icon('arrow-right')}</a>` : ''}
@@ -215,7 +224,7 @@ export function buildMagazine() {
         pages,
         home:collection('Actualidad IA',posts.slice(0,3)),
         feeds(dir) {
-            writeFileSync(join(dir,'blog/archivo.json'), JSON.stringify(posts.map(card).join('')));
+            writeFileSync(join(dir,'blog/archivo.json'), JSON.stringify(posts.map(p => card(p)).join('')));
             const base = readFileSync('public/sitemap.xml','utf8').replace(
                 /(<loc>https:\/\/kreateia\.com\/<\/loc>\s*<lastmod>)([^<]+)/,
                 (match, prefix, last) => Date.parse(posts[0].date) > Date.parse(last) ? prefix + posts[0].date : match

@@ -9,6 +9,16 @@ const read = path => readFileSync(path, 'utf8');
 const posts = readPosts();
 const blog = buildMagazine();
 
+test('blog: la portada destacada no se repite en el listado visible', () => {
+    const html = read('blog/index.html');
+    const visible = [...html.matchAll(/<article([^>]*)>\s*<a href="([^"]+)"><div class="story-image/g)]
+        .filter(([,attrs]) => !attrs.includes('hidden'))
+        .map(([, ,url]) => url);
+    assert.deepEqual(visible, posts.slice(1,12).map(p => '/blog/' + p.slug + '/'));
+    assert.ok(html.includes('class="pill" href="/blog/' + posts[0].slug + '/"'));
+    assert.ok(!blog.home.includes(' hidden'));
+});
+
 test('blog: artículos estáticos y metadatos coinciden con el contenido', () => {
     assert.ok(posts.length > 0);
     const urls = new Set();
@@ -45,6 +55,7 @@ test('blog: sitemap, RSS, índice de búsqueda y portada actualizados', t => {
     const sitemap = read(join(dir, 'sitemap.xml'));
     const feed = read(join(dir,'blog/feed.xml'));
     const archive = JSON.parse(read(join(dir,'blog/archivo.json')));
+    assert.ok(!archive.includes(' hidden'));
     for (const entry of read('public/sitemap.xml').matchAll(/<loc>[^<]+<\/loc>/g)) {
         assert.ok(sitemap.includes(entry[0]));
     }

@@ -1,18 +1,3 @@
-const controls = document.querySelector('.cover-controls');
-if (controls) {
-    const slides = [...document.querySelectorAll('.spotlight article')];
-    let position = 0;
-    controls.hidden = slides.length < 2;
-    controls.querySelectorAll('button').forEach((button, index) => {
-        button.onclick = () => {
-            slides[position].hidden = true;
-            position = (position + (index ? 1 : -1) + slides.length) % slides.length;
-            slides[position].hidden = false;
-            controls.querySelector('span').textContent = (position + 1) + ' / ' + slides.length;
-        };
-    });
-}
-
 const results = document.querySelector('#results');
 if (results) {
     const find = document.querySelector('.find');
@@ -22,6 +7,23 @@ if (results) {
     const pagination = document.querySelector('.archive-pages');
     const buttons = [...topics.querySelectorAll('button')];
     const original = [...results.children];
+    const spotlight = document.querySelector('.spotlight');
+    let position = 0;
+    if (spotlight) {
+        const slides = [...spotlight.querySelectorAll('article')];
+        const controls = spotlight.querySelector('.cover-controls');
+        controls.hidden = slides.length < 2;
+        controls.querySelectorAll('button').forEach((button, index) => {
+            button.onclick = () => {
+                slides[position].hidden = true;
+                original[position].hidden = false;
+                position = (position + (index ? 1 : -1) + slides.length) % slides.length;
+                slides[position].hidden = false;
+                original[position].hidden = true;
+                controls.querySelector('span').textContent = (position + 1) + ' / ' + slides.length;
+            };
+        });
+    }
     let all;
     let active = 0;
     let revision = 0;
@@ -43,10 +45,17 @@ if (results) {
         const id = ++revision;
         const words = normalize(input.value.trim()).split(/\s+/);
         const filtering = active !== 0 || words[0] !== '';
+        const toggleCover = spotlight && spotlight.hidden !== filtering;
+        if (toggleCover) {
+            spotlight.hidden = filtering;
+            original[position].hidden = !filtering;
+            if (filtering) window.scrollTo({top: 0, behavior: 'instant'});
+        }
         pagination.hidden = filtering;
         status.textContent = '';
         if (!filtering) {
             results.replaceChildren(...original);
+            if (toggleCover) results.closest('.archive').scrollIntoView({block: 'start', behavior: 'instant'});
             return;
         }
         try {
