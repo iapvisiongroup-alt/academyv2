@@ -1,7 +1,7 @@
-import { createIcons, CalendarDays, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X } from 'lucide';
+import { createIcons, ArrowLeft, ArrowRight, Search, CalendarDays, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X } from 'lucide';
 
 createIcons({
-    icons: { CalendarDays, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X },
+    icons: { ArrowLeft, ArrowRight, Search, CalendarDays, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X },
     attrs: { 'aria-hidden': 'true' },
 });
 
@@ -43,7 +43,7 @@ function updateLocation() {
     };
     const active = path === '/' && location.hash === '#quienes-somos'
         ? '/#quienes-somos'
-        : destinations[path] || path;
+        : path.startsWith('/blog/') ? '/blog/' : destinations[path] || path;
     links.forEach(link => {
         if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');

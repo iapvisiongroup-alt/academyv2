@@ -1,0 +1,31 @@
+{
+  "title": "Un sofá, tres colores: cómo presentar las variantes de producto a Google",
+  "category": "Empresas",
+  "date": "2026-12-23T01:10:00+01:00",
+  "image": "/assets/inicio/catalogo.webp",
+  "alt": "Catálogo digital de productos para una tienda",
+  "summary": "Si el enlace de un sofá verde abre la ficha del gris, hay un problema antes de hablar de posicionamiento. Esta prueba ayuda a localizarlo.",
+  "service": "/integraciones-api/",
+  "sections": [
+    [
+      "Haz la prueba desde otro móvil",
+      "Imagina una tienda que vende el mismo sofá en gris, verde y azul. Elige el verde, copia la dirección de la página y ábrela en otro dispositivo. ¿Ves la tapicería que elegiste? ¿Coinciden la foto, el precio y la disponibilidad?",
+      "Si la selección solo se guarda en el navegador de quien la hizo, la persona que recibe el enlace puede acabar viendo el modelo por defecto. Anota qué variante has elegido y qué referencia aparece al añadirla al carrito."
+    ],
+    [
+      "Qué puede leer el buscador",
+      "La documentación de Google distingue entre una página que agrupa variantes y varias páginas para modelos individuales. Con datos estructurados de tipo ProductGroup se pueden describir los atributos comunes y relacionar los productos que cambian de color, material o tamaño.",
+      "Por ejemplo, la marca y la colección podrían ser compartidas, mientras que la referencia, la foto y la oferta pertenecen a la variante. El marcado debe coincidir con lo que ve el comprador. No garantiza una presentación especial en los resultados."
+    ],
+    [
+      "Cuando el catálogo llega por API",
+      "Pide al proveedor una referencia estable para cada acabado. Cambia en pruebas la disponibilidad de un solo color y comprueba la ficha, los datos estructurados y el carrito. Si el resto de colores desaparecen, revisa cómo se relacionan las referencias con el modelo principal."
+    ]
+  ],
+  "sources": [
+    [
+      "Google Search Central · Datos estructurados de variantes de producto",
+      "https://developers.google.com/search/docs/appearance/structured-data/product-variants"
+    ]
+  ]
+}

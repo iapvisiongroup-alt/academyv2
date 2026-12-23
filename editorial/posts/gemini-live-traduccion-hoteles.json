@@ -1,0 +1,31 @@
+{
+  "title": "Gemini 4 Live Translate: la prueba de recepción de un hotel",
+  "category": "Herramientas",
+  "date": "2026-12-23T01:14:00+01:00",
+  "image": "/assets/inicio/agentes.webp",
+  "alt": "Asistente de voz en un teléfono móvil",
+  "summary": "Google ha presentado su nueva traducción de voz. Antes de usarla con huéspedes, probaría tres conversaciones con fechas, cambios de planes y nombres propios.",
+  "service": "/agentes-ia/",
+  "sections": [
+    [
+      "Una conversación que cambia a mitad de frase",
+      "El 2 de diciembre de 2026 Google presentó Gemini 4 Live y Gemini 4 Live Translate. Según la compañía, el modelo de traducción trabaja con más de 70 idiomas. ¿Cómo valorar si encaja en recepción sin empezar por una llamada real?",
+      "Imagina un hotel del Mar Menor. Un huésped llama desde el aeropuerto, cambia la hora de llegada y pregunta por el traslado. En este ejemplo, que la voz suene natural importa menos que distinguir entre la hora del vuelo y la hora a la que llegará al hotel."
+    ],
+    [
+      "Tres pruebas con datos ficticios",
+      "Primera: «Aterrizo el viernes a las 23:40 y llegaré después de medianoche». Pide a un compañero bilingüe que anote en qué fecha entiende que aparecerá el huésped.",
+      "Segunda: «Somos cuatro, aunque para el traslado solo iremos dos». Comprueba si se conserva el tamaño de cada grupo. Tercera: pronuncia dos nombres de hotel parecidos, corrige el primero y comprueba cuál queda en la traducción."
+    ],
+    [
+      "Cómo decidir dónde usarla",
+      "Compara las notas de ambos interlocutores. Si discrepan en fechas, cantidades o destino, identifica el punto exacto donde se perdió el dato. Para empezar, limita el uso a consultas informativas y deja la confirmación de reservas al equipo. Traducir una petición no equivale a registrarla en el sistema del hotel."
+    ]
+  ],
+  "sources": [
+    [
+      "Google · Presentación de Gemini 4 Live y Live Translate",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+    ]
+  ]
+}

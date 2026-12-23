@@ -1,0 +1,31 @@
+{
+  "title": "Del WhatsApp al almacén: qué hacer con un pedido que se corrige dos veces",
+  "category": "Empresas",
+  "date": "2026-12-23T01:11:00+01:00",
+  "image": "/assets/inicio/software.webp",
+  "alt": "Código de una aplicación de gestión en un portátil",
+  "summary": "Un distribuidor recibe un cambio de cantidad y de fecha por WhatsApp. Así separaríamos los datos confirmados de los que necesitan una llamada.",
+  "service": "/software-a-medida/",
+  "sections": [
+    [
+      "Un mensaje, tres decisiones",
+      "«Al final son ocho cajas de limones, no dieciocho. De naranjas, lo de siempre. Y mejor el jueves que el martes». Es un ejemplo ficticio, pero permite probar cómo debería reaccionar un asistente de pedidos.",
+      "El dato de los limones está claro. Las naranjas necesitan contexto. Y el jueves es una petición de entrega, no una confirmación de que haya sitio en la ruta."
+    ],
+    [
+      "Qué debería aparecer en el borrador",
+      "Producto: limones. Cantidad nueva: ocho cajas. Cantidad anterior: dieciocho. El cambio debe quedar visible para que el almacén no sume ambas cifras. Para las naranjas conviene mostrar el último pedido como referencia, sin copiarlo hasta que alguien lo confirme.",
+      "Una salida estructurada permite pedirle al modelo que entregue los datos con campos definidos. Tener la estructura correcta no garantiza que las cantidades sean correctas. El programa de gestión debe comprobar referencias, estados del pedido y disponibilidad."
+    ],
+    [
+      "La prueba que suele faltar",
+      "Reenvía el mismo mensaje dos veces en un entorno de prueba. El resultado debería ser un solo cambio pendiente de revisión. Después simula que el pedido ya ha salido. En ese caso el equipo necesita una incidencia, no una modificación silenciosa del albarán."
+    ]
+  ],
+  "sources": [
+    [
+      "OpenAI · Guía de respuestas estructuradas",
+      "https://platform.openai.com/docs/guides/structured-outputs"
+    ]
+  ]
+}

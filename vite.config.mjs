@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'node:fs';
+import { buildMagazine } from './editorial/magazine.mjs';
+
+const magazine = buildMagazine();
 
 const companyPages = [
     'servicios', 'agentes-ia', 'software-a-medida', 'cursos', 'integraciones-api', 'cursos-ia/murcia',
@@ -18,6 +21,7 @@ function companyLayout() {
                 if (!html.includes('<!-- company-header -->')) return;
                 const contact = html.includes('id="contacto"') ? '#contacto' : '/#contacto';
                 return html
+                    .replace('<!-- latest-blog -->', magazine.home)
                     .replace('<!-- company-header -->', partial('header').replaceAll('{{contact}}', contact))
                     .replace('<!-- company-footer -->', partial('footer'))
                     .replace('</head>', '<link rel="stylesheet" href="/servicios/chat.css?v=3"></head>')
@@ -31,11 +35,15 @@ export default defineConfig({
     base: '/',
     build: {
         rollupOptions: {
-            input: ['index.html', ...companyPages.map(path => `${path}/index.html`)],
+            input: ['index.html', ...companyPages.map(path => `${path}/index.html`), ...magazine.pages],
         },
     },
     plugins: [
         companyLayout(),
+        {
+            name: 'kreateia-blog-feeds',
+            writeBundle({ dir }) { magazine.feeds(dir); },
+        },
         tailwindcss(),
         {
             name: 'kreateia-stylesheet-compatibility',

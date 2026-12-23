@@ -1,0 +1,31 @@
+{
+  "title": "Cómo comparar tres ofertas con NotebookLM sin perder la letra pequeña",
+  "category": "Herramientas",
+  "date": "2026-12-23T01:12:00+01:00",
+  "image": "/assets/inicio/empresas.webp",
+  "alt": "Dos profesionales revisan documentación durante una reunión",
+  "summary": "Una tabla de ofertas puede ocultar un coste de transporte o un pedido mínimo. Te proponemos una instrucción y una prueba para detectar esos huecos.",
+  "service": "/cursos/",
+  "sections": [
+    [
+      "Antes de subir documentos",
+      "Google permite organizar las fuentes de NotebookLM en tablas de datos y exportarlas a Google Sheets. Para aprender a utilizar la función, prepara tres ofertas ficticias del mismo artículo. No necesitas subir contratos reales ni información de clientes.",
+      "En la primera, escribe un precio por caja de doce. En la segunda, un precio por unidad con compra mínima. En la tercera, deja el transporte sin especificar. Ya tienes un ejemplo con el que comprobar si la tabla sirve para decidir."
+    ],
+    [
+      "Una instrucción que puedes probar",
+      "«Crea una fila por oferta. Separa la unidad de venta, las unidades por caja, el precio indicado, el pedido mínimo, los portes y el plazo. Conserva las unidades originales. Si un dato no figura, escribe “no consta”. Añade el nombre del documento del que sale cada fila».",
+      "En la sección de estudio de NotebookLM, personaliza la tabla con esa instrucción. Busca primero la tercera oferta: la casilla de portes no debería mostrar un cero. Un campo vacío no equivale a envío gratuito."
+    ],
+    [
+      "Qué revisar en la hoja de cálculo",
+      "Exporta el resultado y calcula aparte cuánto costaría recibir 24 unidades. Si el pedido mínimo es de 36, compara lo que tendrías que comprar realmente. Contrasta los datos decisivos con el documento original antes de enviar el pedido."
+    ]
+  ],
+  "sources": [
+    [
+      "Google · Tablas de datos de NotebookLM",
+      "https://blog.google/innovation-and-ai/models-and-research/google-labs/notebooklm-data-tables/"
+    ]
+  ]
+}

@@ -36,7 +36,7 @@
 }
 #company .masthead .wrap { height: var(--head); }
 #company .wordmark img { display: block; height: auto; }
-#company #company-nav { gap: clamp(24px, 3.1vw, 58px); font-weight: 600; font-size: 17px; }
+#company #company-nav { gap: clamp(20px, 2.4vw, 48px); font-weight: 600; font-size: 17px; }
 #company nav a { position: relative; }
 #company :is(nav a:hover, [aria-current], address a:hover, a.story:hover h3) { color: var(--blue); }
 #company [aria-current]::after {
@@ -181,8 +181,8 @@
 @media (max-width: 1239px) {
   [data-site="company"] { --headline: 57px; --gutter: 4%; --head: 70px; --button: 15px; }
   #company .wordmark img { width: 150px; }
-  #company #company-nav { font-size: 15px; gap: 22px; }
-  #company .studio-link { padding-left: 22px; }
+  #company #company-nav { font-size: 15px; gap: 17px; }
+  #company .studio-link { padding-left: 17px; }
   #company .pill { padding-inline: 18px; min-height: 46px; }
   #company .actions .pill { min-width: 128px; }
   #company .tiles h2 { font-size: 26px; padding: 18px; }

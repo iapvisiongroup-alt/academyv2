@@ -1,0 +1,26 @@
+{
+  "title": "Tres planos para enseñar lo que una foto de producto no cuenta",
+  "category": "Audiovisual",
+  "date": "2026-12-23T01:13:00+01:00",
+  "image": "/assets/inicio/rodaje.webp",
+  "alt": "Operador de cámara en un rodaje de estudio",
+  "summary": "Una mesa extensible y quince segundos de vídeo. Así prepararíamos una pieza para que el cliente entienda el mecanismo antes de visitar la tienda.",
+  "service": "/produccion-audiovisual/",
+  "sections": [
+    [
+      "Empieza por la duda del comprador",
+      "¿Puede abrirla una sola persona? Esa pregunta da una dirección concreta al rodaje. Para este ejemplo imaginario, dejaríamos la vista general del salón para el final y empezaríamos con una mano accionando el mecanismo."
+    ],
+    [
+      "Del segundo cero al quince",
+      "0 a 3 segundos. Primer plano del cierre. Se ve dónde se coloca la mano y se escucha el clic. Si el mecanismo es silencioso, no le añadiríamos un ruido artificial.",
+      "3 a 11 segundos. Plano lateral fijo, lo bastante abierto para mostrar las dos patas, el tablero y a la persona. Evita cortar justo cuando sale la extensión. Si tarda más, alarga el plano: lo importante es ver la operación completa.",
+      "11 a 15 segundos. Vuelve al mismo encuadre con las sillas colocadas. Si se muestran medidas, contrástalas con la ficha del modelo que aparece en pantalla."
+    ],
+    [
+      "Dónde aprovechar el vídeo",
+      "En la tienda online, colócalo junto a la selección del tamaño. En redes, abre con la pregunta en pantalla y conserva los subtítulos. Si utilizas IA para recrear una estancia, mantén el mecanismo real en la demostración y señala qué parte es una recreación."
+    ]
+  ],
+  "sources": []
+}

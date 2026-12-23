@@ -1,0 +1,38 @@
+{
+  "title": "ARTEX: cómo proteger la web de tu empresa",
+  "category": "Ciberseguridad",
+  "date": "2026-12-23T01:15:00+01:00",
+  "image": "/assets/blog/ciberseguridad.webp",
+  "alt": "Profesional revisando la actividad de una red en varios monitores",
+  "summary": "¿Quién mantiene la web de pruebas que dejaste de usar? El aviso de CERT-EU sobre ARTEX pone el foco en los accesos que una empresa puede pasar por alto.",
+  "service": "/servicios/",
+  "video": {
+    "url": "/assets/blog/artex.mp4",
+    "poster": "/assets/blog/artex.jpg",
+    "duration": 15,
+    "transcript": "¿Sabes lo que es ARTEX? Es la herramienta que encuentra fallos de seguridad en tu web. Los atacantes usan inteligencia artificial para probar varias vías de explotación. Si tienes una web, es el momento de protegerla."
+  },
+  "sections": [
+    [
+      "Qué es ARTEX y por qué importa",
+      "ARTEX es un sistema que utiliza modelos de inteligencia artificial para automatizar pruebas de seguridad. El 5 de noviembre de 2026, CERT-EU, el servicio de ciberseguridad de las instituciones de la UE, advirtió de que varios grupos estaban empleándolo con fines maliciosos. El aviso no significa que tu página haya sufrido un ataque.",
+      "Para una pyme, la parte útil del aviso es la velocidad con la que se pueden localizar errores de configuración. Una tienda puede tener su escaparate al día y, sin embargo, conservar una versión de pruebas sin mantenimiento que nadie recuerda."
+    ],
+    [
+      "Tres preguntas para tu proveedor web",
+      "¿Qué sigue publicado? Pide un inventario de la web principal, las versiones de prueba y los paneles de gestión. Para cada elemento debería haber un responsable y un motivo para mantenerlo accesible.",
+      "¿Quién puede administrar la tienda? Revisa con el equipo las cuentas de proveedores anteriores, qué permisos conserva cada una y si los accesos críticos tienen segundo factor.",
+      "¿Cómo se comprueba que las actualizaciones se han aplicado? Pide la fecha de la última revisión y quién recibe avisos si aparece actividad administrativa inusual."
+    ],
+    [
+      "Una acción para esta semana",
+      "En una reunión breve, dibujad tres columnas: servicio, responsable y próxima revisión. Si alguien apunta «tienda antigua» y la segunda columna queda vacía, ya tenéis una tarea concreta. Antes de retirar nada, confirmad si alguna integración sigue dependiendo de ella."
+    ]
+  ],
+  "sources": [
+    [
+      "CERT-EU · Aviso sobre ARTEX, 5 de noviembre de 2026",
+      "https://cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex"
+    ]
+  ]
+}
