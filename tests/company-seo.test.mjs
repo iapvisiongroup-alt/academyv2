@@ -71,10 +71,32 @@ test('Company footer and LocalBusiness point to the same verified location', () 
     assert.ok(business.hasMap.includes('!3d' + business.geo.latitude + '!4d' + business.geo.longitude + '!'));
 });
 
+test('Video game course has its own offer, image and direct links from the course catalog', () => {
+    const path = '/cursos/videojuegos-ia/';
+    const detail = read('cursos/videojuegos-ia/index.html');
+    const catalog = read('cursos/index.html');
+    const graph = JSON.parse(detail.match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1])['@graph'];
+    const course = graph.find(node => node['@type'] === 'Course');
+    assert.equal(course.url, origin + path);
+    assert.equal(course.offers.priceCurrency, 'EUR');
+    assert.equal(course.offers.price, '690');
+    assert.equal(course.hasCourseInstance.location.address.addressLocality, 'Torre Pacheco');
+    assert.ok(read('public' + new URL(course.image).pathname).length);
+    assert.ok(read('cursos-ia/murcia/index.html').includes('href="' + path + '"'));
+    const feature = catalog.split('id="videojuegos-ia"')[1].split('</section>')[0];
+    assert.ok(feature.includes('href="' + path + '"'));
+    for (const html of [feature, detail]) {
+        assert.match(html, /690 €/);
+        assert.match(html, /8 clases/);
+        assert.match(html, /No incluido en el programa anual/);
+        assert.ok(html.includes('https://wa.me/34614403913?text='));
+    }
+});
+
 test('Commercial and training pages have distinct, canonical metadata before JS loads', () => {
     const titles = new Set();
     const descriptions = new Set();
-    for (const path of ['/', '/servicios/', ...offers, '/cursos/', '/cursos-ia/murcia/']) {
+    for (const path of ['/', '/servicios/', ...offers, '/cursos/', '/cursos-ia/murcia/', '/cursos/videojuegos-ia/']) {
         const url = origin + path;
         const html = read(path.slice(1) + 'index.html');
         assert.equal(sitemap.split('<loc>' + url + '</loc>').length, 2, path);

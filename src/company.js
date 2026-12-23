@@ -1,7 +1,7 @@
-import { createIcons, ArrowLeft, ArrowRight, Search, CalendarDays, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X } from 'lucide';
+import { createIcons, ArrowLeft, ArrowRight, ArrowDown, Gamepad2, Search, CalendarDays, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X } from 'lucide';
 
 createIcons({
-    icons: { ArrowLeft, ArrowRight, Search, CalendarDays, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X },
+    icons: { ArrowLeft, ArrowRight, ArrowDown, Gamepad2, Search, CalendarDays, ArrowUpRight, Mail, Menu, MessageCircle, Play, Sparkles, Trophy, X },
     attrs: { 'aria-hidden': 'true' },
 });
 
@@ -40,6 +40,7 @@ function updateLocation() {
         '/integraciones-api/': '/servicios/',
         '/produccion-audiovisual/': '/servicios/',
         '/cursos-ia/murcia/': '/cursos/',
+        '/cursos/videojuegos-ia/': '/cursos/',
     };
     const active = path === '/' && location.hash === '#quienes-somos'
         ? '/#quienes-somos'

@@ -7,7 +7,7 @@ const magazine = buildMagazine();
 
 const companyPages = [
     'servicios', 'agentes-ia', 'software-a-medida', 'cursos', 'integraciones-api', 'cursos-ia/murcia',
-    'produccion-audiovisual', 'aviso-legal', 'privacidad', 'cookies',
+    'produccion-audiovisual', 'cursos/videojuegos-ia', 'aviso-legal', 'privacidad', 'cookies',
 ];
 
 // Keep the public navigation in the delivered HTML, before JavaScript runs.

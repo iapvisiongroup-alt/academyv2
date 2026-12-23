@@ -85,6 +85,61 @@ body:has(.kia-chat-launcher) #site-footer { padding-bottom: 100px; }
 .offer { border-left: var(--rule); padding-left: 12%; display: grid; gap: 6px; }
 .offer strong { font-size: 54px; color: var(--blue); line-height: 1.1; }
 .offer s { color: var(--muted); font-size: 14px; }
+.game-course {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: #08091a; color: white; --muted: #eff3fb; --accent: #ffdf51;
+}
+.game-course picture {
+  position: absolute; inset: 0 0 0 12%; z-index: -1;
+  mask-image: linear-gradient(90deg, transparent 12%, #0002 30%, black 55%);
+}
+.game-course img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 48%; }
+.game-copy { padding-block: 60px; max-width: min(52%, 620px); }
+.game-label, .game-price, #company .game-contact { display: flex; align-items: center; gap: 10px; }
+.game-label { font-weight: 720; font-size: 16px; }
+#company .game-label svg { width: 30px; height: 30px; color: var(--accent); }
+#company .game-course :is(h1,h2) { margin-top: 16px; font-size: 60px; line-height: 1.02; }
+.game-copy :is(h1,h2) span { display: block; color: var(--accent); }
+.game-copy p { font-size: 19px; max-width: 490px; }
+.game-price { margin-top: 22px; gap: 20px; font-size: 21px; }
+.game-price strong { font-size: 40px; line-height: 1.12; }
+.game-price b { border-left: 1px solid #ffffff73; padding-left: 20px; }
+#company .game-note { font-size: 15px; margin-top: 8px; }
+#company .game-copy .actions { margin-top: 24px; gap: 14px 26px; }
+#company .game-copy .pill { background: var(--accent); color: #08091a; border: 0; }
+#company .game-copy .pill:hover { background: white; }
+#company .game-contact { min-height: 44px; font-weight: 700; }
+#company .game-contact:hover { color: var(--accent); }
+@media (min-width: 1650px) {
+  .game-copy { padding-block: 90px; }
+  .game-course picture { left: 18%; }
+}
+@media (max-width: 1200px) {
+  #company .game-course :is(h1,h2) { font-size: 46px; }
+  .game-copy { padding-block: 44px; }
+  .game-copy p { font-size: 17px; }
+}
+@media (max-width: 960px) {
+  #company .game-course :is(h1,h2) { font-size: 36px; }
+  .game-label, #company .game-contact { font-size: 14px; }
+  #company .game-copy .actions { gap: 4px 14px; }
+  .game-course picture { mask-image: linear-gradient(90deg, transparent 22%, #0005 46%, black 61%); }
+}
+@media (max-width: 760px) {
+  .game-course picture {
+    position: relative; display: block; inset: auto; height: min(72vw, 360px);
+    mask-image: linear-gradient(black 68%, transparent);
+  }
+  .game-course img { object-position: center 36%; }
+  .game-copy { max-width: none; margin-top: -22px; padding-block: 0 34px; }
+  .game-price { margin-top: 16px; font-size: 18px; }
+  .game-price strong { font-size: 34px; }
+  #company .game-copy .actions { margin-top: 16px; }
+}
+@media (max-width: 400px) {
+  #company .game-course :is(h1,h2) { font-size: 30px; }
+  .game-label { font-size: 13px; gap: 7px; }
+}
 .course-card { display: flex; flex-direction: column; border: var(--rule); border-radius: 8px; padding: 24px; gap: 22px; }
 .course-top,.course-bottom { display: flex; justify-content: space-between; gap: 12px; }
 .course-top .duration { white-space: nowrap; }

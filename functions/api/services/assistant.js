@@ -47,6 +47,7 @@ const CATALOG = {
   media: 'Producimos fotografía de producto, vídeos publicitarios y contenido para redes. ¿Qué producto o servicio quieres mostrar y en qué canal?',
   courses: 'En Torre Pacheco puedes empezar con IA desde Cero (69 €) o cursar el programa anual (890 €, una clase semanal de unas 3 horas). También tenemos cursos por Zoom y formación para equipos. ¿Qué te interesa aprender?',
   classroom: 'Presenciales: IA desde Cero 69 €, Negocios Locales 129 €, Marketing y Redes 129 €, Imagen y Fotografía 169 €, Vídeo 189 €, Automatización 249 €, Agentes 299 €, Gana Dinero con IA 159 € y Programación con Codex y Claude 490 € (6 h, suscripciones aparte). https://kreateia.com/cursos/',
+  games: 'Creación de videojuegos con IA es un curso independiente en Torre Pacheco: 8 clases presenciales por 690 € en total. No está incluido en el programa anual. https://kreateia.com/cursos/videojuegos-ia/',
   online: 'Por Zoom: Diagnóstico IA (30 min, 6,90 €), Express (2 h, 149 €), Creador (4 h, 299 €) y Profesional (6 h, 490 €). https://kreateia.com/?page=academy',
   training: 'Para empresas ofrecemos media jornada desde 690 € y programa completo desde 1.190 €. ¿Cuántas personas sois y qué tareas queréis mejorar?',
   studio: 'En «Genera tu contenido» puedes iniciar sesión en KreateIA Studio. Usa KreateImage para fotos, KreateVideo para vídeo, KreateMusic para música y KreateEdit para montar tus clips. Las generaciones consumen créditos. https://kreateia.com/?page=image',
@@ -64,11 +65,12 @@ function normalize(text) {
 }
 
 function catalogAnswer(text) {
+  if (/video\s*juego|crear (un )?juego/.test(text)) return CATALOG.games;
   if (/donde est|direccion|ubicacion|horario|telefono|contacto|correo|abri|cerrad|whatsapp|como llegar/.test(text)) return CATALOG.contact;
   if (/studio|saas|credito|kreate(image|video|music|edit)|generar|iniciar sesion/.test(text)) return CATALOG.studio;
   if (/formacion.*empresa|curso.*(empresa|equipo)/.test(text)) return CATALOG.training;
   if (/zoom|online|distancia/.test(text)) return CATALOG.online;
-  if (/presencial|codex|claude|programacion/.test(text)) return CATALOG.classroom;
+  if (/presencial|codex|claude|programacion/.test(text)) return CATALOG.classroom + ' ' + CATALOG.games;
   if (/curso|academia|aprend|formacion|clase|anual/.test(text)) return CATALOG.courses;
   if (/automat|reservas ia|agente|chatbot|api|catalogo/.test(text)) return CATALOG.automation;
   if (/fotos?|audiovisual|video|redes/.test(text)) return CATALOG.media;
