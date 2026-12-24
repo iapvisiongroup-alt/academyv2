@@ -1,0 +1,52 @@
+{
+  "title": "Reseñas de Google en tu CRM: qué revisar antes del 31 de enero",
+  "date": "2026-12-24T17:01:40+01:00",
+  "category": "Empresas",
+  "service": "/integraciones-api/",
+  "image": "/assets/blog/avisos-resenas-google-crm.webp",
+  "alt": "Ilustración de papel recortado con tres flechas que parten de una reseña de cinco estrellas hacia tres talleres mecánicos.",
+  "summary": "Si tu CRM recibe avisos de reseñas por la API de Google, pide al proveedor que verifique el canal de entrega antes del 31 de enero de 2027. Si las lees directamente en Google Maps, no tienes que hacer ese trámite.",
+  "sections": [
+    [
+      "La pregunta para quien lleva la integración",
+      "«¿Cómo se entera nuestro programa de que ha entrado una reseña: recibe un aviso de Google o consulta la lista cada cierto tiempo?» Dos paneles idénticos pueden funcionar de manera distinta. Si el programa solo consulta la lista periódicamente, este cambio no afecta a esa lectura.",
+      "El 15 de diciembre de 2026, Google amplió el plazo para verificar los canales por los que envía avisos del Perfil de Empresa. A partir del 31 de enero de 2027 dejará de enviarlos a los canales sin verificar de Pub/Sub, su servicio de mensajería en la nube. La comprobación ya se aplica a configuraciones nuevas o modificadas.",
+      "La medida afecta al envío de avisos al programa, no a la publicación de reseñas en Google Maps. No tienes que volver a verificar la ficha de tu negocio por este motivo."
+    ],
+    [
+      "Dos cuentas y tres talleres: ¿cuántas pruebas hacen falta?",
+      "Imagina una empresa con talleres en Cartagena y Murcia gestionados desde una misma cuenta de Perfil de Empresa. Un tercer taller, en Lorca, sigue en otra cuenta. Los tres aparecen en el mismo programa de atención al cliente.",
+      "Google admite una configuración de avisos y un único destino por cuenta. Por eso, comprobar que ha llegado una reseña de Cartagena no demuestra que la cuenta de Lorca esté preparada. Y aunque la primera cuenta esté verificada, el programa podría asignar una reseña de Murcia al taller equivocado.",
+      "En este ejemplo pediría dos comprobaciones de configuración, una por cuenta, y tres comprobaciones de reparto, una por taller. Son dos trabajos distintos."
+    ],
+    [
+      "Qué respuesta pedir al proveedor",
+      "El destino de los mensajes, llamado «tema» en Pub/Sub, debe pertenecer al mismo proyecto de Google Cloud que el cliente OAuth con el que se configura el envío. El programa que lee los mensajes puede seguir en otro proyecto. Si te proponen trasladar todo el CRM, pregunta qué otra dependencia lo exige.",
+      "Pide una confirmación por cuenta con la fecha y el resultado de volver a guardar el destino mediante accounts.updateNotificationSetting, con updateMask=pubsubTopic. Según Google, un 200 OK en esa operación confirma la verificación. Si el proveedor ya la hizo, basta con que te facilite el resultado, sin compartir credenciales.",
+      "Si aparece PUBSUB_TOPIC_NOT_IN_CALLER_PROJECT, el proveedor debe revisar a qué proyecto pertenece el destino. Google documenta cómo preparar el canal nuevo y ponerlo a recibir mensajes antes de cambiar la configuración de cada cuenta. El canal anterior se mantiene hasta que termine de entregar lo que tenía pendiente."
+    ],
+    [
+      "Un 200 OK no demuestra que haya llegado el aviso",
+      "Cuando llegue la próxima reseña real de cada sede, anota cuándo la ves en Google, cuándo aparece en el programa y qué equipo la recibe. No hace falta copiar el nombre del cliente ni su comentario. Si el sistema también consulta la lista periódicamente, pide al proveedor que confirme por qué vía llegó.",
+      "Si el aviso entró en el sistema pero acabó en otra sede, revisad la relación entre la ficha y el equipo asignado. Si no entró, pedid que comprueben la entrega desde Google y la recepción en el programa por separado. Sin una reseña nueva, dejad esa sede como pendiente de prueba: una bandeja vacía no demuestra que el canal funcione ni que haya fallado."
+    ]
+  ],
+  "sources": [
+    [
+      "Google: cambio de plazo anunciado el 15 de diciembre de 2026",
+      "https://developers.google.com/my-business/content/notifications/change-log"
+    ],
+    [
+      "Google: configuración de notificaciones por cuenta",
+      "https://developers.google.com/my-business/reference/notifications/rest/v1/accounts/updateNotificationSetting"
+    ],
+    [
+      "Google: avisos de reseñas nuevas y modificadas por establecimiento",
+      "https://developers.google.com/my-business/reference/notifications/rest/v1/NotificationSetting"
+    ],
+    [
+      "Google: cómo recibir notificaciones en otro proyecto de Cloud y migrar el canal",
+      "https://developers.google.com/my-business/content/cross-project-notifications"
+    ]
+  ]
+}
