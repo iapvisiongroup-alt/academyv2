@@ -1,0 +1,51 @@
+{
+  "title": "GPT-Live 1.2: ¿cuándo compensa usar vídeo en soporte técnico?",
+  "date": "2026-12-24T08:07:40+01:00",
+  "category": "Herramientas",
+  "summary": "En soporte por voz con GPT-Live 1.2, un minuto de cámara compensa su sobrecoste si acorta la sesión en 24 segundos. Para decidir si merece la pena integrarlo, cuenta también las incidencias que vuelven a abrirse.",
+  "image": "/assets/blog/gpt-live-soporte-video.webp",
+  "alt": "Un hombre enfoca con el móvil una proyección de prueba con cuatro cuadrados de colores que rebasa el borde derecho de la pantalla.",
+  "service": "/agentes-ia/",
+  "sections": [
+    [
+      "«La presentación se sale de la pantalla»",
+      "Imagina que alquilas proyectores para eventos. Un cliente abre el chat de voz de tu web desde una sala: «Se corta la diapositiva por la derecha». Hay dos preguntas distintas. ¿El proyector está iluminando parte de la pared fuera de la pantalla? ¿O falta un trozo de la diapositiva dentro de una proyección bien encuadrada?",
+      "Pídele que proyecte una imagen de prueba con un marco y cuatro esquinas de colores. Si sigue sin quedar claro qué se corta, ofrécele compartir la cámara del móvil desde tu página de asistencia. Con un plano abierto que muestre la pantalla entera y la pared de alrededor, el asistente puede ayudar a distinguir los dos casos. Para una consulta sobre la hora de devolución, sobra la cámara."
+    ],
+    [
+      "Qué puedes integrar ya en tu web",
+      "El 18 de diciembre de 2026, OpenAI anunció la disponibilidad de GPT-Live 1.2 con vídeo en directo en su API. El modelo puede escuchar al cliente, ver lo que enfoca y hablar a la vez. La guía para navegador explica cómo empezar por voz y pedir permiso para la cámara solo cuando haga falta.",
+      "Una llamada telefónica convencional no transmite la imagen. Si el cliente tiene que colgar, buscar un enlace y volver a explicar el problema, mide también ese tiempo. Para ver una etiqueta estática quizá baste con enviar una foto. El directo aporta más cuando hay que cambiar el encuadre o comprobar el resultado de un ajuste. En cuanto se vea el resultado, dejad de compartir vídeo. La conversación de voz puede continuar."
+    ],
+    [
+      "La cuenta de los 24 segundos",
+      "La tarifa publicada para la sesión activa es de 0,05 dólares por minuto de voz y 0,07 mientras se comparte vídeo. Son dos céntimos de dólar adicionales por minuto de cámara. Como la duración se factura por segundos, esos dos céntimos equivalen a 24 segundos de voz: 0,02 ÷ 0,05 × 60.",
+      "Ejemplo hipotético: 1.000 consultas de cuatro minutos solo con voz cuestan 200 dólares en tiempo de sesión. Si cada una pasa a durar dos minutos y medio solo con voz y un minuto con vídeo, el coste baja a 195 dólares. Si siguen durando cuatro minutos, sube a 220.",
+      "Ahorrar cinco dólares por cada mil consultas difícilmente justifica por sí solo el desarrollo. El cálculo deja fuera los modelos que procesan tareas en segundo plano, las herramientas, la integración y el tiempo del equipo. La pregunta que puede cambiar la decisión es cuántas segundas llamadas o desplazamientos evitas."
+    ],
+    [
+      "Cómo probarlo sin dar el problema por resuelto antes de tiempo",
+      "Prueba con un compañero dos incidencias simuladas en la misma sala: una con parte del marco proyectado sobre la pared y otra con la imagen recortada en el ordenador. Alterna el orden y repite ambas por voz y con cámara opcional. En una pasada, deja una esquina fuera del plano. El asistente debería pedir otro encuadre, no afirmar que ve las cuatro.",
+      "OpenAI advierte de que el modelo puede leer mal letras pequeñas o dar por hecho un paso que se ha omitido. Cierra la incidencia solo cuando el cliente confirme que ve el marco completo y las cuatro esquinas dentro de la pantalla y que su presentación ya se muestra completa. Si no puede confirmarlo, pasa el caso a una persona.",
+      "Si la prueba funciona, compara consultas similares asignadas al azar a voz o a voz con vídeo opcional. Cuenta también a quienes rechazan la cámara. Anota el tiempo activo, los segundos de vídeo y si hubo que volver a contactar por el mismo fallo en las 48 horas siguientes. Divide el coste total de cada grupo entre los casos resueltos sin otro contacto. Si cada caso resuelto cuesta menos pero aumentan los abandonos, conserva la opción de voz y revisa en qué momento pides la cámara."
+    ]
+  ],
+  "sources": [
+    [
+      "OpenAI: presentación de GPT-Live 1.2 y limitaciones del vídeo en directo",
+      "https://openai.com/index/introducing-gpt-live-1-2/"
+    ],
+    [
+      "OpenAI: ficha técnica y tarifas de GPT-Live 1.2",
+      "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+    ],
+    [
+      "OpenAI: cómo se factura la duración de las sesiones de voz y vídeo",
+      "https://developers.openai.com/api/docs/guides/voice-latency-cost"
+    ],
+    [
+      "OpenAI: integración de audio y vídeo opcional en el navegador con WebRTC",
+      "https://developers.openai.com/api/docs/guides/voice-webrtc?api=live"
+    ]
+  ]
+}
