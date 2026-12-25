@@ -1,0 +1,46 @@
+{
+  "title": "Google Vids: ¿merece la pena convertir el plano de una feria en vídeo?",
+  "date": "2026-12-25T08:03:01+01:00",
+  "category": "Audiovisual",
+  "summary": "Si el visitante solo necesita el número de tu stand, envíale el plano. Si suele perderse en un cruce, un vídeo de 30 segundos puede enseñarle dónde girar. Así puedes probarlo antes de contratar la grabación.",
+  "service": "/produccion-audiovisual/",
+  "image": "/assets/blog/google-vids-plano-feria.webp",
+  "alt": "Una visitante con chaqueta roja consulta un plano de papel frente a una columna amarilla que separa dos pasillos de una feria industrial.",
+  "sections": [
+    [
+      "Lo que cambia al pasar del papel al pasillo",
+      "Imagina que expones en una feria industrial. En el PDF del recinto se ve perfectamente que tu stand está detrás de la cafetería. Desde la entrada, en cambio, el visitante ve dos pasillos iguales y una columna amarilla. La cafetería queda oculta.",
+      "Para preparar el vídeo, empieza en esa columna. Haz una foto desde donde llega el visitante, con los dos pasillos en el encuadre. Si solo tienes una foto frontal del stand, podrás enseñar cómo reconocerlo al llegar, pero no cómo encontrarlo."
+    ],
+    [
+      "Qué permite ahora Google Vids",
+      "El 17 de diciembre de 2026, Google anunció mejoras para crear vídeos a partir de documentos y PDF. El despliegue gradual empezó el día 10. Vids puede incorporar imágenes del propio archivo y permite elegir entre un resumen, una presentación y una guía paso a paso. Puedes elegir una pieza de 30 segundos, otra de un minuto o una más larga, de dos a tres minutos.",
+      "La ayuda de Google incluye el español entre los idiomas admitidos. Hace falta un plan compatible. Si tu empresa ya utiliza Workspace Business Starter, Standard o Plus, esas ediciones figuran en el anuncio. Antes de contratar otra herramienta, comprueba si tienes la opción de convertir un documento en vídeo."
+    ],
+    [
+      "Una página para una sola entrada",
+      "Para el ejemplo, prepara un documento de una página con un recorte autorizado del plano y fotos actuales del recorrido. Divide el guion en tres secciones. En Google Vids, elige la guía paso a paso de 30 segundos y revisa el guion antes de crear el vídeo. Cada sección corresponde a una escena.",
+      "Salida de acreditaciones: «Esta ruta empieza en la entrada sur. Al salir de acreditaciones, busca la columna amarilla». Muestra el punto de partida en el plano y conserva la orientación que tendrá el visitante.",
+      "Cruce: «En la columna, toma el pasillo de la derecha». Deja la imagen quieta un momento antes de marcar el giro. Si la cámara ya ha doblado la esquina, has perdido el plano que más falta hacía.",
+      "Llegada: «El stand B12 es el segundo a la izquierda, justo después de la cafetería». Enseña el rótulo real y comprueba que la voz dice lo mismo que se lee en pantalla. Si hay varias entradas, deja «Entrada sur» escrito en el primer fotograma.",
+      "Revisa el vídeo sin sonido. ¿Se entiende el giro? Si no, añade una flecha sobre la foto real. Contrasta cada escena con el plano y las fotos originales: que Vids seleccione imágenes del documento no garantiza que sitúe cada una en el punto correcto del recorrido."
+    ],
+    [
+      "Cómo decidir qué merece la pena grabar",
+      "Antes de enviar la invitación, reúne a cuatro compañeros que no conozcan el recinto. A dos dales el plano con el stand señalado. A los otros dos, el mismo plano y el vídeo sin sonido en el móvil. Haz la prueba por separado para que nadie copie la respuesta.",
+      "Enséñales una segunda foto del cruce tomada unos pasos antes, sin flechas. Pregunta: «¿Por dónde seguirías y en qué te has fijado?». Apunta el primer giro que elige cada persona, si tiene que volver a consultar el móvil y qué referencia busca.",
+      "Si los cuatro se orientan a la primera, yo me quedaría con el plano. Si solo aciertan quienes ven el vídeo, enviaría ambos formatos. Si todos dudan porque no reconocen el cruce al acercarse, pediría a la productora una toma continua de la aproximación y el giro a la altura de los ojos, en lugar de un recorrido completo por el pabellón.",
+      "Cuatro personas pueden ayudar a detectar una confusión, pero no demuestran que el vídeo aumente las visitas. Y hay una última comprobación que conviene hacer en persona: cuando los stands estén montados, ¿se sigue viendo la columna amarilla desde la entrada?"
+    ]
+  ],
+  "sources": [
+    [
+      "Google Workspace: novedades de Google Vids para documentos y PDF, 17 de diciembre de 2026",
+      "https://workspaceupdates.googleblog.com/2026/12/turn-google-docs-and-pdfs-into-higher-quality-customizable-videos-with-Google-Vids.html"
+    ],
+    [
+      "Ayuda de Google Vids: creación de escenas, revisión del guion e idiomas disponibles",
+      "https://support.google.com/docs/answer/17302692?hl=es"
+    ]
+  ]
+}
