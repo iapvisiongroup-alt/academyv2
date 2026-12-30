@@ -1,0 +1,52 @@
+{
+  "title": "Google Forms: cómo trasladar las fotos a una unidad compartida sin mezclar incidencias",
+  "date": "2026-12-30T18:57:04+01:00",
+  "category": "Herramientas",
+  "summary": "Si varios turnos atienden las reclamaciones, merece la pena que las fotos queden en la unidad del equipo. Pero Google Forms las agrupa por pregunta, no por incidencia. Dos envíos de prueba te dirán si puedes trabajar así o necesitas conectar el formulario a tu programa de posventa.",
+  "image": "/assets/blog/google-forms-fotos-incidencias.webp",
+  "alt": "Ilustración de una mano que fotografía con el móvil la esquina rota de un azulejo verde dentro de una caja de cartón.",
+  "service": "/integraciones-api/",
+  "sections": [
+    [
+      "¿Quién va a subir la foto?",
+      "Para un almacén donde los operarios ya usan cuentas de Google, el cambio tiene una ventaja clara: las fotos pertenecen a la organización y siguen en la unidad aunque se marche quien creó el formulario. Antes de hacer la prueba, comprueba si tu cuenta de Google Workspace ya permite añadir una pregunta de subida de archivos en una unidad compartida. Google está activando la función por fases.",
+      "Si vas a imprimir un código QR en las cajas para que cualquier comprador comunique una rotura, prueba primero el enlace desde un móvil sin sesión iniciada. Google exige una cuenta para adjuntar archivos. Si quieres recibir fotos sin obligar al cliente a entrar en Google, mantén otra vía de atención o utiliza un formulario propio."
+    ],
+    [
+      "Dos azulejos rotos y una sola etiqueta",
+      "Imagina que distribuyes cerámica. Crea un formulario de prueba en una unidad compartida con tres campos: referencia del parte, foto obligatoria del daño y foto opcional de la etiqueta de la caja. Usa imágenes de muestra y referencias ficticias.",
+      "Envía el parte A con una foto de un azulejo verde roto, sin etiqueta. Envía después el B con una foto de un azulejo blanco y otra de su etiqueta. Pide a una persona del siguiente turno que averigüe de qué parte falta la etiqueta sin consultar a quien hizo los envíos.",
+      "En Drive encontrará dos fotos en la carpeta de daños y una en la de etiquetas. Si empareja la primera foto de cada carpeta, puede atribuir al azulejo verde la etiqueta del blanco. El recuento de archivos seguirá cuadrando."
+    ],
+    [
+      "La prueba que pediría al proveedor",
+      "En Formularios, abre «Respuestas» y elige «Individual». Comprueba cada envío: A debe mostrar solo la foto verde y B debe reunir la blanca y la etiqueta. Si el equipo puede resolver el parte desde esa vista, quizá baste con cambiar el procedimiento de trabajo.",
+      "Si el almacén tramita las reposiciones desde otro programa, pide una demostración con esos mismos envíos. Abre el parte A en ese programa: el campo de la etiqueta debe permanecer vacío. Abre el B: sus dos adjuntos deben poder consultarse desde la cuenta de quien tramita la reposición.",
+      "Antes de contratar la integración, pide que te enseñen qué dato relaciona cada archivo con su parte. El sistema debe conservar a qué envío y a qué pregunta corresponde cada foto, incluso cuando alguien deja un campo sin rellenar."
+    ],
+    [
+      "Qué mover y cuándo",
+      "Google anunció el cambio el 4 de diciembre de 2026. Para las cuentas de Google Workspace con lanzamiento rápido, el despliegue comenzó el 2 de diciembre. Para las de lanzamiento programado está previsto a partir del 6 de enero de 2027. Google indica que puede tardar hasta 15 días en aparecer en cada grupo.",
+      "Antes de trasladar nada, comprueba que quien edita el formulario puede crear carpetas en la unidad de destino. Si no aparece la opción de subir archivos, consulta también con el administrador si se aplican restricciones de prevención de pérdida de datos.",
+      "Si el formulario ya está en «Mi unidad», Google indica que hay que trasladar también su carpeta de subidas a la misma unidad compartida para seguir utilizándola. Si se mueve solo el formulario, la opción de restaurarlo crea carpetas nuevas. Antes de dar por terminado el cambio, pide al segundo turno que abra tanto un parte anterior al traslado como uno nuevo."
+    ]
+  ],
+  "sources": [
+    [
+      "Google Workspace: anuncio del 4 de diciembre, permisos y fechas de despliegue",
+      "https://workspaceupdates.googleblog.com/2026/12/use-file-upload-questions-in-google-forms-stored-in-shared-drives.html"
+    ],
+    [
+      "Ayuda de Google: requisitos de las preguntas de subida de archivos",
+      "https://support.google.com/docs/answer/7322334?hl=es"
+    ],
+    [
+      "Ayuda de Google: consultar respuestas individuales por entrega",
+      "https://support.google.com/docs/answer/139706?hl=es"
+    ],
+    [
+      "Google Workspace: propiedad y acceso en unidades compartidas",
+      "https://support.google.com/a/users/answer/7212025?hl=es"
+    ]
+  ]
+}
