@@ -1,0 +1,50 @@
+{
+  "title": "Shopify: qué productos medir primero para calcular mejor los gastos de envío",
+  "date": "2026-12-31T17:04:57+01:00",
+  "category": "Empresas",
+  "summary": "Empieza por el artículo que más veces se queda como único producto sin medir en un envío. Puede ser un paquete de filtros de café, aunque vendas cafeteras. Si a una sola referencia le faltan las medidas, Shopify puede acabar calculando los portes con la caja predeterminada.",
+  "image": "/assets/blog/shopify-medidas-gastos-envio.webp",
+  "alt": "Una cinta métrica junto a un paquete de filtros de café, un molinillo rojo y una caja de envío abierta sobre una mesa azul.",
+  "service": "/integraciones-api/",
+  "sections": [
+    [
+      "La cafetera ya tiene medidas. ¿Y los filtros?",
+      "Imagina una tienda de café que cobra en función de la tarifa que devuelve el transportista. El almacén usa dos tamaños de caja. La grande es la predeterminada, aunque muchos pedidos caben en la pequeña.",
+      "Shopify puede elegir la caja guardada más pequeña en la que quepan los artículos de un mismo envío. Para hacerlo necesita las tres medidas exteriores de cada producto ya empaquetado. De poco sirve conocer la altura de una cafetera sobre la encimera si viaja desmontada y protegida dentro de un estuche.",
+      "Si faltan las medidas de los filtros, el cálculo puede partir de la caja grande aunque el almacén despache el conjunto en la pequeña. Eso no implica que el cliente pague más: depende de si el transportista cobra distinto por esas dos cajas."
+    ],
+    [
+      "Qué medirías si solo tuvieras tiempo para una referencia",
+      "Supongamos que en los últimos 100 envíos de varios artículos hubo 60 cafeteras con filtros, 25 molinillos con filtros y 15 cafeteras con una jarra. Las cafeteras y los molinillos ya están medidos. Faltan la jarra y el paquete de filtros.",
+      "Medir la jarra completaría los datos de 15 envíos. Medir los filtros los completaría en 85. Esa cifra representa los envíos que ya tendrían todas las medidas, no los que cambiarían de caja o de precio.",
+      "Para repetir el cálculo, prepara una hoja con una fila por envío y anota las referencias sin medidas, sin repetirlas aunque se pidan varias unidades. Separa las filas donde solo falta una referencia y cuenta cuántas veces aparece cada una. Si un pedido sale de dos almacenes, cuenta cada expedición por separado.",
+      "¿Casi todas las filas tienen dos huecos? Agrupa las parejas que se repiten. Si el molinillo y los filtros siempre viajan juntos y faltan ambos, medir solo uno no completará ningún envío de esa pareja."
+    ],
+    [
+      "Cómo comprobar si cambia lo que paga el comprador",
+      "En una tienda de prueba, guarda dos cajas personalizadas y deja la grande como predeterminada. Elige dos artículos que quepan juntos en la pequeña con su protección. Mantén fijos el destino, el peso de los artículos y el servicio de transporte.",
+      "Prueba primero la compra sin las medidas de los filtros y repítela con el largo, el ancho, el alto y la unidad correctos. En un envío que cumpla los requisitos, la primera prueba debe usar la caja predeterminada y la segunda, la pequeña. Compara los importes con los que cotiza el transportista para cada caja. Si ambas tarifas coinciden, el precio por sí solo no permite identificar qué caja se usó.",
+      "La selección automática se limita a cajas. No funciona igual con sobres o embalajes propios del transportista. Shopify también puede recurrir al embalaje predeterminado si ninguna caja sirve o si hay demasiados artículos o cajas guardadas."
+    ],
+    [
+      "Cuándo conectar el almacén con Shopify",
+      "Si apenas cambia el catálogo, puedes introducir las medidas desde el editor masivo o importar un CSV. Si cobras una tarifa fija y solo buscas cambiar lo que ve el comprador al pagar, no contrataría una integración para ese fin.",
+      "Cuando el almacén ya registra las dimensiones de cada variante y cambia a menudo el embalaje, sí merece la pena estudiar la sincronización. Shopify anunció el 29 de septiembre de 2026 que las aplicaciones podrán leer y escribir estas medidas mediante el campo packedDimensions de la API GraphQL de administración. La versión 2027-01 está en pruebas y su lanzamiento estable está previsto para el 1 de enero de 2027.",
+      "Antes de encargar el desarrollo, pide que te enseñen de dónde saldrán las medidas. Si el programa del almacén solo guarda el tamaño de la caja final de cada pedido, aún falta el dato que Shopify necesita para combinar los productos de la próxima compra."
+    ]
+  ],
+  "sources": [
+    [
+      "Shopify: cómo configurar las cajas y cuándo se aplica el embalaje predeterminado",
+      "https://help.shopify.com/es/manual/fulfillment/setup/packaging/setting-up-packages"
+    ],
+    [
+      "Shopify Developers: medidas de los productos empaquetados en la API de administración",
+      "https://shopify.dev/changelog/posts/manage-packed-product-dimensions-with-the-graphql-admin-api"
+    ],
+    [
+      "Shopify: calendario y novedades de la versión 2027-01",
+      "https://shopify.dev/changelog/release-notes/2027-01"
+    ]
+  ]
+}
