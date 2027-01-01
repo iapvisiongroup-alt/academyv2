@@ -1,0 +1,48 @@
+{
+  "title": "Audioguías con OpenAI: qué probar antes de la retirada de modelos de voz el 6 de enero",
+  "date": "2027-01-01T08:02:00+01:00",
+  "category": "Audiovisual",
+  "summary": "Si tu web reproduce una locución ya guardada en tu servidor, ese archivo no necesita a OpenAI para sonar. La prueba que importa es otra: cambia una frase en una copia de la guía y comprueba si puedes publicar la nueva versión sin perder la anterior.",
+  "image": "/assets/blog/openai-voz-audioguias.webp",
+  "service": "/produccion-audiovisual/",
+  "sections": [
+    [
+      "Un botón de reproducción que puede engañar",
+      "Imagina un museo marítimo que ofrece una audioguía en varios idiomas. Al escanear el código de la vitrina, el móvil reproduce una pista en castellano grabada hace meses. Todo parece funcionar. Pero, al cambiar de sala la maqueta de un pesquero, el museo tiene que actualizar la última frase de la narración.",
+      "Si la guía genera el audio al editar cada ficha, el problema aparecería en el despacho de quien publica. Si lo genera la primera vez que alguien pide un idioma, podría descubrirlo un visitante. Quien escuche una versión ya almacenada quizá no note nada.",
+      "Pregunta al proveedor en qué momento se crea una pista que aún no existe y qué sistema pone la voz. Si todas las locuciones se entregaron terminadas y no se usa la API de OpenAI para renovarlas, este aviso no justifica rehacer el reproductor."
+    ],
+    [
+      "Qué cambia el 6 de enero de 2027",
+      "OpenAI anunció el 1 de octubre de 2026 la retirada de los modelos tts-1, tts-1-hd y gpt-4o-mini-tts, incluidas sus versiones fechadas. El cierre está previsto para el 6 de enero de 2027. El aviso afecta a estas integraciones de texto a voz, no a cualquier aplicación que lleve una voz sintética.",
+      "Si el proveedor sigue la recomendación de OpenAI, no le bastará con sustituir el nombre del modelo. El relevo, gpt-realtime-2.1-mini, no funciona en la ruta /v1/audio/speech. El ejemplo de OpenAI usa la API Realtime: la aplicación recibe el audio por fragmentos, los reúne en orden y comprueba que la respuesta haya terminado correctamente antes de guardar el archivo.",
+      "Se puede seguir trabajando a partir de un guion escrito. Usar Realtime para producir la pista no obliga a pedir al visitante que encienda el micrófono."
+    ],
+    [
+      "La prueba de la última frase",
+      "En una copia de la audioguía, elige una pista corta y conserva el original. Sustituye solo el final por una frase fácil de verificar, por ejemplo: «La maqueta ya no está en la sala dos. Ahora se encuentra en la sala doce, junto al faro». Pide que generen la pista con el sistema nuevo.",
+      "Abre la ficha de prueba en un móvil y escucha la pista entera con el guion delante. Comprueba la negación, los dos números y las palabras finales. OpenAI advierte de que la lectura puede no ser literal. Que el sistema marque el audio como terminado no significa que haya respetado el texto.",
+      "Repite el recorrido en un segundo idioma con su propio guion revisado. Después, vuelve al castellano. Así podrás comprobar que cada versión se publica en el idioma correcto y que el reproductor sirve el audio nuevo, no una copia antigua."
+    ],
+    [
+      "Qué pedir antes de aprobar el cambio",
+      "Pide una última demostración en pruebas: que interrumpan la generación antes de terminar. La pista incompleta no debería sustituir a la aprobada. Si la anterior ya da una indicación equivocada, conviene dejar disponible el texto corregido y retirar ese audio hasta revisarlo.",
+      "Para una exposición estable, puede bastar con guardar y revisar las locuciones antes de abrir al público. Si la guía crea recorridos personalizados al momento, pide además que te enseñen qué recibe el visitante cuando no se puede generar su pista. Es una decisión distinta de elegir qué voz suena mejor."
+    ]
+  ],
+  "sources": [
+    [
+      "OpenAI: calendario de retirada y fecha del aviso",
+      "https://developers.openai.com/api/docs/deprecations"
+    ],
+    [
+      "OpenAI: modelos afectados en la API de voz",
+      "https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create"
+    ],
+    [
+      "OpenAI: cómo generar y guardar la locución con Realtime",
+      "https://developers.openai.com/api/docs/guides/text-to-speech"
+    ]
+  ],
+  "alt": "Ilustración de una visitante con auriculares rojos que escucha una audioguía ante la maqueta de un pesquero en una vitrina."
+}
