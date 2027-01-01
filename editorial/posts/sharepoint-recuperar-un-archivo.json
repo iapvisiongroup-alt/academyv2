@@ -1,0 +1,52 @@
+{
+  "title": "Microsoft 365 Backup: cómo recuperar un archivo de SharePoint sin sobrescribir el sitio",
+  "date": "2027-01-01T16:59:46+01:00",
+  "category": "Ciberseguridad",
+  "summary": "¿Has descubierto que hace cuatro meses se borró un plano? Si tienes una copia válida en Microsoft 365 Backup, pide que la restauren en un sitio aparte. Podrás rescatar el plano sin revertir los cambios del resto del equipo.",
+  "image": "/assets/blog/sharepoint-recuperar-un-archivo.webp",
+  "service": "/servicios/",
+  "sections": [
+    [
+      "Un plano con tres ranuras",
+      "Imagina un taller de mecanizado que recibe un pedido de repuestos. El cliente quiere la escuadra de tres ranuras que compró el año pasado. La que se fabrica ahora tiene dos. El plano antiguo estuvo meses en SharePoint, pero alguien lo eliminó hace 120 días.",
+      "El taller tiene contratado Microsoft 365 Backup y el sitio ya estaba protegido antes del borrado. Antes de pedir una restauración, conviene aclarar tres cosas: cuánto tiempo guarda la empresa sus copias, qué fechas puede elegir y qué parte del sitio tendrá que recuperar."
+    ],
+    [
+      "Los 93 días de la papelera y los 14 de la copia",
+      "En SharePoint de Microsoft 365, la papelera conserva normalmente los elementos durante 93 días desde el borrado original. Si un archivo desaparece de la primera papelera, el administrador puede comprobar la segunda. El plazo no vuelve a empezar y algunos elementos pueden desaparecer antes, por ejemplo si se supera la cuota de la segunda papelera.",
+      "Microsoft 365 Backup funciona de otra manera. Permite seleccionar archivos y carpetas sueltos en puntos de recuperación de los últimos 14 días. Para puntos anteriores, la herramienta restaura el sitio de SharePoint completo.",
+      "Por eso, si borraste un archivo hace 20 días y sigue en la papelera, empieza por ahí. En el taller ya ha pasado el plazo de ambas papeleras y hace falta buscar una copia anterior al borrado."
+    ],
+    [
+      "Por qué importa el día en que se guardó el plano",
+      "Para esas copias antiguas, Microsoft ofrece puntos semanales dentro del periodo de conservación configurado. Supongamos que los dos más cercanos son de hace 124 y 117 días. El de hace 117 ya es posterior al borrado. El de hace 124 es el que interesa.",
+      "Cambia ahora un dato: el plano se subió hace 122 días y se borró hace 120. En el primer punto aún no existía y en el segundo ya no estaba en la biblioteca. Pagar por más años de copias no soluciona ese problema.",
+      "El 31 de octubre de 2026, Microsoft anunció que este servicio permite conservar copias de SharePoint hasta diez años. Ampliar el plazo no crea puntos intermedios ni recupera los que ya caducaron. Si necesitas conservar cada diseño aprobado, guarda esa revisión al aprobarla, con su referencia de pedido, en vez de confiar en que coincida con una copia semanal."
+    ],
+    [
+      "Qué pedir al proveedor antes de darle el visto bueno",
+      "En el caso original, pide al administrador que cree un sitio nuevo a partir de la copia de hace 124 días y revise quién puede acceder a él. Restaurar sobre la dirección original también haría retroceder los demás documentos y sus permisos.",
+      "Que la oficina técnica compruebe el número de pedido y la revisión del plano en el sitio recuperado. Después podrá copiar únicamente el archivo aprobado con una referencia distinta, sin sustituir el modelo actual de dos ranuras.",
+      "INCIBE recomienda ensayar la restauración periódicamente. Para valorar una oferta, pide una demostración con un sitio de prueba que tenga al menos un punto de recuperación de más de 14 días. Elige un plano ficticio que ya estuviera en la copia antigua y otro añadido después. Mide cuánto tiempo pasa desde la solicitud hasta que el equipo abre el primero y comprueba que el segundo sigue intacto en el sitio original. Una prueba pequeña valida el procedimiento, no cuánto tardará en recuperarse un sitio de producción."
+    ]
+  ],
+  "sources": [
+    [
+      "Microsoft: opciones de recuperación y sus límites desde octubre de 2026",
+      "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-whats-new"
+    ],
+    [
+      "Microsoft: cómo restaurar un sitio de SharePoint en otra dirección",
+      "https://learn.microsoft.com/es-es/microsoft-365/backup/backup-restore-data"
+    ],
+    [
+      "Microsoft: las dos fases de la papelera de SharePoint",
+      "https://support.microsoft.com/es-es/sharepoint/admin/restore-deleted-items-from-the-site-collection-recycle-bin"
+    ],
+    [
+      "INCIBE: guía de copias de seguridad para empresas, apartado 5.5",
+      "https://www.incibe.es/sites/default/files/contenidos/guias/guia-copias-de-seguridad.pdf"
+    ]
+  ],
+  "alt": "En un taller, unas manos sostienen una escuadra de tres ranuras sobre su plano. Al lado hay un modelo de dos ranuras y un portátil con el dibujo de la pieza."
+}
