@@ -1,0 +1,53 @@
+{
+  "title": "Search Console: cómo revisar los clics de la IA de Google antes de contratar más contenido",
+  "date": "2027-01-02T08:06:28+01:00",
+  "category": "Empresas",
+  "summary": "Los clics de las funciones de IA ya están incluidos en el total de la búsqueda web de Google. Antes de ampliar un contrato de posicionamiento, pide que te enseñen qué páginas reciben esos clics y cuántas consultas comerciales llegan por ellas.",
+  "image": "/assets/blog/search-console-clics-ia.webp",
+  "service": "/servicios/",
+  "sections": [
+    [
+      "El porcentaje se duplica y la web recibe menos clics",
+      "Imagina una empresa que alquila mantelería para eventos en Murcia. Su agencia le dice que la proporción de clics procedentes de las respuestas de IA de Google se ha duplicado. Las cifras son ficticias, pero la cuenta se puede repetir con tus datos.",
+      "En las primeras cuatro semanas, la empresa recibió 1.200 clics de búsqueda web, 60 de ellos desde las funciones de IA. En las cuatro siguientes recibió 1.000, de los que 100 procedían de esas funciones. La proporción pasó del 5 % al 10 %.",
+      "La agencia tiene razón, pero la web perdió 200 clics. Las funciones de IA registraron 40 más y el resto de la búsqueda pasó de 1.140 a 900. Sumar los 100 al millar sería contarlos dos veces. Estas cifras tampoco demuestran que la IA haya causado la caída."
+    ],
+    [
+      "Cómo comprobar la cuenta en Search Console",
+      "Abre el informe de resultados de búsqueda y el de rendimiento de IA generativa en la Búsqueda. En ambos selecciona la misma web, España, las mismas fechas y el tipo de búsqueda web basada en texto. Evita los días que Google aún marca como preliminares.",
+      "Divide los clics del gráfico de IA entre los clics del gráfico general y multiplica por cien. Para medir el conjunto de la web, usa los totales de los gráficos sin filtrar por página. La suma de la tabla de páginas puede no coincidir con el gráfico: Google agrupa los datos de forma distinta.",
+      "El informe de IA incluye las vistas creadas con IA y el Modo IA de la Búsqueda. No mide la aplicación Gemini ni ChatGPT. Si no aparece el informe, puede que falten impresiones suficientes. No lo interpretes como un cero confirmado."
+    ],
+    [
+      "¿La guía de medidas o la página de alquiler?",
+      "Abre la pestaña «Páginas» del informe de IA y compara los clics de cada URL en los dos periodos. Imagina que la mayor parte del aumento corresponde a una guía sobre qué tamaño de mantel necesita una mesa redonda. La página de alquiler apenas cambia. Para alguien que organiza un banquete, saber la medida es solo el principio. Le falta averiguar si hay 30 manteles iguales para su fecha.",
+      "Antes de encargar otra tanda de guías, probaría un enlace junto a la tabla de medidas: «Consultar disponibilidad de este tamaño». El formulario recogería la medida elegida, la cantidad y la fecha.",
+      "Anota en la ficha comercial desde qué página se abrió el formulario. Durante cuatro semanas, cuenta por separado los clics en el botón, las solicitudes recibidas y las que el equipo puede atender. Si llegan solicitudes viables y se repite una duda sobre manteles para mesas rectangulares, ya tienes un tema para la siguiente guía. Si llegan peticiones pero nunca hay existencias de esa medida, revisa la oferta antes de invertir en atraer más visitas.",
+      "Este seguimiento identifica la página desde la que se abrió el formulario, pero no demuestra que la IA originara la solicitud. Un cliente también pudo llegar a la guía desde un correo o un anuncio."
+    ],
+    [
+      "Cuándo merece la pena automatizar el informe",
+      "Google incorporó los clics y el porcentaje de clics a estos informes el 1 de diciembre de 2026. El día 9 habilitó la consulta por API. Para revisar una sola web una vez al mes, empezaría con las dos exportaciones de Search Console.",
+      "Si gestionas varias webs, pide al proveedor que conserve los filtros y muestre los clics de IA como parte del total. En la API de Search Analytics, con el mismo tipo de búsqueda, el parámetro scope con valor «overall» ya incluye los clics que devuelve «generativeAi». Esa consulta no entrega las preguntas exactas de cada usuario ni una posición media en las respuestas de IA."
+    ]
+  ],
+  "sources": [
+    [
+      "Google Search Central: nuevos datos de clics y CTR, 1 de diciembre de 2026",
+      "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+    ],
+    [
+      "Google: incorporación de estos datos a la API, 9 de diciembre de 2026",
+      "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms"
+    ],
+    [
+      "Ayuda de Search Console: qué mide el informe de IA generativa en la Búsqueda",
+      "https://support.google.com/webmasters/answer/16984139?hl=es"
+    ],
+    [
+      "Referencia de Search Analytics: filtros, alcance y agrupación de datos",
+      "https://developers.google.com/webmaster-tools/v1/searchanalytics/query"
+    ]
+  ],
+  "alt": "Ilustración textil de una mujer con un portátil en una mesa de banquete. Al fondo, cuatro barras de tela disminuyen de altura mientras crece su parte naranja."
+}
