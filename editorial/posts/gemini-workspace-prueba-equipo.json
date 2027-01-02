@@ -1,0 +1,47 @@
+{
+  "title": "Gemini en Google Workspace: cómo limitar la prueba a tres personas",
+  "category": "Empresas",
+  "summary": "Si tu empresa ya usa Workspace Business y quiere probar Gemini for business con un equipo pequeño, hay un paso que conviene conocer antes de pulsar «Permitir acceso»: la primera activación habilita el servicio para toda la organización. La restricción por grupos viene después.",
+  "service": "/agentes-ia/",
+  "image": "/assets/blog/gemini-workspace-prueba-equipo.webp",
+  "sections": [
+    [
+      "¿Hace falta contratar otras tres licencias?",
+      "En las cuentas que cumplen los requisitos, Business Starter, Standard y Plus ya incluyen Gemini for business con límites por usuario. Google anunció el cambio el 16 de diciembre de 2026 y prevé extenderlo durante enero de 2027. Starter incluye el acceso web y móvil. Si la prueba consiste en trabajar con el agente dentro de Gmail o Drive, Google reserva esa integración para Standard y Plus.",
+      "Antes de ampliar el plan, pide a un superadministrador que busque Gemini for business en los ajustes de IA y agentes de la consola de administración. Si aparece «Gestionar servicio», ya está activo. Si no ve esa opción ni la de permitir el acceso, puede que el despliegue no haya llegado a tu dominio o que la cuenta no cumpla los requisitos.",
+      "¿Acabas de contratar Workspace directamente con Google? En las cuentas nuevas que reúnen los requisitos, la activación puede ser automática. En ese caso, empieza por revisar el estado del servicio y quién tiene acceso."
+    ],
+    [
+      "El momento en que conviene parar",
+      "En una suscripción existente pendiente de activación, el botón de acceso también implica aceptar las condiciones del servicio. Si tu empresa exige que nadie ajeno a la prueba pueda entrar ni siquiera de forma temporal, no lo pulses en ese dominio. Google indica que los cambios posteriores pueden tardar hasta 24 horas en aplicarse.",
+      "Si la empresa admite ese intervalo, prepara un grupo de acceso con los participantes. Tras la activación, configura el servicio para que esté desactivado por defecto y habilítalo para ese grupo. Comprueba además si alguna unidad organizativa tiene una excepción y revisa los demás grupos con acceso: su configuración prevalece sobre la de las unidades organizativas."
+    ],
+    [
+      "Tres personas dentro y una cuarta que no debería entrar",
+      "Imagina una productora con 18 empleados. Tres coordinadores quieren usar el agente para preparar el plan de rodaje a partir de correos con cambios de horario. Una de las montadoras también pertenece a un grupo que cubre las guardias de producción.",
+      "Pide a los tres coordinadores que abran el agente en enterprise.gemini.google.com con su cuenta de trabajo. Haz la misma comprobación con la ayuda de la montadora y sin compartir contraseñas. Si ella también entra porque el grupo de guardias tiene acceso, la prueba ya incluye al menos a cuatro personas, aunque el departamento de montaje figure como desactivado.",
+      "Revisa qué personas tienen acceso por grupo o por unidad y compara la lista completa, sin duplicados, con los tres nombres previstos. Que una sola persona de fuera no pueda entrar no demuestra que las otras catorce estén excluidas. Y ver el icono habitual de Gemini tampoco prueba que se pueda abrir este agente: Google mantiene disponible la aplicación anterior."
+    ],
+    [
+      "Qué encargar al equipo de la prueba",
+      "Con los accesos comprobados, usa un rodaje ficticio. En el primer correo, el equipo de cámara está convocado a las ocho y los intérpretes a las nueve. En el segundo, solo se retrasa media hora la convocatoria de cámara. Pide un borrador, sin enviarlo, con el horario de cada equipo y el correo que justifica cada hora.",
+      "El resultado esperado es cámara a las 8:30 e intérpretes a las 9:00. Si el agente mueve las dos convocatorias, corregir los permisos no arreglará el borrador. Son dos decisiones distintas: quién puede usar la herramienta y qué parte del trabajo merece la pena delegarle."
+    ]
+  ],
+  "sources": [
+    [
+      "Google Workspace: anuncio, ediciones y calendario del despliegue",
+      "https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html"
+    ],
+    [
+      "Ayuda de Google: requisitos y primera activación de Gemini for business",
+      "https://knowledge.workspace.google.com/admin/generative-ai/gemini-for-business/about-gemini-for-business"
+    ],
+    [
+      "Ayuda de Google: acceso por grupos y unidades organizativas",
+      "https://knowledge.workspace.google.com/admin/generative-ai/gemini-for-business/turn-gemini-for-business-on-or-off-for-users"
+    ]
+  ],
+  "date": "2027-01-02T17:06:01+01:00",
+  "alt": "Tres acreditaciones verdes sobre una claqueta de cine y otra gris apartada en la mesa, junto a un objetivo de cámara."
+}
